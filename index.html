@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keshav Kumar (Deva) — Builder · Developer · CyberZen</title>
+<meta name="description" content="Portfolio of Keshav Kumar (Deva / CyberZen) — Class 12 PCM student building web apps, APIs, Android mods and Linux systems.">
+<style>
+:root{
+  --bg:#05070d; --glass:rgba(255,255,255,.06); --glass2:rgba(255,255,255,.09);
+  --stroke:rgba(255,255,255,.12); --text:#f5f7ff; --muted:#9aa7c7;
+  --gold:#FFC247; --orange:#ff7a45; --blue:#4f8cff; --purple:#9b6bff; --pink:#ff5d8f;
+  --radius:22px; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:#111}
+/* ---------- ambient background ---------- */
+.ambient{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(60rem 30rem at 85% -10%,rgba(79,140,255,.20),transparent 60%),
+  radial-gradient(50rem 26rem at -10% 30%,rgba(155,107,255,.16),transparent 60%),
+  radial-gradient(46rem 24rem at 110% 75%,rgba(255,122,69,.13),transparent 60%),var(--bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.orb.a{width:420px;height:420px;background:#274b9f;top:-120px;right:-80px}
+.orb.b{width:340px;height:340px;background:#5b2ea6;bottom:-100px;left:-90px}
+.orb.c{width:260px;height:260px;background:#a34d16;bottom:12%;right:6%}
+.grid-overlay{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+/* ---------- progress + nav ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink));z-index:60;border-radius:0 3px 3px 0}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:26px;padding:10px 22px;border-radius:999px;background:rgba(10,13,24,.55);border:1px solid var(--stroke);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 12px 40px rgba(0,0,0,.45);transition:padding .4s var(--ease)}
+nav .logo{font-weight:800;letter-spacing:.4px;font-size:17px;white-space:nowrap}
+nav .logo span{background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;transition:color .25s}
+nav a:hover{color:var(--text)}
+nav .cta{background:linear-gradient(90deg,var(--gold),var(--orange));color:#161006;padding:8px 16px;border-radius:999px;font-weight:700}
+nav .cta:hover{color:#161006;filter:brightness(1.08)}
+@media(max-width:720px){nav{gap:14px;padding:8px 16px}nav a:not(.cta){display:none}}
+/* ---------- layout ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:110px 0 30px}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:2.5px;font-size:12px;text-transform:uppercase}
+h2{font-size:clamp(28px,4.4vw,44px);font-weight:800;margin:10px 0 14px;letter-spacing:-.5px}
+.sub{color:var(--muted);max-width:640px;line-height:1.65;font-size:16px}
+/* ---------- 3D reveal on scroll ---------- */
+.reveal{opacity:0;transform:perspective(1000px) rotateX(14deg) translateY(46px) scale(.985);transform-origin:50% 100%;transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:perspective(1000px) rotateX(0) translateY(0) scale(1)}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:130px;text-align:left}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--stroke);font-size:13px;color:var(--muted);backdrop-filter:blur(10px)}
+.badge i{width:8px;height:8px;border-radius:50%;background:#37d67a;box-shadow:0 0 12px #37d67a;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.hero h1{font-size:clamp(46px,8.5vw,96px);line-height:1.02;font-weight:900;letter-spacing:-2px;margin:26px 0 8px}
+.hero h1 .grad{background:linear-gradient(92deg,var(--gold) 0%,var(--orange) 38%,var(--pink) 72%,var(--purple) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .aka{font-size:clamp(17px,2.6vw,24px);color:var(--muted);font-weight:600}
+.hero p.lead{margin-top:22px;max-width:620px;color:var(--muted);font-size:17px;line-height:1.7}
+.hero .btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s,filter .3s;display:inline-flex;align-items:center;gap:9px}
+.btn.primary{background:linear-gradient(90deg,var(--gold),var(--orange));color:#171106;box-shadow:0 10px 34px rgba(255,160,60,.35)}
+.btn.primary:hover{transform:translateY(-3px);filter:brightness(1.07)}
+.btn.ghost{background:var(--glass);color:var(--text);border:1px solid var(--stroke);backdrop-filter:blur(10px)}
+.btn.ghost:hover{transform:translateY(-3px);background:var(--glass2)}
+.hero .stats{display:flex;gap:clamp(20px,5vw,54px);margin-top:56px;flex-wrap:wrap}
+.stat b{font-size:clamp(24px,3.4vw,34px);font-weight:800;display:block}
+.stat span{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.4px}
+.scrollhint{margin-top:64px;color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.scrollhint::after{content:"";width:52px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="orb a" data-depth="30"></div><div class="orb b" data-depth="-22"></div><div class="orb c" data-depth="16"></div></div>
+<div class="grid-overlay"></div>
+<div id="progress"></div>
+<nav>
+  <div class="logo">keshav<span>.dev</span></div>
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a>
+  <a class="cta" href="#connect">Connect</a>
+</nav>
+
+<header class="hero wrap">
+  <div class="reveal in"><span class="badge"><i></i> Open to internships, mentorship &amp; collabs</span></div>
+  <h1 class="reveal in d1">Keshav Kumar<br><span class="grad">builds real things.</span></h1>
+  <div class="aka reveal in d2">Deva · CyberZen · _k3rex — Class 12 (PCM) student, Delhi Public School · Bihar, India</div>
+  <p class="lead reveal in d2">I learn by shipping: a serverless license-key API, a hand-parsed scientific calculator, a rebranded Android app, my own Linux workstations and dashboards — and a rooted phone running a kernel story I debugged to the last log line.</p>
+  <div class="btns reveal in d3">
+    <a class="btn primary" href="#projects">See my projects ↓</a>
+    <a class="btn ghost" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub — z3nGENZ</a>
+  </div>
+  <div class="stats reveal in d3">
+    <div class="stat"><b>9+</b><span>GitHub repos</span></div>
+    <div class="stat"><b>6</b><span>Shipped projects</span></div>
+    <div class="stat"><b>10+</b><span>Languages &amp; tools</span></div>
+    <div class="stat"><b>2027</b><span>CBSE Class 12</span></div>
+  </div>
+  <div class="scrollhint">Scroll — it only gets better</div>
+</header>
+
+<style>
+/* ---------- cards / sections ---------- */
+.glass{background:var(--glass);border:1px solid var(--stroke);border-radius:var(--radius);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.about-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:22px;margin-top:28px}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+.pad{padding:30px}
+.about-grid p{color:var(--muted);line-height:1.75;font-size:15.5px}
+.about-grid p b{color:var(--text)}
+.facts{display:flex;flex-direction:column;gap:14px}
+.fact{display:flex;gap:13px;align-items:flex-start}
+.fact .ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--glass2);border:1px solid var(--stroke)}
+.fact b{display:block;font-size:15px}
+.fact span{color:var(--muted);font-size:13.5px;line-height:1.5}
+.dots{display:flex;gap:7px;margin-bottom:16px}
+.dots i{width:12px;height:12px;border-radius:50%}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{padding:10px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--stroke);font-size:14px;font-weight:600;transition:transform .3s var(--ease),background .3s;cursor:default}
+.chip:hover{transform:translateY(-3px) scale(1.04);background:var(--glass2)}
+.chip.hot{border-color:rgba(255,194,71,.5);color:var(--gold)}
+.skillrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.skill{padding:20px}
+.skill b{font-size:15px}
+.skill .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);margin-top:12px;overflow:hidden}
+.skill .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--orange));transition:width 1.2s var(--ease)}
+.skill span{color:var(--muted);font-size:13px}
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:30px;perspective:1200px}
+.pcard{position:relative;padding:28px;border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid var(--stroke);backdrop-filter:blur(14px);transform-style:preserve-3d;transition:box-shadow .4s;will-change:transform;overflow:hidden}
+.pcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.13),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.pcard:hover::before{opacity:1}
+.pcard:hover{box-shadow:0 34px 70px rgba(0,0,0,.5)}
+.pcard .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.pcard h3{font-size:21px;font-weight:800;margin-bottom:9px;transform:translateZ(34px)}
+.pcard p{color:var(--muted);font-size:14.5px;line-height:1.65;transform:translateZ(22px)}
+.pcard .links{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;transform:translateZ(28px)}
+.pcard .links a{font-size:13px;font-weight:700;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:10px;background:var(--glass2);border:1px solid var(--stroke);transition:transform .25s,background .25s}
+.pcard .links a:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.pcard .emoji{font-size:30px;margin-bottom:14px;transform:translateZ(40px)}
+/* journey */
+.timeline{margin-top:30px;border-left:2px solid rgba(255,255,255,.1);padding-left:26px;display:flex;flex-direction:column;gap:26px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-33px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px rgba(255,194,71,.8)}
+.tl b{font-size:16px}
+.tl span{display:block;color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:1px;margin-bottom:4px}
+.tl p{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:640px}
+/* connect */
+.connect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:28px}
+.social{padding:22px;text-decoration:none;color:var(--text);display:flex;gap:14px;align-items:center;transition:transform .35s var(--ease),background .3s}
+.social:hover{transform:translateY(-5px)}
+.social .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--glass2);border:1px solid var(--stroke)}
+.social b{display:block;font-size:15.5px}
+.social span{color:var(--muted);font-size:13px}
+footer{padding:70px 0 44px;color:var(--muted);font-size:13.5px;text-align:center}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+
+<section id="about" class="wrap">
+  <div class="reveal"><div class="kicker">About</div><h2>Student by day,<br>builder by obsession.</h2></div>
+  <div class="about-grid">
+    <div class="glass pad reveal">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <p>I'm <b>Keshav Kumar</b> — everyone calls me <b>Deva</b>. I'm in <b>Class 12 (Physics, Chemistry, Maths)</b> at Delhi Public School, graduating in 2027, and I spend my free hours turning ideas into working software.</p>
+      <p style="margin-top:14px">My style is <b>breadth-first, honest always</b>: foundational skills across many languages and systems, deepening with every project — and I only claim what I can show running. A license-key API in production style, a calculator with a parser I wrote from scratch, a phone I unlocked, rooted and debugged at kernel level, and Linux machines I administer end-to-end.</p>
+      <p style="margin-top:14px">Right now I'm going deeper into <b>JavaScript &amp; Python automation</b>, <b>Linux/DevOps</b>, and <b>cybersecurity</b> as a Bugcrowd researcher.</p>
+    </div>
+    <div class="glass pad reveal d1">
+      <div class="facts">
+        <div class="fact"><div class="ic">🎓</div><div><b>Delhi Public School</b><span>CBSE · Class 12 · PCM · Class of 2027</span></div></div>
+        <div class="fact"><div class="ic">📍</div><div><b>Bihar, India</b><span>Building for the web, from here to everywhere</span></div></div>
+        <div class="fact"><div class="ic">🐛</div><div><b>Bugcrowd — k3rex</b><span>Identity verified · managed-program eligible</span></div></div>
+        <div class="fact"><div class="ic">📺</div><div><b>AI Codder</b><span>Build videos on YouTube — @AICodderYT</span></div></div>
+        <div class="fact"><div class="ic">⚡</div><div><b>CyberZen</b><span>The handle I build under — _k3rex everywhere</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="reveal"><div class="kicker">Skills</div><h2>Many tools. Honest levels.</h2>
+  <p class="sub">No fake "expert" labels — this is exactly where I stand, and it moves up with every project.</p></div>
+  <div class="chips reveal">
+    <span class="chip hot">Python ★ strongest</span><span class="chip hot">JavaScript ★ strongest</span>
+    <span class="chip">HTML / CSS</span><span class="chip">React · Vite</span><span class="chip">Java</span>
+    <span class="chip">C</span><span class="chip">C++</span><span class="chip">Ruby</span>
+    <span class="chip">Linux · Debian</span><span class="chip">Git · GitHub</span><span class="chip">Vercel</span>
+    <span class="chip">Docker</span><span class="chip">FastAPI</span><span class="chip">Next.js</span>
+    <span class="chip">Android · Termux</span><span class="chip">KernelSU · Magisk</span><span class="chip">nuclei · ffuf · nmap</span>
+  </div>
+  <div class="skillrow">
+    <div class="glass skill reveal"><b>JavaScript / Web</b><div class="bar"><i data-w="72%"></i></div><span>APIs, web apps, serverless backends</span></div>
+    <div class="glass skill reveal d1"><b>Python</b><div class="bar"><i data-w="68%"></i></div><span>Scripting &amp; automation focus</span></div>
+    <div class="glass skill reveal d2"><b>Linux &amp; DevOps</b><div class="bar"><i data-w="64%"></i></div><span>Own servers: hardening, Docker, systemd, Tailscale</span></div>
+    <div class="glass skill reveal"><b>Android Internals</b><div class="bar"><i data-w="58%"></i></div><span>Bootloader, root, kernel debugging</span></div>
+    <div class="glass skill reveal d1"><b>Cybersecurity</b><div class="bar"><i data-w="42%"></i></div><span>Structured learning — Bugcrowd since Dec 2026</span></div>
+    <div class="glass skill reveal d2"><b>Java · C · C++ · Ruby</b><div class="bar"><i data-w="40%"></i></div><span>Foundational basics, growing</span></div>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <div class="reveal"><div class="kicker">Projects</div><h2>Real projects. All shipped.</h2>
+  <p class="sub">Everything here exists — code, builds or videos you can open. Hover a card; they lean in.</p></div>
+  <div class="pgrid">
+    <article class="pcard reveal"><div class="emoji">🔑</div><span class="tag">Backend · API</span><h3>SRC BEAST API</h3>
+      <p>Serverless license-key verification for Android game apps — device-limit enforcement, expiry, a token-protected admin API, Neon Postgres + Upstash Redis rate limiting, deployed on Vercel.</p>
+      <div class="links"><a href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener">Repository ↗</a></div></article>
+    <article class="pcard reveal d1"><div class="emoji">🧮</div><span class="tag">Web App</span><h3>D3V Calculator</h3>
+      <p>A premium scientific calculator in vanilla JS with a hand-written expression parser — no eval(), DEG/RAD, live preview, history &amp; themes, validated against 30+ cases.</p>
+      <div class="links"><a href="https://youtu.be/h4LicOPEsJE" target="_blank" rel="noopener">Build video ↗</a><a href="https://github.com/z3nGENZ/d3v-calculator" target="_blank" rel="noopener">Repository ↗</a></div></article>
+    <article class="pcard reveal d2"><div class="emoji">📱</div><span class="tag">Android · Rebrand</span><h3>d3v — Obsidian Gold</h3>
+      <p>A full visual rebrand of an open-source streaming app: custom Obsidian Gold theme (black + Royal Gold #FFC247), redesigned launcher/adaptive/splash icons, clean signed release build.</p>
+      <div class="links"><a href="https://github.com/z3nGENZ/d3v-apk" target="_blank" rel="noopener">Repository ↗</a></div></article>
+    <article class="pcard reveal"><div class="emoji">🏠</div><span class="tag">Full-stack · DevOps</span><h3>MUSE HOME</h3>
+      <p>A premium personal server dashboard — FastAPI + Next.js, 9 modules (Docker, monitoring, network, backups, live terminal view), systemd services, Tailscale-gated access.</p>
+      <div class="links"><a href="https://github.com/z3nGENZ/muse-home" target="_blank" rel="noopener">Repository ↗</a></div></article>
+    <article class="pcard reveal d1"><div class="emoji">⚡</div><span class="tag">Android · Kernel</span><h3>G67 Power — KernelSU Root</h3>
+      <p>Bootloader unlock → Magisk → a full custom-kernel investigation (two builds, one proven root cause in the audio driver) → final KernelSU LKM root on the stock kernel. Plus my D3V Performance module.</p>
+      <div class="links"><a href="https://github.com/z3nGENZ/g67-power-root" target="_blank" rel="noopener">Repository ↗</a></div></article>
+    <article class="pcard reveal d2"><div class="emoji">🖥️</div><span class="tag">Linux · Workstation</span><h3>rex — macOS-grade Debian</h3>
+      <p>My Debian 13 workstation, tuned end-to-end: NVIDIA drivers, a WhiteSur macOS desktop with menu bar and dock, Waydroid with Google apps, and a self-healing Android stack.</p>
+      <div class="links"><a href="https://github.com/z3nGENZ/rex-setup" target="_blank" rel="noopener">Repository ↗</a></div></article>
+    <article class="pcard reveal"><div class="emoji">📚</div><span class="tag">Education · React</span><h3>Class 10 Notebook Websites</h3>
+      <p>Copy-ready practical-notebook websites built for Bihar Board Class 10 students — Social Science (32 practicals, Hindi) and Science editions, React/Vite, premium clean design.</p>
+      <div class="links"><a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">On my GitHub ↗</a></div></article>
+    <article class="pcard reveal d1"><div class="emoji">🐛</div><span class="tag">Security</span><h3>Bug Bounty Setup</h3>
+      <p>My Bugcrowd hunting workspace — a strict scope-first playbook, a full recon toolkit (nuclei, ffuf, subfinder, httpx, nmap, SecLists) and a structured plan for my first program.</p>
+      <div class="links"><a href="https://github.com/z3nGENZ/bugbounty-setup" target="_blank" rel="noopener">Repository ↗</a></div></article>
+    <article class="pcard reveal d2"><div class="emoji">💻</div><span class="tag">Tooling</span><h3>D3V Terminal</h3>
+      <p>A chat-mediated terminal workflow on a persistent tmux session — complete output + exit codes, working-directory persistence, and ask-first rules for anything destructive.</p>
+      <div class="links"><a href="https://github.com/z3nGENZ/d3v-terminal" target="_blank" rel="noopener">Repository ↗</a></div></article>
+  </div>
+</section>
+
+<section id="journey" class="wrap">
+  <div class="reveal"><div class="kicker">Journey</div><h2>How it unfolded</h2></div>
+  <div class="timeline">
+    <div class="tl reveal"><span>THE SPARK</span><b>Learning by building</b><p>Started with websites and small programs across Python, JavaScript, Java, C, C++ and Ruby — breadth first, always with something real to show.</p></div>
+    <div class="tl reveal"><span>SHIPPING</span><b>First real products</b><p>SRC BEAST API went live as a production-style backend; the D3V Calculator shipped with its own build video on my AI Codder channel.</p></div>
+    <div class="tl reveal"><span>GOING DEEPER</span><b>Systems &amp; Android</b><p>Administering my own Debian machines end-to-end — then the phone saga: unlock, root, custom kernels, and a root cause hunt that ended with KernelSU running clean.</p></div>
+    <div class="tl reveal"><span>NOW</span><b>Security &amp; the workstation era</b><p>Bugcrowd verified and hunting; my new workstation "rex" runs a macOS-grade Debian with Android inside. Class 12 boards in 2027 — building all the way.</p></div>
+  </div>
+</section>
+
+<section id="connect" class="wrap">
+  <div class="reveal"><div class="kicker">Connect</div><h2>Find me everywhere</h2></div>
+  <div class="connect-grid">
+    <a class="glass social reveal" href="https://github.com/z3nGENZ" target="_blank" rel="noopener"><div class="ic">🐙</div><div><b>GitHub</b><span>z3nGENZ — all my code</span></div></a>
+    <a class="glass social reveal d1" href="https://youtube.com/@AICodderYT" target="_blank" rel="noopener"><div class="ic">📺</div><div><b>YouTube</b><span>AI Codder — build videos</span></div></a>
+    <a class="glass social reveal d2" href="https://instagram.com/_k3rex" target="_blank" rel="noopener"><div class="ic">📸</div><div><b>Instagram</b><span>_k3rex</span></div></a>
+    <a class="glass social reveal" href="https://bugcrowd.com/k3rex" target="_blank" rel="noopener"><div class="ic">🐛</div><div><b>Bugcrowd</b><span>k3rex — security research</span></div></a>
+    <a class="glass social reveal d1" href="https://open.spotify.com/playlist/1hotEt26R5WC9pAHZ4lRNd" target="_blank" rel="noopener"><div class="ic">🎧</div><div><b>Spotify</b><span>"insta songa" — 231 tracks</span></div></a>
+    <a class="glass social reveal d2" href="mailto:z3nxyron@gmail.com"><div class="ic">✉️</div><div><b>Email</b><span>z3nxyron@gmail.com</span></div></a>
+  </div>
+</section>
+
+<footer class="wrap">© 2026 Keshav Kumar (Deva) · Built with obsession in Bihar, India · <span style="color:var(--gold)">CyberZen</span></footer>
+
+<script>
+// progress bar + parallax orbs (rAF, transform-only)
+const bar=document.getElementById('progress'),orbs=document.querySelectorAll('.orb');let ticking=false;
+function onScroll(){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';
+  orbs.forEach(o=>{const d=+o.dataset.depth||20;o.style.transform=`translate3d(0,${h.scrollTop*d/60}px,0)`});ticking=false}
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});onScroll();
+// 3D reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w);io.unobserve(e.target)}}),{threshold:.16});
+document.querySelectorAll('.reveal:not(.in),.skill').forEach(el=>io.observe(el));
+// card tilt + glare tracking
+document.querySelectorAll('.pcard').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.transform=`rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateZ(0)`;c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%')});
+  c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.transition='transform .7s cubic-bezier(.22,1,.36,1)';setTimeout(()=>c.style.transition='',700)});
+});
+</script>
+</body>
+</html>

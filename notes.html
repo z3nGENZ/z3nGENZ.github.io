@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Notes — Keshav Kumar</title>
+<meta name="description" content="Field notes from Keshav Kumar's debugging sessions: two kernels that wouldn't boot, the Android that froze in a window, and the server that died and came back as rex.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain"></div>
+<header>
+  <a class="logo" href="index.html">keshav<b>@</b>cyberzen<b>:~$</b></a>
+  <nav>
+    <a href="work.html"><i>01</i>Work</a><a href="notes.html" class="on"><i>02</i>Field notes</a><a href="about.html"><i>03</i>About</a><a href="contact.html"><i>04</i>Contact</a>
+  </nav>
+  <div id="clock">Bihar, IN — --:--:--</div>
+</header>
+
+<main class="wrap page">
+  <div class="sec-head rv in"><span class="no">02</span><h2>Field notes</h2><span class="note">things the logs taught me</span></div>
+  <div class="notes">
+    <article class="note rv in"><div class="d">2026 · 12 · 06</div><h3>Two kernels, zero boots</h3>
+      <p>Both kernels I compiled — one from the branch tip, one from the exact stock commit — died the same silent death. Not a panic: a watchdog. The trail ended at <code>msm_asoc_machine_probe … ret = -22</code>: no sound card, a stalled audio HAL, and system_server waiting forever on SoundTrigger. KernelSU was innocent. The config diff proved it — the only differences were the KSU lines. Lesson: when the evidence acquits your suspect, believe it.</p></article>
+    <article class="note rv in d1"><div class="d">2026 · 12 · 06</div><h3>Patched images knock on a different door</h3>
+      <p>On the Moto G67 Power, bootloader-mode fastboot rejects modified images — "Preflash validation failed" — even with the bootloader unlocked. The same image flashes happily from <code>fastbootd</code>. And the ramdisk doesn't live in boot.img at all; it's in <code>init_boot</code>. Two facts that cost an afternoon and are now worth a career of not re-learning them.</p></article>
+    <article class="note rv in d2"><div class="d">2026 · 12 · 07</div><h3>The Android that froze in a window</h3>
+      <p>Waydroid's container holds a bind to its display server's socket. Restart the display server and Android keeps rendering into a dead socket — grey window, frozen UI. The fix is a full choreography: stop session, stop container, fresh Weston, start container, then show UI. Eighteen seconds, every time. Session-only restarts fix nothing; the bind is the bug.</p></article>
+    <article class="note rv"><div class="d">2026 · 12 · 07</div><h3>My server died. It came back as rex.</h3>
+      <p>The Debian install that hosted everything — dashboard, bug-bounty kit, phone lab — was wiped when the same laptop got a fresh install. Losses: real. Recovery: one day. Notes and code now live in GitHub repos, and the phone's rescue images live on a Ventoy drive <i>and</i> the new machine <i>and</i> GitHub. Backups are a personality trait now.</p></article>
+    <article class="note rv d1"><div class="d">2026 · 12 · 07</div><h3>Blur is a liar</h3>
+      <p>A frosted-glass blur on my desktop compositor fogged every menu, then smeared a band across the screen once an Android window opened. Two rounds of exclude-lists later, the honest fix was <code>blur-method = "none"</code>. It looks sharper than the blur ever did. Restraint beats effects — in compositors and in portfolios.</p></article>
+    <article class="note rv d2"><div class="d">ALWAYS</div><h3>Verify, then trust</h3>
+      <p>Every failure in these notes had the same shape: an assumption that skipped a check. Read the state before repeating the command. Screenshot before claiming the fix. The machine always tells the truth — if you ask it properly.</p></article>
+  </div>
+  <footer>
+    <span>© <span id="yr">2026</span> Keshav Kumar · CyberZen</span>
+    <span><a href="work.html">← Work</a> · <a href="about.html">About →</a></span>
+    <span>Written from real logs, not imagination.</span>
+  </footer>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

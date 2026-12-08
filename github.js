@@ -143,15 +143,66 @@
     grid.appendChild(box);
   }
 
+  // Home page: compact list of the 5 most recently updated repos.
+  // The API returns repos sorted by "updated", so order is preserved.
+  function renderRecent(data) {
+    var box = document.getElementById("recentRepos");
+    if (!box) return;
+    var repos = (Array.isArray(data.repos) ? data.repos : [])
+      .filter(function (r) { return !r.fork; })
+      .slice(0, 5);
+    box.textContent = "";
+    if (!repos.length) {
+      var empty = document.createElement("div");
+      empty.className = "api-state";
+      empty.textContent = "No public repositories returned by the GitHub API.";
+      box.appendChild(empty);
+      return;
+    }
+    repos.forEach(function (r) {
+      var item = document.createElement("a");
+      item.className = "recent-item";
+      item.href = r.html_url;
+      item.target = "_blank";
+      item.rel = "noopener";
+
+      var name = document.createElement("span");
+      name.className = "recent-name";
+      name.textContent = r.name;
+      item.appendChild(name);
+
+      var meta = document.createElement("span");
+      meta.className = "recent-meta";
+      meta.textContent = (r.language ? r.language + " · " : "") + "updated " + relDate(r.updated_at);
+      item.appendChild(meta);
+
+      box.appendChild(item);
+    });
+  }
+
+  function failRecent() {
+    var box = document.getElementById("recentRepos");
+    if (!box) return;
+    box.textContent = "";
+    var err = document.createElement("div");
+    err.className = "api-state error";
+    err.textContent = "GitHub activity unavailable right now — the API could not be reached. " +
+      "Browse the repositories directly at github.com/" + USER + ".";
+    box.appendChild(err);
+  }
+
   var wantsStats = document.querySelector("[data-gh]");
   var wantsRepos = document.getElementById("repoGrid");
-  if (!wantsStats && !wantsRepos) return;
+  var wantsRecent = document.getElementById("recentRepos");
+  if (!wantsStats && !wantsRepos && !wantsRecent) return;
 
   load().then(function (data) {
     if (wantsStats) renderStats(data);
     if (wantsRepos) renderRepos(data);
+    if (wantsRecent) renderRecent(data);
   }).catch(function () {
     if (wantsStats) failStats();
     if (wantsRepos) failRepos();
+    if (wantsRecent) failRecent();
   });
 })();

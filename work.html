@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){try{if(localStorage.getItem("cz-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 <title>Work — Keshav Kumar · ANLR, DeviceLab, Hardware Intelligence, AndroLink</title>
 <meta name="description" content="Selected work of Keshav Kumar: ANLR (Debian on Android), DEVH DeviceLab, Linux Hardware Intelligence, AndroLink and the SRC BEAST API — systems and DevOps engineering, shipped and deployed. Plus every public repository, live from the GitHub API.">
 <link rel="canonical" href="https://z3ngenz.github.io/work.html">
@@ -13,17 +14,17 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Work — Keshav Kumar">
 <meta name="twitter:description" content="Five production projects across Android internals, Linux systems and DevOps tooling. All open source, most live.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Cpath d='M16 20l14 12-14 12' fill='none' stroke='%233DDC84' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 46h16' stroke='%233DDC84' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23D95C36'/%3E%3Ctext x='32' y='45' font-family='Georgia, serif' font-size='36' font-weight='700' fill='%23F4F0E8' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="header-in">
-    <a class="logo" href="index.html">Keshav Kumar<span class="logo-sub">z3nGENZ</span></a>
+    <a class="logo" href="index.html">Keshav Kumar<span class="logo-tag">CYBERZEN</span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="index.html"><i>01</i>Home</a>
       <a href="work.html" class="on" aria-current="page"><i>02</i>Work</a>
@@ -31,26 +32,36 @@
       <a href="about.html"><i>04</i>About</a>
       <a href="contact.html"><i>05</i>Contact</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
   </div>
 </header>
 
 <main class="wrap" id="main">
   <div class="page-head">
     <div class="sec-head rv in"><span class="no">01</span><h2>Selected work</h2><span class="note">Systems · Android · DevOps</span></div>
-    <p class="lede" style="margin-top:18px">Five production projects. Each one is public, most are deployed and reachable right now — follow the live links to the running services. Filter by area, and expand any project for its technical details.</p>
+    <p class="lede" style="margin-top:18px">Five production projects. Each one is public, most are deployed and reachable right now — follow the live links to the running services. Filter by area, search the stack, and expand any project for its technical details.</p>
   </div>
 
-  <div class="filters" role="group" aria-label="Filter projects by category">
-    <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" class="chip" data-filter="linux" aria-pressed="false">Linux</button>
-    <button type="button" class="chip" data-filter="android" aria-pressed="false">Android</button>
-    <button type="button" class="chip" data-filter="rust" aria-pressed="false">Rust</button>
-    <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
-    <button type="button" class="chip" data-filter="go" aria-pressed="false">Go</button>
-    <button type="button" class="chip" data-filter="c" aria-pressed="false">C / C++</button>
-    <button type="button" class="chip" data-filter="devops" aria-pressed="false">DevOps</button>
+  <div class="work-controls">
+    <div class="filters" role="group" aria-label="Filter projects by category">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="linux" aria-pressed="false">Linux</button>
+      <button type="button" class="chip" data-filter="android" aria-pressed="false">Android</button>
+      <button type="button" class="chip" data-filter="rust" aria-pressed="false">Rust</button>
+      <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
+      <button type="button" class="chip" data-filter="go" aria-pressed="false">Go</button>
+      <button type="button" class="chip" data-filter="c" aria-pressed="false">C / C++</button>
+      <button type="button" class="chip" data-filter="devops" aria-pressed="false">DevOps</button>
+    </div>
+    <div class="search-box">
+      <label class="visually-hidden" for="projectSearch">Search projects</label>
+      <input type="search" id="projectSearch" placeholder="Search projects, stack…" autocomplete="off">
+    </div>
   </div>
-  <p class="filter-empty" id="filterEmpty">No projects in this category yet.</p>
+  <p class="filter-empty" id="filterEmpty">No projects match — try a different search or category.</p>
 
   <div class="entries" id="projectList">
     <article class="entry" data-cats="linux android rust c">
@@ -58,6 +69,7 @@
       <div class="entry-body">
         <div class="k">Android Runtime · Systems</div>
         <h3>Android Native Linux Runtime — ANLR<span class="ver">v0.3.0</span></h3>
+        <p class="made"><span class="made-badge">Hybrid — directed by Keshav · built with AI assistance</span></p>
         <p class="problem">Problem: stock Android offers no supported route to a real Linux userspace.</p>
         <p>ANLR runs a complete Debian 13 ARM64 environment on Android. A Rust runtime core manages the rootless PRoot engine, a Kotlin app provides an in-app rootfs catalog with SHA-256-verified downloads, and a C/JNI layer implements a true pseudo-terminal — backed by an xterm terminal emulator written from scratch — so interactive shells, apt and full-screen programs behave exactly as they do on a desktop.</p>
         <figure class="entry-media">
@@ -91,6 +103,7 @@
       <div class="entry-body">
         <div class="k">Diagnostics Platform · Linux Tooling</div>
         <h3>DEVH DeviceLab<span class="ver">v1.0.0</span></h3>
+        <p class="made"><span class="made-badge">Hybrid — directed by Keshav · built with AI assistance</span></p>
         <p class="problem">Problem: Android device diagnostics meant scattered adb/fastboot commands and manual note-taking.</p>
         <p>DeviceLab is a single professional platform for Linux: connect any Android device over USB or wireless ADB and run complete hardware, battery, storage and security audits, receive a 0–100 device health score, and export structured JSON/HTML reports. A live web dashboard streams device state in real time, and the tool ships as a proper .deb package with CI on every change.</p>
         <ul>
@@ -120,6 +133,7 @@
       <div class="entry-body">
         <div class="k">Monitoring Engine · C Systems</div>
         <h3>Linux Hardware Intelligence<span class="ver">v0.1.0</span></h3>
+        <p class="made"><span class="made-badge">Hybrid — directed by Keshav · built with AI assistance</span></p>
         <p class="problem">Problem: knowing what a Linux machine actually contains — and when that changes — usually means five different tools.</p>
         <p>A hardware discovery and monitoring engine written in C11: it inventories CPU, memory, GPUs, storage with SMART health, the full PCI/USB device tree and thermal sensors, then detects changes between snapshots so hardware swaps never go unnoticed. Results stream to a live web dashboard, deployed as a systemd service.</p>
         <ul>
@@ -149,6 +163,7 @@
       <div class="entry-body">
         <div class="k">Device Bridge · Go Services</div>
         <h3>AndroLink<span class="ver">Linux ↔ Android</span></h3>
+        <p class="made"><span class="made-badge">Hybrid — directed by Keshav · built with AI assistance</span></p>
         <p class="problem">Problem: managing several Android devices from a Linux workstation meant repetitive, unaudited manual steps.</p>
         <p>AndroLink is one Go CLI — and a full-control web console — for every device on the desk: USB and wireless ADB with pairing, SSH/SFTP as a second transport, file transfer, log collection and remote command execution. Every action is written to a SQLite audit log, and a built-in scheduler runs recurring device tasks unattended.</p>
         <ul>
@@ -220,12 +235,12 @@
   </footer>
 </main>
 
-<nav class="dock" aria-label="Quick navigation">
-  <a class="dock-item" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.6V20h11.6V9.6"/><path d="M9.8 20v-5.2h4.4V20"/></svg><span>Home</span></a>
-  <a class="dock-item active" href="work.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 12.8h18"/></svg><span>Work</span></a>
-  <a class="dock-item" href="lab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.2 17.6A2.3 2.3 0 0 0 7.3 21h9.4a2.3 2.3 0 0 0 2.1-3.4L13.5 8.2V3"/><path d="M7.6 14.5h8.8"/></svg><span>Lab</span></a>
-  <a class="dock-item" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20.2c1.1-3.3 3.8-5 7-5s5.9 1.7 7 5"/></svg><span>About</span></a>
-  <a class="dock-item" href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7.5 8 6 8-6"/></svg><span>Contact</span></a>
+<nav class="tabbar" aria-label="Quick navigation">
+  <a class="tab-item" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.6V20h11.6V9.6"/><path d="M9.8 20v-5.2h4.4V20"/></svg><span>Home</span></a>
+  <a class="tab-item active" href="work.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 12.8h18"/></svg><span>Work</span></a>
+  <a class="tab-item" href="lab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.2 17.6A2.3 2.3 0 0 0 7.3 21h9.4a2.3 2.3 0 0 0 2.1-3.4L13.5 8.2V3"/><path d="M7.6 14.5h8.8"/></svg><span>Lab</span></a>
+  <a class="tab-item" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20.2c1.1-3.3 3.8-5 7-5s5.9 1.7 7 5"/></svg><span>About</span></a>
+  <a class="tab-item" href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7.5 8 6 8-6"/></svg><span>Contact</span></a>
 </nav>
 
 <script src="site.js"></script>
@@ -233,26 +248,37 @@
 <script src="assistant-data.js"></script>
 <script src="assistant.js"></script>
 <script>
-// Work page category filters.
+// Work page category filters + text search (combined).
 (function () {
   var chips = document.querySelectorAll("[data-filter]");
   var entries = document.querySelectorAll("#projectList .entry");
   var empty = document.getElementById("filterEmpty");
+  var search = document.getElementById("projectSearch");
+  var activeFilter = "all";
+
+  function apply() {
+    var q = search ? search.value.trim().toLowerCase() : "";
+    var visible = 0;
+    entries.forEach(function (e) {
+      var cats = (e.getAttribute("data-cats") || "").split(" ");
+      var catOk = activeFilter === "all" || cats.indexOf(activeFilter) !== -1;
+      var textOk = !q || e.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = catOk && textOk;
+      e.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    empty.style.display = visible ? "none" : "block";
+  }
+
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
       chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
       chip.setAttribute("aria-pressed", "true");
-      var f = chip.getAttribute("data-filter");
-      var visible = 0;
-      entries.forEach(function (e) {
-        var cats = (e.getAttribute("data-cats") || "").split(" ");
-        var show = f === "all" || cats.indexOf(f) !== -1;
-        e.style.display = show ? "" : "none";
-        if (show) visible++;
-      });
-      empty.style.display = visible ? "none" : "block";
+      activeFilter = chip.getAttribute("data-filter");
+      apply();
     });
   });
+  if (search) search.addEventListener("input", apply);
 })();
 </script>
 </body>

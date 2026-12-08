@@ -3,89 +3,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Keshav Kumar — Builder of Web Apps, APIs & Rooted Androids</title>
-<meta name="description" content="Keshav Kumar (Deva / CyberZen), Class 12 PCM student from Bihar, India. I build web apps, APIs, Android mods and Linux systems — and debug them until they confess.">
+<title>Keshav Kumar — Student Developer · Linux Systems, Android Internals & DevOps Tooling</title>
+<meta name="description" content="Keshav Kumar is a student developer from Bihar, India building Linux systems tooling, Android internals and DevOps automation — DeviceLab, AndroLink, ANLR and more, deployed in production on his own server.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keshav Kumar — Student Developer">
+<meta property="og:description" content="Linux systems, Android internals & DevOps tooling. 10+ shipped projects, 4 production deployments, all open source.">
+<meta property="og:url" content="https://z3ngenz.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Cpath d='M18 22l12 10-12 10' fill='none' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="grain"></div>
 <header>
-  <a class="logo" href="index.html">keshav<b>@</b>cyberzen<b>:~$</b></a>
-  <nav>
-    <a href="work.html"><i>01</i>Work</a><a href="notes.html"><i>02</i>Field notes</a><a href="about.html"><i>03</i>About</a><a href="contact.html"><i>04</i>Contact</a>
-  </nav>
-  <div id="clock">Bihar, IN — --:--:--</div>
+  <div class="header-in">
+    <a class="logo" href="index.html">keshav<b>@</b>systems<span class="dot">:~$</span></a>
+    <nav>
+      <a href="work.html"><i>01</i>Work</a><a href="about.html"><i>02</i>About</a><a href="contact.html"><i>03</i>Contact</a>
+    </nav>
+    <div class="loc">BIHAR, IN · IST</div>
+  </div>
 </header>
 
 <main class="wrap">
   <div class="hero">
-    <div class="term rv in"><span class="p">keshav@cyberzen:~$</span> whoami<span class="cursor"></span></div>
-    <h1 class="rv in d1">Keshav<br><span class="hollow">Kumar</span> <span class="gold">—</span><br>Deva</h1>
-    <div class="role rv in d2">I build <em>web apps &amp; APIs</em>, rebrand Android apps, and root phones <em>at kernel level</em> — then debug them until the logs confess.</div>
-    <p class="lede rv in d2">Class 12 (PCM) student at Delhi Public School, Bihar — graduating 2027. Everything here is real: shipped code, published videos, and one very stubborn smartphone. No stock photos, no borrowed projects.</p>
+    <span class="eyebrow rv in">Available for internships · Class of 2027</span>
+    <h1 class="rv in d1">Keshav <span class="accent">Kumar</span></h1>
+    <div class="role rv in d2">Student Developer — <em>Linux Systems</em>, <em>Android Internals</em> &amp; <em>DevOps Tooling</em></div>
+    <p class="lede rv in d2">I design, build and deploy systems software end to end: device diagnostics, hardware monitoring engines, Linux↔Android bridges and a full Debian runtime on Android — all running in production on my own server, all open source.</p>
     <div class="cta rv in d3">
-      <a class="btn magnetic" href="work.html">See the work →</a>
-      <a class="btn ghost magnetic" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">github.com/z3nGENZ ↗</a>
-    </div>
-    <div class="meta rv in d3">
-      <span><b>17</b> GitHub repos</span>
-      <span><b>10+</b> shipped projects</span>
-      <span><b>2</b> kernels built (0 booted — <a href="notes.html" style="color:var(--gold)">the story</a>)</span>
-      <span><b>1</b> phone, fully rooted</span>
+      <a class="btn" href="work.html">View the work →</a>
+      <a class="btn ghost" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">github.com/z3nGENZ ↗</a>
     </div>
   </div>
 
-  <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+  <div class="stats rv">
+    <div class="stat"><b>16</b><small>Public GitHub repos</small></div>
+    <div class="stat"><b>10<span>+</span></b><small>Shipped projects</small></div>
+    <div class="stat"><b>4</b><small>Production deployments</small></div>
+    <div class="stat"><b>5</b><small>Languages in production</small></div>
+  </div>
 
   <section>
-    <div class="sec-head rv"><span class="no">★</span><h2>Featured</h2><span class="note">the one people actually use</span></div>
-    <article class="case rv" id="caseCard">
-      <div class="txt">
-        <div class="k">Backend / API</div>
-        <h3>SRC BEAST API</h3>
-        <p>A license-key verification server for Android game apps, built like a production system — because people actually depend on it.</p>
+    <div class="sec-head rv"><span class="no">01</span><h2>Featured projects</h2><span class="note">SHIPPED · DEPLOYED · OPEN SOURCE</span></div>
+    <p class="sec-sub rv">Two flagship builds. The full list — including a C hardware engine, a Go device bridge and a production API — is on the work page.</p>
+    <div class="cards two">
+      <article class="card rv">
+        <div class="k">Android Runtime · Rust / Kotlin / C</div>
+        <h3>ANLR — Debian on Android<span class="ver">v0.3.0</span></h3>
+        <p class="problem">Android has no supported way to run a real Linux userspace. ANLR closes that gap.</p>
+        <p>A complete Debian 13 ARM64 environment running on stock Android: a Rust runtime core, a Kotlin app, and a C/JNI pseudo-terminal layer with a hand-written xterm emulator — so apt, shells and full-screen terminal programs work on the phone.</p>
         <ul>
-          <li><b>Device-limit enforcement</b> — a key stops working when it should</li>
-          <li><b>Admin API</b> — create, revoke &amp; renew keys behind a bearer token</li>
-          <li><b>Rate limiting</b> via Upstash Redis; data in Neon Postgres</li>
-          <li><b>Serverless</b> on Vercel, fully documented (API.md, DEPLOY.md)</li>
+          <li><b>Rootless PRoot engine</b> — no root, no unlocked bootloader required</li>
+          <li><b>In-app rootfs catalog</b> with SHA-256-verified downloads</li>
+          <li><b>Signed release APKs</b>, published on GitHub Releases</li>
         </ul>
-        <div class="stack">JavaScript · Node · Neon Postgres · Upstash Redis · Vercel</div>
-        <a class="go" href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener">Read the code ↗</a>
+        <div class="chips"><span class="chip">RUST</span><span class="chip">KOTLIN</span><span class="chip">C · JNI</span><span class="chip">ANDROID NDK</span><span class="chip">PROOT</span></div>
+        <div class="links">
+          <a class="repo" href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="k">Diagnostics Platform · Python</div>
+        <h3>DEVH DeviceLab<span class="ver">v1.0.0</span></h3>
+        <p class="problem">Diagnosing an Android device meant juggling raw adb commands. DeviceLab makes it one tool.</p>
+        <p>A professional diagnostics platform for Linux: connect a device over USB or wireless ADB and get hardware, battery, storage and security audits, a 0–100 device health score, and exportable JSON/HTML reports — with a live web dashboard on top.</p>
+        <ul>
+          <li><b>Full audit suite</b> — hardware, security posture, battery, partitions</li>
+          <li><b>Live dashboard</b> deployed as a production web service</li>
+          <li><b>CI-tested</b> and packaged as a native .deb release</li>
+        </ul>
+        <div class="chips"><span class="chip">PYTHON</span><span class="chip">TYPER</span><span class="chip">RICH</span><span class="chip">ADB</span><span class="chip">FASTBOOT</span></div>
+        <div class="links">
+          <a class="repo" href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener">Repository ↗</a>
+          <a href="https://rex.tail739afc.ts.net" target="_blank" rel="noopener">Live dashboard ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head rv"><span class="no">02</span><h2>Working stack</h2><span class="note">WHAT THE PROJECTS ACTUALLY USE</span></div>
+    <p class="sec-sub rv">No skill bars, no percentages — this is the stack the shipped work above is built and run with.</p>
+    <div class="skill-grid">
+      <div class="skill rv">
+        <h3>Languages</h3>
+        <ul>
+          <li><b>Python</b><span>CLI · tooling</span></li>
+          <li><b>Go</b><span>services · bridges</span></li>
+          <li><b>Rust</b><span>runtime core</span></li>
+          <li><b>C</b><span>engines · JNI</span></li>
+          <li><b>Kotlin</b><span>Android apps</span></li>
+        </ul>
       </div>
-      <div class="term-win" aria-hidden="true">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <div><span class="c"># a real key check, the way the server sees it</span></div>
-        <div><span class="g">$</span> <span class="w">curl -X POST api/verify</span></div>
-        <div>&nbsp;&nbsp;-d '{"key":"SRC-XXXX","device":"a91f…"}'</div>
-        <div>{</div>
-        <div>&nbsp;&nbsp;"valid": <span class="ok">true</span>,</div>
-        <div>&nbsp;&nbsp;"devices_used": 2, "devices_max": 3,</div>
-        <div>&nbsp;&nbsp;"expires": "2027-01-15"</div>
-        <div>}</div>
-        <div><span class="c"># device #4 tries the same key →</span></div>
-        <div>{ "valid": <span style="color:#e06c5f">false</span>, "reason": "device_limit" }</div>
+      <div class="skill rv">
+        <h3>Systems</h3>
+        <ul>
+          <li><b>Linux (Debian)</b><span>daily driver · server</span></li>
+          <li><b>systemd</b><span>service management</span></li>
+          <li><b>Android internals</b><span>ADB · Fastboot</span></li>
+          <li><b>SSH / SFTP</b><span>remote transport</span></li>
+          <li><b>SQLite</b><span>audit logs · state</span></li>
+        </ul>
       </div>
-    </article>
-    <a class="more-link rv" href="work.html">All projects — the full list →</a>
+      <div class="skill rv">
+        <h3>DevOps &amp; Delivery</h3>
+        <ul>
+          <li><b>GitHub Actions</b><span>CI on every repo</span></li>
+          <li><b>Git / GitHub</b><span>signed releases</span></li>
+          <li><b>Secure tunnels</b><span>Tailscale · Cloudflare</span></li>
+          <li><b>REST APIs</b><span>design · deployment</span></li>
+          <li><b>Packaging</b><span>.deb · APK · binaries</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head rv"><span class="no">03</span><h2>How it ships</h2><span class="note">THE DEPLOYMENT PIPELINE</span></div>
+    <p class="sec-sub rv">Every project follows the same production path — written, tested, released and run like real infrastructure, because it is.</p>
+    <div class="pipeline">
+      <div class="step rv"><div class="n">STEP 01</div><h4>Build</h4><p>Written on a Debian workstation with reproducible builds — CMake, Cargo, Go modules, Gradle.</p></div>
+      <div class="step rv"><div class="n">STEP 02</div><h4>Test in CI</h4><p>GitHub Actions runs the test suite on every push. Nothing merges red.</p></div>
+      <div class="step rv"><div class="n">STEP 03</div><h4>Release</h4><p>Versioned, signed artifacts — .deb packages, release APKs and static binaries on GitHub Releases.</p></div>
+      <div class="step rv"><div class="n">STEP 04</div><h4>Deploy</h4><p>systemd services on my own Linux server, exposed publicly through secure tunnels with live dashboards.</p></div>
+    </div>
+    <div class="deploy-note rv"><b>Running right now:</b> DeviceLab, Linux Hardware Intelligence and the AndroLink console are live production services — the live links on the <a href="work.html" style="color:var(--accent)">work page</a> go to the real deployments, not demos.</div>
   </section>
 
   <footer>
-    <span>© <span id="yr">2026</span> Keshav Kumar · CyberZen</span>
-    <span>Prefer a desktop? <a href="https://z3nGENZ.github.io/macos-portfolio/">Try the macOS version →</a></span>
-    <span>Vanilla HTML/CSS/JS — no framework, no template.</span>
+    <span>© 2026 Keshav Kumar · Bihar, India</span>
+    <span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub</a></span>
+    <span>Vanilla HTML / CSS / JS — no framework, no template.</span>
   </footer>
 </main>
-<div class="dock" role="navigation" aria-label="Quick navigation">
+
+<nav class="dock" aria-label="Quick navigation">
   <a class="dock-item active" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.6V20h11.6V9.6"/><path d="M9.8 20v-5.2h4.4V20"/></svg><span>Home</span></a>
   <a class="dock-item" href="work.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 12.8h18"/></svg><span>Work</span></a>
-  <a class="dock-item" href="notes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg><span>Notes</span></a>
   <a class="dock-item" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20.2c1.1-3.3 3.8-5 7-5s5.9 1.7 7 5"/></svg><span>About</span></a>
   <a class="dock-item" href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7.5 8 6 8-6"/></svg><span>Contact</span></a>
-</div>
+</nav>
 <script src="site.js"></script>
 </body>
 </html>

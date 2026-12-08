@@ -4,91 +4,131 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Work — Keshav Kumar</title>
-<meta name="description" content="Selected work of Keshav Kumar: DEVH DeviceLab, Linux Hardware Intelligence, ANDROLINK, ANLR (Debian on Android), SRC BEAST API, the KernelSU root investigation, D3V Calculator, d3v rebrand, MUSE HOME, rex workstation, education sites.">
+<meta name="description" content="Selected work of Keshav Kumar: ANLR (Debian on Android), DEVH DeviceLab, Linux Hardware Intelligence, AndroLink and the SRC BEAST API — systems and DevOps engineering, shipped and deployed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Work — Keshav Kumar">
+<meta property="og:description" content="Five production projects across Android internals, Linux systems and DevOps tooling. All open source, most live.">
+<meta property="og:url" content="https://z3ngenz.github.io/work.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Cpath d='M18 22l12 10-12 10' fill='none' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="grain"></div>
 <header>
-  <a class="logo" href="index.html">keshav<b>@</b>cyberzen<b>:~$</b></a>
-  <nav>
-    <a href="work.html" class="on"><i>01</i>Work</a><a href="notes.html"><i>02</i>Field notes</a><a href="about.html"><i>03</i>About</a><a href="contact.html"><i>04</i>Contact</a>
-  </nav>
-  <div id="clock">Bihar, IN — --:--:--</div>
+  <div class="header-in">
+    <a class="logo" href="index.html">keshav<b>@</b>systems<span class="dot">:~$</span></a>
+    <nav>
+      <a href="work.html" class="on"><i>01</i>Work</a><a href="about.html"><i>02</i>About</a><a href="contact.html"><i>03</i>Contact</a>
+    </nav>
+    <div class="loc">BIHAR, IN · IST</div>
+  </div>
 </header>
 
 <main class="wrap page">
-  <div class="sec-head rv in"><span class="no">01</span><h2>Selected work</h2><span class="note">2025 — 2026 · all real, all linked</span></div>
-  <div class="rows">
-    <a class="prow rv in" href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener">
-      <span class="idx">/01</span><h3>SRC BEAST API</h3><span class="arr">↗</span>
-      <p>Serverless license-key verification for Android game apps — device-limit enforcement, expiry, a token-protected admin API, Neon Postgres + Upstash Redis rate limiting, deployed on Vercel. Fully documented.</p>
-      <span class="tags">JAVASCRIPT · NODE · POSTGRES · REDIS · VERCEL</span></a>
-    <a class="prow rv" href="https://github.com/z3nGENZ/g67-power-root" target="_blank" rel="noopener">
-      <span class="idx">/02</span><h3>G67 Power — the KernelSU root</h3><span class="arr">↗</span>
-      <p>Bootloader unlock, Magisk, then two custom kernels I compiled myself that refused to boot. I read logcat and dmesg until the culprit confessed — a sound-driver probe failure — then shipped KernelSU on the stock kernel instead. Full investigation, documented.</p>
-      <span class="tags">ANDROID · KERNEL · FASTBOOT · LOGCAT FORENSICS</span></a>
-    <a class="prow rv" href="https://youtu.be/h4LicOPEsJE" target="_blank" rel="noopener">
-      <span class="idx">/03</span><h3>D3V Calculator</h3><span class="arr">↗</span>
-      <p>A scientific calculator with a hand-written expression parser — no eval(), because that's cheating. DEG/RAD, live preview, history, themes; checked against 30+ cases, then filmed as a full build video.</p>
-      <span class="tags">VANILLA JS · PARSER · YOUTUBE BUILD</span></a>
-    <a class="prow rv" href="https://github.com/z3nGENZ/d3v-apk" target="_blank" rel="noopener">
-      <span class="idx">/04</span><h3>d3v — Obsidian Gold</h3><span class="arr">↗</span>
-      <p>A complete rebrand of an open-source Android streaming app: obsidian black + Royal Gold theme, a redesigned icon family, and a clean signed release from my own keystore.</p>
-      <span class="tags">APK · UI THEMING · APKTOOL</span></a>
-    <a class="prow rv" href="https://github.com/z3nGENZ/muse-home" target="_blank" rel="noopener">
-      <span class="idx">/05</span><h3>MUSE HOME</h3><span class="arr">↗</span>
-      <p>A server dashboard I built for my own machine — Docker manager, live monitor, network centre, backups, even a live terminal view. FastAPI behind, Next.js in front, systemd keeping it honest.</p>
-      <span class="tags">FASTAPI · NEXT.JS · SYSTEMD · TAILSCALE</span></a>
-    <a class="prow rv" href="https://github.com/z3nGENZ/rex-setup" target="_blank" rel="noopener">
-      <span class="idx">/06</span><h3>rex — a Debian that looks like a Mac</h3><span class="arr">↗</span>
-      <p>My current workstation: Debian 13 with a WhiteSur macOS desktop, menu bar, dock and rounded everything — plus Waydroid running Android with Google apps inside it, and scripts that heal it when it sulks.</p>
-      <span class="tags">DEBIAN · XFCE · WAYDROID · AUTOMATION</span></a>
-    <a class="prow rv" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">
-      <span class="idx">/07</span><h3>Notebook websites for Class 10</h3><span class="arr">↗</span>
-      <p>Copy-ready practical-notebook sites built for Bihar Board students — Social Science (32 practicals, in Hindi) and Science editions. React + Vite, deployed via GitHub → Vercel. (Built for them — I'm in Class 12.)</p>
-      <span class="tags">REACT · VITE · EDUCATION</span></a>
-    <a class="prow rv" href="https://github.com/z3nGENZ/bugbounty-setup" target="_blank" rel="noopener">
-      <span class="idx">/08</span><h3>Bug Bounty Setup</h3><span class="arr">↗</span>
-      <p>My Bugcrowd hunting workspace — a strict scope-first playbook, a full recon toolkit (nuclei, ffuf, subfinder, httpx, nmap, SecLists) and a structured two-week plan for my first program.</p>
-      <span class="tags">SECURITY · RECON · PLAYBOOK</span></a>
-    <a class="prow rv" href="https://github.com/z3nGENZ/d3v-terminal" target="_blank" rel="noopener">
-      <span class="idx">/09</span><h3>D3V Terminal</h3><span class="arr">↗</span>
-      <p>A chat-mediated terminal workflow on a persistent tmux session — complete output + exit codes, working-directory persistence, and ask-first rules for anything destructive.</p>
-      <span class="tags">TMUX · WORKFLOW · AUTOMATION</span></a>
-    <div class="prow rv">
-      <span class="idx">/10</span><h3><a href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener">DEVH DeviceLab</a></h3><a class="arr" href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener">↗</a>
-      <p>Professional Android device diagnostics for Linux. Plug in a phone and it confesses everything — hardware, battery, storage, partitions, a full security audit and a 0–100 health score — exported as JSON/HTML reports, with a live web dashboard watching it all. Shipped v1.0.0.</p>
-      <span class="tags">PYTHON · TYPER · RICH · ADB · FASTBOOT &nbsp;·&nbsp; <a class="live" href="https://rex.tail739afc.ts.net" target="_blank" rel="noopener">LIVE DASHBOARD ↗</a></span></div>
-    <div class="prow rv">
-      <span class="idx">/11</span><h3><a href="https://github.com/z3nGENZ/linux-hardware-intelligence" target="_blank" rel="noopener">LINUX Hardware Intelligence</a></h3><a class="arr" href="https://github.com/z3nGENZ/linux-hardware-intelligence" target="_blank" rel="noopener">↗</a>
-      <p>A Linux hardware discovery &amp; monitoring engine written in C: CPU, RAM, both GPUs (NVIDIA + AMD), SMART disk health, the whole PCI/USB inventory and thermals — plus change detection that catches hardware swaps, and a live web dashboard. Shipped v0.1.0.</p>
-      <span class="tags">C11 · CMAKE · LIBPCI · SMART &nbsp;·&nbsp; <a class="live" href="https://rex.tail739afc.ts.net:8443" target="_blank" rel="noopener">LIVE DASHBOARD ↗</a></span></div>
-    <div class="prow rv">
-      <span class="idx">/12</span><h3><a href="https://github.com/z3nGENZ/androlink" target="_blank" rel="noopener">ANDROLINK</a></h3><a class="arr" href="https://github.com/z3nGENZ/androlink" target="_blank" rel="noopener">↗</a>
-      <p>A Linux ↔ Android bridge: one Go CLI for every device on the desk — USB/wireless ADB, pairing, SSH/SFTP transfers, remote exec with every action audit-logged to SQLite, a task scheduler, and a full-control web console.</p>
-      <span class="tags">GO · ADB · OPENSSH · SQLITE &nbsp;·&nbsp; <a class="live" href="https://rex.tail739afc.ts.net:10000" target="_blank" rel="noopener">LIVE CONSOLE ↗</a></span></div>
-    <div class="prow rv">
-      <span class="idx">/13</span><h3><a href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener">Android Native Linux Runtime — ANLR</a></h3><a class="arr" href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener">↗</a>
-      <p>Real Debian 13, running on Android. A rootless PRoot runtime with an in-app rootfs catalog (SHA-verified downloads) and a Termux-grade PTY terminal — hand-written xterm emulator, colours, extra-keys bar. <b>apt install</b> works on the phone, in your pocket. Shipped v0.3.0.</p>
-      <span class="tags">RUST · KOTLIN · C / JNI · ANDROID NDK</span></div>
+  <div class="sec-head rv in"><span class="no">01</span><h2>Selected work</h2><span class="note">SYSTEMS · ANDROID · DEVOPS</span></div>
+  <p class="lede rv in">Five production projects. Each one is public, most are deployed and reachable right now — follow the live links to the running services.</p>
+
+  <div class="cards" style="margin-top:40px">
+    <article class="card rv">
+      <div class="k">Android Runtime · Systems</div>
+      <h3>Android Native Linux Runtime — ANLR<span class="ver">v0.3.0</span></h3>
+      <p class="problem">Problem: stock Android offers no supported route to a real Linux userspace.</p>
+      <p>ANLR runs a complete Debian 13 ARM64 environment on Android. A Rust runtime core manages the rootless PRoot engine, a Kotlin app provides an in-app rootfs catalog with SHA-256-verified downloads, and a C/JNI layer implements a true pseudo-terminal — backed by an xterm terminal emulator written from scratch — so interactive shells, apt and full-screen programs behave exactly as they do on a desktop.</p>
+      <ul>
+        <li><b>Three-language architecture</b> — Rust core, Kotlin UI, C/JNI PTY bridge</li>
+        <li><b>Verified supply chain</b> — every rootfs image checksum-checked before install</li>
+        <li><b>Signed release APKs</b> shipped through GitHub Releases</li>
+      </ul>
+      <div class="chips"><span class="chip">RUST</span><span class="chip">KOTLIN</span><span class="chip">C · JNI</span><span class="chip">ANDROID NDK</span><span class="chip">PROOT</span><span class="chip">DEBIAN ARM64</span></div>
+      <div class="links">
+        <a class="repo" href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener">Repository ↗</a>
+      </div>
+    </article>
+
+    <article class="card rv">
+      <div class="k">Diagnostics Platform · Linux Tooling</div>
+      <h3>DEVH DeviceLab<span class="ver">v1.0.0</span></h3>
+      <p class="problem">Problem: Android device diagnostics meant scattered adb/fastboot commands and manual note-taking.</p>
+      <p>DeviceLab is a single professional platform for Linux: connect any Android device over USB or wireless ADB and run complete hardware, battery, storage and security audits, receive a 0–100 device health score, and export structured JSON/HTML reports. A live web dashboard streams device state in real time, and the tool ships as a proper .deb package with CI on every change.</p>
+      <ul>
+        <li><b>Audit coverage</b> — hardware, verified-boot/security posture, battery health, partitions, packages</li>
+        <li><b>Reporting engine</b> — machine-readable JSON and presentation-ready HTML</li>
+        <li><b>Deployed service</b> — the dashboard runs in production via systemd</li>
+      </ul>
+      <div class="chips"><span class="chip">PYTHON</span><span class="chip">TYPER</span><span class="chip">RICH</span><span class="chip">ADB</span><span class="chip">FASTBOOT</span><span class="chip">PYTEST</span></div>
+      <div class="links">
+        <a class="repo" href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener">Repository ↗</a>
+        <a href="https://rex.tail739afc.ts.net" target="_blank" rel="noopener">Live dashboard ↗</a>
+      </div>
+    </article>
+
+    <article class="card rv">
+      <div class="k">Monitoring Engine · C Systems</div>
+      <h3>Linux Hardware Intelligence<span class="ver">v0.1.0</span></h3>
+      <p class="problem">Problem: knowing what a Linux machine actually contains — and when that changes — usually means five different tools.</p>
+      <p>A hardware discovery and monitoring engine written in C11: it inventories CPU, memory, GPUs, storage with SMART health, the full PCI/USB device tree and thermal sensors, then detects changes between snapshots so hardware swaps never go unnoticed. Results stream to a live web dashboard, deployed as a systemd service.</p>
+      <ul>
+        <li><b>Native performance</b> — C11 + CMake, direct sysfs/procfs and libpci access</li>
+        <li><b>Change detection</b> — snapshot diffing across the entire device inventory</li>
+        <li><b>Production deployment</b> — systemd unit with a public live dashboard</li>
+      </ul>
+      <div class="chips"><span class="chip">C11</span><span class="chip">CMAKE</span><span class="chip">LIBPCI</span><span class="chip">SMART</span><span class="chip">SYSTEMD</span></div>
+      <div class="links">
+        <a class="repo" href="https://github.com/z3nGENZ/linux-hardware-intelligence" target="_blank" rel="noopener">Repository ↗</a>
+        <a href="https://rex.tail739afc.ts.net:8443" target="_blank" rel="noopener">Live dashboard ↗</a>
+      </div>
+    </article>
+
+    <article class="card rv">
+      <div class="k">Device Bridge · Go Services</div>
+      <h3>AndroLink<span class="ver">Linux ↔ Android</span></h3>
+      <p class="problem">Problem: managing several Android devices from a Linux workstation meant repetitive, unaudited manual steps.</p>
+      <p>AndroLink is one Go CLI — and a full-control web console — for every device on the desk: USB and wireless ADB with pairing, SSH/SFTP as a second transport, file transfer, log collection and remote command execution. Every action is written to a SQLite audit log, and a built-in scheduler runs recurring device tasks unattended.</p>
+      <ul>
+        <li><b>Multi-device by design</b> — one interface across USB, Wi-Fi and SSH transports</li>
+        <li><b>Auditability</b> — structured SQLite logs for every executed action</li>
+        <li><b>Automation</b> — scheduled tasks plus a web console, deployed publicly via systemd</li>
+      </ul>
+      <div class="chips"><span class="chip">GO</span><span class="chip">ADB</span><span class="chip">OPENSSH</span><span class="chip">SFTP</span><span class="chip">SQLITE</span></div>
+      <div class="links">
+        <a class="repo" href="https://github.com/z3nGENZ/androlink" target="_blank" rel="noopener">Repository ↗</a>
+        <a href="https://rex.tail739afc.ts.net:10000" target="_blank" rel="noopener">Live console ↗</a>
+      </div>
+    </article>
+
+    <article class="card rv">
+      <div class="k">Backend · Production API</div>
+      <h3>SRC BEAST API<span class="ver">In production</span></h3>
+      <p class="problem">Problem: Android game apps needed license enforcement that couldn't be bypassed by sharing a key.</p>
+      <p>A serverless license-key verification backend with real users depending on it: keys are bound to a device limit and enforced server-side, expiry is checked on every call, and a bearer-token-protected admin API handles creating, revoking and renewing keys. Rate limiting runs on Upstash Redis, data lives in Neon Postgres, and the service is deployed on Vercel with full API and deployment documentation.</p>
+      <ul>
+        <li><b>Device-limit enforcement</b> — a key stops working exactly when it should</li>
+        <li><b>Admin API</b> — full key lifecycle behind token authentication</li>
+        <li><b>Serverless architecture</b> — Postgres + Redis + Vercel, zero servers to babysit</li>
+      </ul>
+      <div class="chips"><span class="chip">JAVASCRIPT</span><span class="chip">NODE</span><span class="chip">NEON POSTGRES</span><span class="chip">UPSTASH REDIS</span><span class="chip">VERCEL</span></div>
+      <div class="links">
+        <a class="repo" href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener">Repository ↗</a>
+      </div>
+    </article>
   </div>
+
   <footer>
-    <span>© <span id="yr">2026</span> Keshav Kumar · CyberZen</span>
-    <span><a href="index.html">← Home</a> · <a href="notes.html">Field notes →</a></span>
-    <span>Set in Space Grotesk, Inter &amp; JetBrains Mono.</span>
+    <span>© 2026 Keshav Kumar · Bihar, India</span>
+    <span><a href="index.html">← Home</a> · <a href="about.html">About →</a></span>
+    <span>More experiments: <a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">github.com/z3nGENZ</a></span>
   </footer>
 </main>
-<div class="dock" role="navigation" aria-label="Quick navigation">
+
+<nav class="dock" aria-label="Quick navigation">
   <a class="dock-item" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.6V20h11.6V9.6"/><path d="M9.8 20v-5.2h4.4V20"/></svg><span>Home</span></a>
   <a class="dock-item active" href="work.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 12.8h18"/></svg><span>Work</span></a>
-  <a class="dock-item" href="notes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg><span>Notes</span></a>
   <a class="dock-item" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20.2c1.1-3.3 3.8-5 7-5s5.9 1.7 7 5"/></svg><span>About</span></a>
   <a class="dock-item" href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7.5 8 6 8-6"/></svg><span>Contact</span></a>
-</div>
+</nav>
 <script src="site.js"></script>
 </body>
 </html>

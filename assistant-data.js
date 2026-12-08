@@ -10,7 +10,7 @@ window.ASSISTANT_DATA = {
     school: "Delhi Public School, Bihar — Class 12 (PCM), graduating 2027",
     email: "z3nxyron@gmail.com",
     github: "https://github.com/z3nGENZ",
-    lookingFor: "Internships (software, Android, Linux or DevOps), mentorship from systems engineers, and collaborations on open-source tooling and infrastructure."
+    lookingFor: "Not looking for work right now — focused on school (Class of 2027) and building open-source systems projects."
   },
 
   projects: [
@@ -93,7 +93,7 @@ window.ASSISTANT_DATA = {
     {
       id: "internships",
       keywords: ["internship", "intern", "hire", "hiring", "job", "opportunit", "looking for", "available", "work with"],
-      answer: "Yes — Keshav is open to internships in software, Android, Linux or DevOps, as well as mentorship from engineers working on systems software and collaborations on open-source tooling. He graduates school in 2027. The fastest way to reach him is email: z3nxyron@gmail.com."
+      answer: "Keshav isn't looking for a job or an internship right now — he's a Class 12 student (graduating 2027) focused on building his systems projects in the open. He's always happy to talk about the projects themselves, though. The fastest way to reach him is email: z3nxyron@gmail.com."
     },
     {
       id: "contact",

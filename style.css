@@ -14,7 +14,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.
   animation:grain 9s steps(6) infinite}
 @keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-2%,2%)}40%{transform:translate(2%,-1%)}60%{transform:translate(-1%,-2%)}80%{transform:translate(1%,2%)}}
 header{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;
-  padding:16px clamp(20px,4vw,44px);background:rgba(12,13,16,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  padding:16px clamp(20px,4vw,44px);background:rgba(16,17,22,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--line)}
 .logo{font-family:var(--mono);font-size:14px;color:var(--ink);text-decoration:none}
 .logo b{color:var(--gold);font-weight:700}
 nav{display:flex;gap:30px;align-items:center}
@@ -54,11 +54,6 @@ section{padding:clamp(80px,11vw,130px) 0 0}
 .btn.ghost:hover{color:var(--gold);border-color:var(--gold);background:transparent}
 .hero .meta{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap;margin-top:clamp(48px,7vw,76px);padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .hero .meta b{color:var(--ink);font-weight:700}
-/* profile photo */
-.hero-photo,.about-photo{border:1px solid rgba(255,194,71,.45);border-radius:20px;object-fit:cover;object-position:center 18%;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.hero .hero-photo{float:right;width:min(290px,36vw);aspect-ratio:4/5;margin:6px 0 20px 30px}
-@media(max-width:640px){.hero .hero-photo{float:none;display:block;width:min(320px,80vw);margin:0 0 26px}}
-.about-photo{display:block;width:100%;max-width:400px;aspect-ratio:4/5;margin-bottom:24px}
 .marquee{margin-top:clamp(56px,8vw,90px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:15px 0;white-space:nowrap}
 .marquee .track{display:inline-block;animation:mq 30s linear infinite;font-family:var(--disp);font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .marquee .track span{margin:0 22px}
@@ -137,4 +132,27 @@ section{padding:clamp(80px,11vw,130px) 0 0}
 .socials svg{width:17px;height:17px;fill:currentColor}
 footer{margin-top:clamp(80px,10vw,120px);border-top:1px solid var(--line);padding:26px 0 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--faint)}
 footer a{color:var(--gold);text-decoration:none}
+/* glass dock navigation — floating bottom bar on phones, side bar on desktop */
+body{padding-bottom:106px}
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;
+  display:flex;gap:4px;align-items:flex-end;padding:9px 10px;border-radius:28px;
+  background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+.dock-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px;padding:7px 8px 6px;border-radius:19px;
+  color:var(--muted);text-decoration:none;position:relative;
+  transition:transform .25s var(--ease),color .25s,background .25s}
+.dock-item svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dock-item span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;line-height:1}
+.dock-item:hover{color:var(--ink);transform:translateY(-3px) scale(1.12)}
+.dock-item:active{transform:translateY(-1px) scale(1.05)}
+.dock-item.active{color:var(--gold);background:rgba(255,194,71,.14);transform:translateY(-2px)}
+.dock-item.active::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold)}
+@media(min-width:900px){
+  body{padding-bottom:0;padding-left:106px}
+  .dock{left:18px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;align-items:center;padding:12px 9px}
+  .dock-item:hover{transform:translateX(3px) scale(1.12)}
+  .dock-item:active{transform:translateX(1px) scale(1.05)}
+  .dock-item.active{transform:translateX(2px)}
+  .dock-item.active::after{left:auto;right:-6px;top:50%;bottom:auto;transform:translateY(-50%)}
+}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}

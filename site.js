@@ -1,4 +1,5 @@
-// Portfolio — scroll reveal only. No libraries, no tracking.
+// Portfolio — gentle entrance for headings only (elements with .rv).
+// No libraries, no tracking.
 (function () {
   var els = document.querySelectorAll(".rv");
   if (!("IntersectionObserver" in window)) {

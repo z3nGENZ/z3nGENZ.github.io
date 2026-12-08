@@ -10,108 +10,122 @@
 <meta property="og:description" content="Five production projects across Android internals, Linux systems and DevOps tooling. All open source, most live.">
 <meta property="og:url" content="https://z3ngenz.github.io/work.html">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090c'/%3E%3Cpath d='M18 22l12 10-12 10' fill='none' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1B17'/%3E%3Cpath d='M18 22l12 10-12 10' fill='none' stroke='%23C2410C' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%23C2410C' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <div class="header-in">
-    <a class="logo" href="index.html">keshav<b>@</b>systems<span class="dot">:~$</span></a>
+    <a class="logo" href="index.html">Keshav Kumar</a>
     <nav>
       <a href="work.html" class="on"><i>01</i>Work</a><a href="about.html"><i>02</i>About</a><a href="contact.html"><i>03</i>Contact</a>
     </nav>
-    <div class="loc">BIHAR, IN · IST</div>
   </div>
 </header>
 
 <main class="wrap page">
-  <div class="sec-head rv in"><span class="no">01</span><h2>Selected work</h2><span class="note">SYSTEMS · ANDROID · DEVOPS</span></div>
-  <p class="lede rv in">Five production projects. Each one is public, most are deployed and reachable right now — follow the live links to the running services.</p>
+  <div class="sec-head rv in"><span class="no">01</span><h2>Selected work</h2><span class="note">Systems · Android · DevOps</span></div>
+  <p class="lede">Five production projects. Each one is public, most are deployed and reachable right now — follow the live links to the running services.</p>
 
-  <div class="cards" style="margin-top:40px">
-    <article class="card rv">
-      <div class="k">Android Runtime · Systems</div>
-      <h3>Android Native Linux Runtime — ANLR<span class="ver">v0.3.0</span></h3>
-      <p class="problem">Problem: stock Android offers no supported route to a real Linux userspace.</p>
-      <p>ANLR runs a complete Debian 13 ARM64 environment on Android. A Rust runtime core manages the rootless PRoot engine, a Kotlin app provides an in-app rootfs catalog with SHA-256-verified downloads, and a C/JNI layer implements a true pseudo-terminal — backed by an xterm terminal emulator written from scratch — so interactive shells, apt and full-screen programs behave exactly as they do on a desktop.</p>
-      <ul>
-        <li><b>Three-language architecture</b> — Rust core, Kotlin UI, C/JNI PTY bridge</li>
-        <li><b>Verified supply chain</b> — every rootfs image checksum-checked before install</li>
-        <li><b>Signed release APKs</b> shipped through GitHub Releases</li>
-      </ul>
-      <div class="chips"><span class="chip">RUST</span><span class="chip">KOTLIN</span><span class="chip">C · JNI</span><span class="chip">ANDROID NDK</span><span class="chip">PROOT</span><span class="chip">DEBIAN ARM64</span></div>
-      <div class="links">
-        <a class="repo" href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener">Repository ↗</a>
+  <div class="entries">
+    <article class="entry">
+      <span class="idx">01</span>
+      <div class="entry-body">
+        <div class="k">Android Runtime · Systems</div>
+        <h3>Android Native Linux Runtime — ANLR<span class="ver">v0.3.0</span></h3>
+        <p class="problem">Problem: stock Android offers no supported route to a real Linux userspace.</p>
+        <p>ANLR runs a complete Debian 13 ARM64 environment on Android. A Rust runtime core manages the rootless PRoot engine, a Kotlin app provides an in-app rootfs catalog with SHA-256-verified downloads, and a C/JNI layer implements a true pseudo-terminal — backed by an xterm terminal emulator written from scratch — so interactive shells, apt and full-screen programs behave exactly as they do on a desktop.</p>
+        <ul>
+          <li><b>Three-language architecture</b> — Rust core, Kotlin UI, C/JNI PTY bridge</li>
+          <li><b>Verified supply chain</b> — every rootfs image checksum-checked before install</li>
+          <li><b>Signed release APKs</b> shipped through GitHub Releases</li>
+        </ul>
+        <div class="stack">Rust · Kotlin · C · JNI · Android NDK · Proot · Debian ARM64</div>
+        <div class="links">
+          <a href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
       </div>
     </article>
 
-    <article class="card rv">
-      <div class="k">Diagnostics Platform · Linux Tooling</div>
-      <h3>DEVH DeviceLab<span class="ver">v1.0.0</span></h3>
-      <p class="problem">Problem: Android device diagnostics meant scattered adb/fastboot commands and manual note-taking.</p>
-      <p>DeviceLab is a single professional platform for Linux: connect any Android device over USB or wireless ADB and run complete hardware, battery, storage and security audits, receive a 0–100 device health score, and export structured JSON/HTML reports. A live web dashboard streams device state in real time, and the tool ships as a proper .deb package with CI on every change.</p>
-      <ul>
-        <li><b>Audit coverage</b> — hardware, verified-boot/security posture, battery health, partitions, packages</li>
-        <li><b>Reporting engine</b> — machine-readable JSON and presentation-ready HTML</li>
-        <li><b>Deployed service</b> — the dashboard runs in production via systemd</li>
-      </ul>
-      <div class="chips"><span class="chip">PYTHON</span><span class="chip">TYPER</span><span class="chip">RICH</span><span class="chip">ADB</span><span class="chip">FASTBOOT</span><span class="chip">PYTEST</span></div>
-      <div class="links">
-        <a class="repo" href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener">Repository ↗</a>
-        <a href="https://rex.tail739afc.ts.net" target="_blank" rel="noopener">Live dashboard ↗</a>
+    <article class="entry">
+      <span class="idx">02</span>
+      <div class="entry-body">
+        <div class="k">Diagnostics Platform · Linux Tooling</div>
+        <h3>DEVH DeviceLab<span class="ver">v1.0.0</span></h3>
+        <p class="problem">Problem: Android device diagnostics meant scattered adb/fastboot commands and manual note-taking.</p>
+        <p>DeviceLab is a single professional platform for Linux: connect any Android device over USB or wireless ADB and run complete hardware, battery, storage and security audits, receive a 0–100 device health score, and export structured JSON/HTML reports. A live web dashboard streams device state in real time, and the tool ships as a proper .deb package with CI on every change.</p>
+        <ul>
+          <li><b>Audit coverage</b> — hardware, verified-boot/security posture, battery health, partitions, packages</li>
+          <li><b>Reporting engine</b> — machine-readable JSON and presentation-ready HTML</li>
+          <li><b>Deployed service</b> — the dashboard runs in production via systemd</li>
+        </ul>
+        <div class="stack">Python · Typer · Rich · ADB · Fastboot · Pytest</div>
+        <div class="links">
+          <a href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener">Repository ↗</a>
+          <a href="https://rex.tail739afc.ts.net" target="_blank" rel="noopener">Live dashboard ↗</a>
+        </div>
       </div>
     </article>
 
-    <article class="card rv">
-      <div class="k">Monitoring Engine · C Systems</div>
-      <h3>Linux Hardware Intelligence<span class="ver">v0.1.0</span></h3>
-      <p class="problem">Problem: knowing what a Linux machine actually contains — and when that changes — usually means five different tools.</p>
-      <p>A hardware discovery and monitoring engine written in C11: it inventories CPU, memory, GPUs, storage with SMART health, the full PCI/USB device tree and thermal sensors, then detects changes between snapshots so hardware swaps never go unnoticed. Results stream to a live web dashboard, deployed as a systemd service.</p>
-      <ul>
-        <li><b>Native performance</b> — C11 + CMake, direct sysfs/procfs and libpci access</li>
-        <li><b>Change detection</b> — snapshot diffing across the entire device inventory</li>
-        <li><b>Production deployment</b> — systemd unit with a public live dashboard</li>
-      </ul>
-      <div class="chips"><span class="chip">C11</span><span class="chip">CMAKE</span><span class="chip">LIBPCI</span><span class="chip">SMART</span><span class="chip">SYSTEMD</span></div>
-      <div class="links">
-        <a class="repo" href="https://github.com/z3nGENZ/linux-hardware-intelligence" target="_blank" rel="noopener">Repository ↗</a>
-        <a href="https://rex.tail739afc.ts.net:8443" target="_blank" rel="noopener">Live dashboard ↗</a>
+    <article class="entry">
+      <span class="idx">03</span>
+      <div class="entry-body">
+        <div class="k">Monitoring Engine · C Systems</div>
+        <h3>Linux Hardware Intelligence<span class="ver">v0.1.0</span></h3>
+        <p class="problem">Problem: knowing what a Linux machine actually contains — and when that changes — usually means five different tools.</p>
+        <p>A hardware discovery and monitoring engine written in C11: it inventories CPU, memory, GPUs, storage with SMART health, the full PCI/USB device tree and thermal sensors, then detects changes between snapshots so hardware swaps never go unnoticed. Results stream to a live web dashboard, deployed as a systemd service.</p>
+        <ul>
+          <li><b>Native performance</b> — C11 + CMake, direct sysfs/procfs and libpci access</li>
+          <li><b>Change detection</b> — snapshot diffing across the entire device inventory</li>
+          <li><b>Production deployment</b> — systemd unit with a public live dashboard</li>
+        </ul>
+        <div class="stack">C11 · CMake · libpci · SMART · systemd</div>
+        <div class="links">
+          <a href="https://github.com/z3nGENZ/linux-hardware-intelligence" target="_blank" rel="noopener">Repository ↗</a>
+          <a href="https://rex.tail739afc.ts.net:8443" target="_blank" rel="noopener">Live dashboard ↗</a>
+        </div>
       </div>
     </article>
 
-    <article class="card rv">
-      <div class="k">Device Bridge · Go Services</div>
-      <h3>AndroLink<span class="ver">Linux ↔ Android</span></h3>
-      <p class="problem">Problem: managing several Android devices from a Linux workstation meant repetitive, unaudited manual steps.</p>
-      <p>AndroLink is one Go CLI — and a full-control web console — for every device on the desk: USB and wireless ADB with pairing, SSH/SFTP as a second transport, file transfer, log collection and remote command execution. Every action is written to a SQLite audit log, and a built-in scheduler runs recurring device tasks unattended.</p>
-      <ul>
-        <li><b>Multi-device by design</b> — one interface across USB, Wi-Fi and SSH transports</li>
-        <li><b>Auditability</b> — structured SQLite logs for every executed action</li>
-        <li><b>Automation</b> — scheduled tasks plus a web console, deployed publicly via systemd</li>
-      </ul>
-      <div class="chips"><span class="chip">GO</span><span class="chip">ADB</span><span class="chip">OPENSSH</span><span class="chip">SFTP</span><span class="chip">SQLITE</span></div>
-      <div class="links">
-        <a class="repo" href="https://github.com/z3nGENZ/androlink" target="_blank" rel="noopener">Repository ↗</a>
-        <a href="https://rex.tail739afc.ts.net:10000" target="_blank" rel="noopener">Live console ↗</a>
+    <article class="entry">
+      <span class="idx">04</span>
+      <div class="entry-body">
+        <div class="k">Device Bridge · Go Services</div>
+        <h3>AndroLink<span class="ver">Linux ↔ Android</span></h3>
+        <p class="problem">Problem: managing several Android devices from a Linux workstation meant repetitive, unaudited manual steps.</p>
+        <p>AndroLink is one Go CLI — and a full-control web console — for every device on the desk: USB and wireless ADB with pairing, SSH/SFTP as a second transport, file transfer, log collection and remote command execution. Every action is written to a SQLite audit log, and a built-in scheduler runs recurring device tasks unattended.</p>
+        <ul>
+          <li><b>Multi-device by design</b> — one interface across USB, Wi-Fi and SSH transports</li>
+          <li><b>Auditability</b> — structured SQLite logs for every executed action</li>
+          <li><b>Automation</b> — scheduled tasks plus a web console, deployed publicly via systemd</li>
+        </ul>
+        <div class="stack">Go · ADB · OpenSSH · SFTP · SQLite</div>
+        <div class="links">
+          <a href="https://github.com/z3nGENZ/androlink" target="_blank" rel="noopener">Repository ↗</a>
+          <a href="https://rex.tail739afc.ts.net:10000" target="_blank" rel="noopener">Live console ↗</a>
+        </div>
       </div>
     </article>
 
-    <article class="card rv">
-      <div class="k">Backend · Production API</div>
-      <h3>SRC BEAST API<span class="ver">In production</span></h3>
-      <p class="problem">Problem: Android game apps needed license enforcement that couldn't be bypassed by sharing a key.</p>
-      <p>A serverless license-key verification backend with real users depending on it: keys are bound to a device limit and enforced server-side, expiry is checked on every call, and a bearer-token-protected admin API handles creating, revoking and renewing keys. Rate limiting runs on Upstash Redis, data lives in Neon Postgres, and the service is deployed on Vercel with full API and deployment documentation.</p>
-      <ul>
-        <li><b>Device-limit enforcement</b> — a key stops working exactly when it should</li>
-        <li><b>Admin API</b> — full key lifecycle behind token authentication</li>
-        <li><b>Serverless architecture</b> — Postgres + Redis + Vercel, zero servers to babysit</li>
-      </ul>
-      <div class="chips"><span class="chip">JAVASCRIPT</span><span class="chip">NODE</span><span class="chip">NEON POSTGRES</span><span class="chip">UPSTASH REDIS</span><span class="chip">VERCEL</span></div>
-      <div class="links">
-        <a class="repo" href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener">Repository ↗</a>
+    <article class="entry">
+      <span class="idx">05</span>
+      <div class="entry-body">
+        <div class="k">Backend · Production API</div>
+        <h3>SRC BEAST API<span class="ver">In production</span></h3>
+        <p class="problem">Problem: Android game apps needed license enforcement that couldn't be bypassed by sharing a key.</p>
+        <p>A serverless license-key verification backend with real users depending on it: keys are bound to a device limit and enforced server-side, expiry is checked on every call, and a bearer-token-protected admin API handles creating, revoking and renewing keys. Rate limiting runs on Upstash Redis, data lives in Neon Postgres, and the service is deployed on Vercel with full API and deployment documentation.</p>
+        <ul>
+          <li><b>Device-limit enforcement</b> — a key stops working exactly when it should</li>
+          <li><b>Admin API</b> — full key lifecycle behind token authentication</li>
+          <li><b>Serverless architecture</b> — Postgres + Redis + Vercel, zero servers to babysit</li>
+        </ul>
+        <div class="stack">JavaScript · Node · Neon Postgres · Upstash Redis · Vercel</div>
+        <div class="links">
+          <a href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener">Repository ↗</a>
+        </div>
       </div>
     </article>
   </div>

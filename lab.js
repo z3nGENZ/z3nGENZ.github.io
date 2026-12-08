@@ -41,13 +41,11 @@
     status.textContent = "checking…";
 
     var open = document.createElement("a");
-    open.className = "btn btn-ghost";
+    open.className = "btn btn-ghost btn-small";
     open.href = svc.url;
     open.target = "_blank";
     open.rel = "noopener";
     open.textContent = "Open ↗";
-    open.style.padding = "7px 13px";
-    open.style.fontSize = "13.5px";
 
     row.appendChild(info);
     row.appendChild(status);

@@ -28,7 +28,7 @@
     <nav class="main-nav" aria-label="Main navigation">
       <a href="index.html"><i>01</i>Home</a>
       <a href="work.html" class="on" aria-current="page"><i>02</i>Work</a>
-      <a href="lab.html"><i>03</i>Lab</a>
+      <a href="lab.html"><i>03</i>Systems Lab</a>
       <a href="about.html"><i>04</i>About</a>
       <a href="contact.html"><i>05</i>Contact</a>
     </nav>
@@ -42,7 +42,7 @@
 <main class="wrap" id="main">
   <div class="page-head">
     <div class="sec-head rv in"><span class="no">01</span><h2>Selected work</h2><span class="note">Systems · Android · DevOps</span></div>
-    <p class="lede" style="margin-top:18px">Five production projects. Each one is public, most are deployed and reachable right now — follow the live links to the running services. Filter by area, search the stack, and expand any project for its technical details.</p>
+    <p class="lede">Five production projects. Each one is public, most are deployed and reachable right now — follow the live links to the running services. Filter by area, search the stack, and expand any project for its technical details.</p>
   </div>
 
   <div class="work-controls">
@@ -68,7 +68,7 @@
       <span class="idx">01</span>
       <div class="entry-body">
         <div class="k">Android Runtime · Systems</div>
-        <h3>Android Native Linux Runtime — ANLR<span class="ver">v0.3.0</span></h3>
+        <h3>Android Native Linux Runtime — ANLR <span class="ver">v0.3.0</span></h3>
         <p class="made"><span class="made-badge">Hybrid — directed by Keshav · built with AI assistance</span></p>
         <p class="problem">Problem: stock Android offers no supported route to a real Linux userspace.</p>
         <p>ANLR runs a complete Debian 13 ARM64 environment on Android. A Rust runtime core manages the rootless PRoot engine, a Kotlin app provides an in-app rootfs catalog with SHA-256-verified downloads, and a C/JNI layer implements a true pseudo-terminal — backed by an xterm terminal emulator written from scratch — so interactive shells, apt and full-screen programs behave exactly as they do on a desktop.</p>
@@ -102,7 +102,7 @@
       <span class="idx">02</span>
       <div class="entry-body">
         <div class="k">Diagnostics Platform · Linux Tooling</div>
-        <h3>DEVH DeviceLab<span class="ver">v1.0.0</span></h3>
+        <h3>DEVH DeviceLab <span class="ver">v1.0.0</span></h3>
         <p class="made"><span class="made-badge">Hybrid — directed by Keshav · built with AI assistance</span></p>
         <p class="problem">Problem: Android device diagnostics meant scattered adb/fastboot commands and manual note-taking.</p>
         <p>DeviceLab is a single professional platform for Linux: connect any Android device over USB or wireless ADB and run complete hardware, battery, storage and security audits, receive a 0–100 device health score, and export structured JSON/HTML reports. A live web dashboard streams device state in real time, and the tool ships as a proper .deb package with CI on every change.</p>
@@ -122,7 +122,7 @@
             <div><h4>Implementation</h4><p>Python package with a Typer/Rich CLI. A single command-runner module is the only place external tools execute — adb/fastboot are always called with explicit argument lists, never through a shell.</p></div>
             <div><h4>Architecture</h4><p>CLI → device manager → audit modules (hardware, battery, storage, security, performance) → scoring engine → JSON/HTML reports and the web dashboard, which streams snapshots over SSE.</p></div>
             <div><h4>Key features</h4><ul><li>USB + wireless ADB, multi-device</li><li>Security audit: verified boot, SELinux, encryption, patch level</li><li>0–100 health score with graded verdict</li><li>Native .deb packaging</li></ul></div>
-            <div><h4>Status</h4><p>v1.0.0 released. Dashboard live in production as a systemd service; a full demo report was captured from a real moto g67 power 5G (see the Lab page).</p></div>
+            <div><h4>Status</h4><p>v1.0.0 released. Dashboard live in production as a systemd service; a full demo report was captured from a real moto g67 power 5G (see the Systems Lab page).</p></div>
           </div>
         </details>
       </div>
@@ -132,7 +132,7 @@
       <span class="idx">03</span>
       <div class="entry-body">
         <div class="k">Monitoring Engine · C Systems</div>
-        <h3>Linux Hardware Intelligence<span class="ver">v0.1.0</span></h3>
+        <h3>Linux Hardware Intelligence <span class="ver">v0.1.0</span></h3>
         <p class="made"><span class="made-badge">Hybrid — directed by Keshav · built with AI assistance</span></p>
         <p class="problem">Problem: knowing what a Linux machine actually contains — and when that changes — usually means five different tools.</p>
         <p>A hardware discovery and monitoring engine written in C11: it inventories CPU, memory, GPUs, storage with SMART health, the full PCI/USB device tree and thermal sensors, then detects changes between snapshots so hardware swaps never go unnoticed. Results stream to a live web dashboard, deployed as a systemd service.</p>
@@ -152,7 +152,7 @@
             <div><h4>Implementation</h4><p>Collector modules (CPU, memory, GPU, storage, network, thermal, devices) feed a unified data model; platform code reads /proc, sysfs and libpci; SMART health comes from smartctl; a hand-rolled JSON writer emits reports.</p></div>
             <div><h4>Architecture</h4><p>Collectors → engine → CLI (report / json / dashboard / per-subsystem views) and a web dashboard serving live host data. Baselines are saved and diffed for change detection.</p></div>
             <div><h4>Key features</h4><ul><li>Dual-GPU detection with driver names (NVIDIA + AMD)</li><li>SMART pass/fail per drive</li><li>Snapshot diffing across the device tree</li></ul></div>
-            <div><h4>Status</h4><p>v0.1.0 released. Verified live on a Debian 13 workstation (Ryzen 7, RTX 3050, NVMe) — its sample report is on the Lab page.</p></div>
+            <div><h4>Status</h4><p>v0.1.0 released. Verified live on a Debian 13 workstation (Ryzen 7, RTX 3050, NVMe) — its sample report is on the Systems Lab page.</p></div>
           </div>
         </details>
       </div>
@@ -162,7 +162,7 @@
       <span class="idx">04</span>
       <div class="entry-body">
         <div class="k">Device Bridge · Go Services</div>
-        <h3>AndroLink<span class="ver">Linux ↔ Android</span></h3>
+        <h3>AndroLink <span class="ver">Linux ↔ Android</span></h3>
         <p class="made"><span class="made-badge">Hybrid — directed by Keshav · built with AI assistance</span></p>
         <p class="problem">Problem: managing several Android devices from a Linux workstation meant repetitive, unaudited manual steps.</p>
         <p>AndroLink is one Go CLI — and a full-control web console — for every device on the desk: USB and wireless ADB with pairing, SSH/SFTP as a second transport, file transfer, log collection and remote command execution. Every action is written to a SQLite audit log, and a built-in scheduler runs recurring device tasks unattended.</p>
@@ -193,7 +193,7 @@
       <span class="idx">05</span>
       <div class="entry-body">
         <div class="k">Backend · Production API</div>
-        <h3>SRC BEAST API<span class="ver">In production</span></h3>
+        <h3>SRC BEAST API <span class="ver">In production</span></h3>
         <p class="problem">Problem: Android game apps needed license enforcement that couldn't be bypassed by sharing a key.</p>
         <p>A serverless license-key verification backend with real users depending on it: keys are bound to a device limit and enforced server-side, expiry is checked on every call, and a bearer-token-protected admin API handles creating, revoking and renewing keys. Rate limiting runs on Upstash Redis, data lives in Neon Postgres, and the service is deployed on Vercel with full API and deployment documentation.</p>
         <ul>
@@ -230,7 +230,7 @@
 
   <footer>
     <span>© 2026 Keshav Kumar · Bihar, India</span>
-    <span><a href="index.html">← Home</a> · <a href="lab.html">Lab →</a></span>
+    <span><a href="index.html">← Home</a> · <a href="lab.html">Systems Lab →</a></span>
     <span>More experiments: <a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">github.com/z3nGENZ</a></span>
   </footer>
 </main>

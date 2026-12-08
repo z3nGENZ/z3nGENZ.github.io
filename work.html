@@ -3,54 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Work — Keshav Kumar</title>
-<meta name="description" content="Selected work of Keshav Kumar: ANLR (Debian on Android), DEVH DeviceLab, Linux Hardware Intelligence, AndroLink and the SRC BEAST API — systems and DevOps engineering, shipped and deployed.">
+<title>Work — Keshav Kumar · ANLR, DeviceLab, Hardware Intelligence, AndroLink</title>
+<meta name="description" content="Selected work of Keshav Kumar: ANLR (Debian on Android), DEVH DeviceLab, Linux Hardware Intelligence, AndroLink and the SRC BEAST API — systems and DevOps engineering, shipped and deployed. Plus every public repository, live from the GitHub API.">
+<link rel="canonical" href="https://z3ngenz.github.io/work.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Work — Keshav Kumar">
 <meta property="og:description" content="Five production projects across Android internals, Linux systems and DevOps tooling. All open source, most live.">
 <meta property="og:url" content="https://z3ngenz.github.io/work.html">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1B17'/%3E%3Cpath d='M18 22l12 10-12 10' fill='none' stroke='%23C2410C' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%23C2410C' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="twitter:title" content="Work — Keshav Kumar">
+<meta name="twitter:description" content="Five production projects across Android internals, Linux systems and DevOps tooling. All open source, most live.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E11'/%3E%3Cpath d='M16 20l14 12-14 12' fill='none' stroke='%233DDC84' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 46h16' stroke='%233DDC84' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
   <div class="header-in">
-    <a class="logo" href="index.html">Keshav Kumar</a>
-    <nav>
-      <a href="work.html" class="on"><i>01</i>Work</a><a href="about.html"><i>02</i>About</a><a href="contact.html"><i>03</i>Contact</a>
+    <a class="logo" href="index.html">Keshav Kumar<span class="logo-sub">z3nGENZ</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html"><i>01</i>Home</a>
+      <a href="work.html" class="on" aria-current="page"><i>02</i>Work</a>
+      <a href="lab.html"><i>03</i>Lab</a>
+      <a href="about.html"><i>04</i>About</a>
+      <a href="contact.html"><i>05</i>Contact</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap page">
-  <div class="sec-head rv in"><span class="no">01</span><h2>Selected work</h2><span class="note">Systems · Android · DevOps</span></div>
-  <p class="lede">Five production projects. Each one is public, most are deployed and reachable right now — follow the live links to the running services.</p>
+<main class="wrap" id="main">
+  <div class="page-head">
+    <div class="sec-head rv in"><span class="no">01</span><h2>Selected work</h2><span class="note">Systems · Android · DevOps</span></div>
+    <p class="lede" style="margin-top:18px">Five production projects. Each one is public, most are deployed and reachable right now — follow the live links to the running services. Filter by area, and expand any project for its technical details.</p>
+  </div>
 
-  <div class="entries">
-    <article class="entry">
+  <div class="filters" role="group" aria-label="Filter projects by category">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-filter="linux" aria-pressed="false">Linux</button>
+    <button type="button" class="chip" data-filter="android" aria-pressed="false">Android</button>
+    <button type="button" class="chip" data-filter="rust" aria-pressed="false">Rust</button>
+    <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
+    <button type="button" class="chip" data-filter="go" aria-pressed="false">Go</button>
+    <button type="button" class="chip" data-filter="c" aria-pressed="false">C / C++</button>
+    <button type="button" class="chip" data-filter="devops" aria-pressed="false">DevOps</button>
+  </div>
+  <p class="filter-empty" id="filterEmpty">No projects in this category yet.</p>
+
+  <div class="entries" id="projectList">
+    <article class="entry" data-cats="linux android rust c">
       <span class="idx">01</span>
       <div class="entry-body">
         <div class="k">Android Runtime · Systems</div>
         <h3>Android Native Linux Runtime — ANLR<span class="ver">v0.3.0</span></h3>
         <p class="problem">Problem: stock Android offers no supported route to a real Linux userspace.</p>
         <p>ANLR runs a complete Debian 13 ARM64 environment on Android. A Rust runtime core manages the rootless PRoot engine, a Kotlin app provides an in-app rootfs catalog with SHA-256-verified downloads, and a C/JNI layer implements a true pseudo-terminal — backed by an xterm terminal emulator written from scratch — so interactive shells, apt and full-screen programs behave exactly as they do on a desktop.</p>
+        <figure class="entry-media">
+          <img src="assets/anlr-terminal.jpg" alt="The ANLR terminal running apt inside Debian on an Android phone" loading="lazy" width="340" height="735">
+          <figcaption>ANLR terminal on-device — real screenshot.</figcaption>
+        </figure>
         <ul>
           <li><b>Three-language architecture</b> — Rust core, Kotlin UI, C/JNI PTY bridge</li>
           <li><b>Verified supply chain</b> — every rootfs image checksum-checked before install</li>
           <li><b>Signed release APKs</b> shipped through GitHub Releases</li>
         </ul>
-        <div class="stack">Rust · Kotlin · C · JNI · Android NDK · Proot · Debian ARM64</div>
+        <div class="stack">Rust · Kotlin · C · JNI · Android NDK · PRoot · Debian ARM64</div>
         <div class="links">
           <a href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener">Repository ↗</a>
+          <a href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime/tree/main/docs" target="_blank" rel="noopener">Documentation ↗</a>
         </div>
+        <details class="p-details">
+          <summary>Technical details</summary>
+          <div class="detail-grid">
+            <div><h4>Implementation</h4><p>Rust workspace (runtime library + CLI) handles rootfs verification/install and PRoot launch plans; the Kotlin app adds the download catalog and terminal UI; the C JNI bridge exposes openpty so the guest shell gets a real controlling terminal.</p></div>
+            <div><h4>Architecture</h4><p>Android app → Runtime Manager (Kotlin) → JNI bridge (C) → PRoot → Debian ARM64 userspace. Android storage is bound into the guest; DNS is configured in the rootfs; sessions are tracked by the runtime core.</p></div>
+            <div><h4>Key features</h4><ul><li>Rootless — no root or unlocked bootloader</li><li>Real PTY: alternate screen, 256/truecolor, scrollback, extra-keys bar</li><li>Rootfs catalog with SHA-256 verification</li></ul></div>
+            <div><h4>Status</h4><p>Active — v0.3.0 released. Verified end-to-end on a moto g67 power 5G: in-app rootfs download, install, terminal and apt all working on-device.</p></div>
+          </div>
+        </details>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cats="linux android python devops">
       <span class="idx">02</span>
       <div class="entry-body">
         <div class="k">Diagnostics Platform · Linux Tooling</div>
@@ -67,10 +103,19 @@
           <a href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener">Repository ↗</a>
           <a href="https://rex.tail739afc.ts.net" target="_blank" rel="noopener">Live dashboard ↗</a>
         </div>
+        <details class="p-details">
+          <summary>Technical details</summary>
+          <div class="detail-grid">
+            <div><h4>Implementation</h4><p>Python package with a Typer/Rich CLI. A single command-runner module is the only place external tools execute — adb/fastboot are always called with explicit argument lists, never through a shell.</p></div>
+            <div><h4>Architecture</h4><p>CLI → device manager → audit modules (hardware, battery, storage, security, performance) → scoring engine → JSON/HTML reports and the web dashboard, which streams snapshots over SSE.</p></div>
+            <div><h4>Key features</h4><ul><li>USB + wireless ADB, multi-device</li><li>Security audit: verified boot, SELinux, encryption, patch level</li><li>0–100 health score with graded verdict</li><li>Native .deb packaging</li></ul></div>
+            <div><h4>Status</h4><p>v1.0.0 released. Dashboard live in production as a systemd service; a full demo report was captured from a real moto g67 power 5G (see the Lab page).</p></div>
+          </div>
+        </details>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cats="linux c devops">
       <span class="idx">03</span>
       <div class="entry-body">
         <div class="k">Monitoring Engine · C Systems</div>
@@ -87,10 +132,19 @@
           <a href="https://github.com/z3nGENZ/linux-hardware-intelligence" target="_blank" rel="noopener">Repository ↗</a>
           <a href="https://rex.tail739afc.ts.net:8443" target="_blank" rel="noopener">Live dashboard ↗</a>
         </div>
+        <details class="p-details">
+          <summary>Technical details</summary>
+          <div class="detail-grid">
+            <div><h4>Implementation</h4><p>Collector modules (CPU, memory, GPU, storage, network, thermal, devices) feed a unified data model; platform code reads /proc, sysfs and libpci; SMART health comes from smartctl; a hand-rolled JSON writer emits reports.</p></div>
+            <div><h4>Architecture</h4><p>Collectors → engine → CLI (report / json / dashboard / per-subsystem views) and a web dashboard serving live host data. Baselines are saved and diffed for change detection.</p></div>
+            <div><h4>Key features</h4><ul><li>Dual-GPU detection with driver names (NVIDIA + AMD)</li><li>SMART pass/fail per drive</li><li>Snapshot diffing across the device tree</li></ul></div>
+            <div><h4>Status</h4><p>v0.1.0 released. Verified live on a Debian 13 workstation (Ryzen 7, RTX 3050, NVMe) — its sample report is on the Lab page.</p></div>
+          </div>
+        </details>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cats="linux android go devops">
       <span class="idx">04</span>
       <div class="entry-body">
         <div class="k">Device Bridge · Go Services</div>
@@ -105,12 +159,22 @@
         <div class="stack">Go · ADB · OpenSSH · SFTP · SQLite</div>
         <div class="links">
           <a href="https://github.com/z3nGENZ/androlink" target="_blank" rel="noopener">Repository ↗</a>
+          <a href="https://github.com/z3nGENZ/androlink/tree/main/docs" target="_blank" rel="noopener">Documentation ↗</a>
           <a href="https://rex.tail739afc.ts.net:10000" target="_blank" rel="noopener">Live console ↗</a>
         </div>
+        <details class="p-details">
+          <summary>Technical details</summary>
+          <div class="detail-grid">
+            <div><h4>Implementation</h4><p>Go module with a Transport interface (ADB and SSH implementations), a controller that resolves devices across transports, and an authorization gate: remote exec requires explicit opt-in and can be restricted by a command allowlist.</p></div>
+            <div><h4>Architecture</h4><p>CLI / web console → controller (auth gate) → transports (ADB, SSH/SFTP) → devices. Every action — allowed or denied — is recorded in the SQLite audit log; the scheduler persists tasks as JSON and runs due tasks through the same gate.</p></div>
+            <div><h4>Key features</h4><ul><li>Wireless pairing + connect</li><li>File push/pull and log collection</li><li>Web console: exec, files, tasks — all audit-logged</li></ul></div>
+            <div><h4>Status</h4><p>Active development. Web console live in production as a systemd service.</p></div>
+          </div>
+        </details>
       </div>
     </article>
 
-    <article class="entry">
+    <article class="entry" data-cats="devops">
       <span class="idx">05</span>
       <div class="entry-body">
         <div class="k">Backend · Production API</div>
@@ -126,13 +190,32 @@
         <div class="links">
           <a href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener">Repository ↗</a>
         </div>
+        <details class="p-details">
+          <summary>Technical details</summary>
+          <div class="detail-grid">
+            <div><h4>Implementation</h4><p>Node endpoints on Vercel: a public verification endpoint and a token-protected admin API. Key state (device bindings, expiry, revocation) lives in Neon Postgres; Upstash Redis provides rate limiting.</p></div>
+            <div><h4>Architecture</h4><p>Android app → verify endpoint → Postgres (key + device limit + expiry) with Redis rate limiting in front; admin API manages the key lifecycle.</p></div>
+            <div><h4>Key features</h4><ul><li>Per-key device limits, enforced server-side</li><li>Expiry checked on every call</li><li>Create / revoke / renew via admin API</li></ul></div>
+            <div><h4>Status</h4><p>In production — real apps and users depend on it.</p></div>
+          </div>
+        </details>
       </div>
     </article>
   </div>
 
+  <section id="github" aria-labelledby="gh-h">
+    <div class="sec-head rv"><span class="no">02</span><h2 id="gh-h">More on GitHub</h2><span class="note">Live · api.github.com</span></div>
+    <p class="sec-sub">Every public repository of <a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">z3nGENZ</a>, loaded live from the GitHub API — including the smaller tools and experiments that aren't featured above.</p>
+    <div class="repo-grid" id="repoGrid" aria-live="polite">
+      <div class="skel" aria-hidden="true"></div>
+      <div class="skel" aria-hidden="true"></div>
+      <div class="skel" aria-hidden="true"></div>
+    </div>
+  </section>
+
   <footer>
     <span>© 2026 Keshav Kumar · Bihar, India</span>
-    <span><a href="index.html">← Home</a> · <a href="about.html">About →</a></span>
+    <span><a href="index.html">← Home</a> · <a href="lab.html">Lab →</a></span>
     <span>More experiments: <a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">github.com/z3nGENZ</a></span>
   </footer>
 </main>
@@ -140,9 +223,37 @@
 <nav class="dock" aria-label="Quick navigation">
   <a class="dock-item" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.6V20h11.6V9.6"/><path d="M9.8 20v-5.2h4.4V20"/></svg><span>Home</span></a>
   <a class="dock-item active" href="work.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 12.8h18"/></svg><span>Work</span></a>
+  <a class="dock-item" href="lab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5"/><path d="M10.5 3v5.2L5.2 17.6A2.3 2.3 0 0 0 7.3 21h9.4a2.3 2.3 0 0 0 2.1-3.4L13.5 8.2V3"/><path d="M7.6 14.5h8.8"/></svg><span>Lab</span></a>
   <a class="dock-item" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20.2c1.1-3.3 3.8-5 7-5s5.9 1.7 7 5"/></svg><span>About</span></a>
   <a class="dock-item" href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7.5 8 6 8-6"/></svg><span>Contact</span></a>
 </nav>
+
 <script src="site.js"></script>
+<script src="github.js"></script>
+<script src="assistant-data.js"></script>
+<script src="assistant.js"></script>
+<script>
+// Work page category filters.
+(function () {
+  var chips = document.querySelectorAll("[data-filter]");
+  var entries = document.querySelectorAll("#projectList .entry");
+  var empty = document.getElementById("filterEmpty");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", "true");
+      var f = chip.getAttribute("data-filter");
+      var visible = 0;
+      entries.forEach(function (e) {
+        var cats = (e.getAttribute("data-cats") || "").split(" ");
+        var show = f === "all" || cats.indexOf(f) !== -1;
+        e.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      empty.style.display = visible ? "none" : "block";
+    });
+  });
+})();
+</script>
 </body>
 </html>

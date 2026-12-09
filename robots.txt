@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://z3ngenz.github.io/sitemap.xml

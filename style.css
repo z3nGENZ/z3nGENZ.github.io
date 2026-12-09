@@ -31,19 +31,19 @@
   --surface-2: #EFE9DC;
   --text: #20211E;
   --ink-soft: #4A4942;          /* paragraph-level muted (AA on cream) */
-  --muted: #6B6A62;             /* meta / labels — palette grey, darkened to hold AA on cream */
-  --faint: #6E6C64;             /* smallest mono labels — also AA on cream */
+  --muted: #63625B;             /* meta / labels — palette grey, darkened to hold AA on cream */
+  --faint: #605F58;             /* smallest mono labels — also AA on cream */
   --accent: #D95C36;            /* burnt orange */
   --accent-hover: #E06844;
-  --accent-deep: #B84A2A;
-  --accent-deep-hover: #A8431F;
+  --accent-deep: #A8431F;
+  --accent-deep-hover: #97391A;
   --cobalt: #3457C5;
   --cobalt-deep: #2A47A3;
   --border: #DDD8CE;
-  --border-strong: #C6C0AF;
+  --border-strong: #8A8474;
   --ok: #3457C5;
   --bad: #B3402A;
-  --warn: #8F6210;
+  --warn: #7E5C0E;
   --on-accent: #20211E;         /* charcoal on orange — 4.9:1 */
   --shadow: 0 24px 64px rgba(32, 33, 30, .16);
   --font-display: "Space Grotesk", "Inter", sans-serif;
@@ -81,15 +81,15 @@
   --text: #EDE8DC;
   --ink-soft: #CFC9BA;
   --muted: #A3A094;
-  --faint: #87857B;
+  --faint: #9D9B90;
   --accent: #E26D45;
   --accent-hover: #EA7D55;
-  --accent-deep: #E26D45;
-  --accent-deep-hover: #EA7D55;
+  --accent-deep: #EC8A66;
+  --accent-deep-hover: #F09B7E;
   --cobalt: #7C97E8;
   --cobalt-deep: #93AAEE;
   --border: #3A3B36;
-  --border-strong: #4B4C45;
+  --border-strong: #8E8F85;
   --ok: #7C97E8;
   --bad: #E88A76;
   --warn: #D9A94E;
@@ -115,7 +115,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: var(--accent); color: var(--bg); }
+::selection { background: var(--accent-deep); color: var(--bg); }
 
 h1, h2, h3, h4 { text-wrap: balance; }
 p { text-wrap: pretty; }

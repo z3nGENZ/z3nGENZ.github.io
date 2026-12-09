@@ -326,6 +326,7 @@ img { max-width: 100%; display: block; }
   .hero-grid .hero-fig { margin-top: -150px; }
 }
 .hero-fig { margin: 0; position: relative; }
+.fig-media { position: relative; }
 .hero-fig .fig-block {
   position: absolute; inset: 0; transform: translate(16px, 16px);
   background: var(--accent); border-radius: var(--radius);
@@ -342,7 +343,7 @@ img { max-width: 100%; display: block; }
 }
 .mega-outline {
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(56px, 11vw, 124px); line-height: .95; letter-spacing: -.01em;
+  font-size: clamp(42px, 8vw, 104px); line-height: .95; letter-spacing: -.02em;
   color: transparent; -webkit-text-stroke: 1.5px var(--border-strong);
   white-space: nowrap; overflow: hidden; user-select: none;
   margin: 48px 0 0;
@@ -622,6 +623,7 @@ section.tight { padding-top: 24px; }
 .svc-info { flex: 1; min-width: 0; }
 .svc-name { font-weight: 600; font-size: 15.5px; }
 .svc-url { font-family: var(--font-mono); font-size: 12px; color: var(--muted); word-break: break-all; }
+.svc-desc { font-size: 13.5px; color: var(--ink-soft); }
 .svc-status {
   font-family: var(--font-mono); font-size: 12px; font-weight: 500;
   border-radius: 999px; padding: 4px 12px; white-space: nowrap;
@@ -653,8 +655,8 @@ section.tight { padding-top: 24px; }
 .meter-row b { color: var(--text); }
 
 .seg-bar { display: flex; gap: 4px; margin-top: 8px; }
-.seg-bar i { flex: 1; height: 14px; background: var(--cobalt); border-radius: 2px; opacity: .45; }
-.seg-bar i.hot { background: var(--accent); opacity: 1; }
+.seg-bar i { flex: 1; height: 10px; background: var(--cobalt); border-radius: 2px; opacity: .35; }
+.seg-bar i.hot { background: var(--cobalt); opacity: .9; }
 
 .transcript {
   background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-s);
@@ -894,4 +896,20 @@ footer a { color: var(--ink-soft); }
 }
 @media (max-width: 260px) {
   .sec-head { flex-wrap: wrap; row-gap: 4px; }
+}
+
+/* ---------- Visual-audit fixes (2026-12-09) ---------- */
+.scroll-hint { display: none; }
+@media (max-width: 640px) {
+  .scroll-hint {
+    display: block; font-family: var(--font-mono); font-size: 11.5px;
+    color: var(--faint); margin: 8px 0 0; letter-spacing: .04em;
+  }
+  .pipe-diagram {
+    -webkit-mask-image: linear-gradient(to right, black 88%, transparent 100%);
+    mask-image: linear-gradient(to right, black 88%, transparent 100%);
+  }
+  .spec-table th { width: 30%; font-size: 11px; letter-spacing: .04em; }
+  .spec-table td { font-size: 14px; }
+  .entry-media img { max-height: 440px; object-fit: cover; object-position: top center; }
 }

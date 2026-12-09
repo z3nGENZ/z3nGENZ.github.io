@@ -27,7 +27,7 @@
     name.className = "svc-name";
     name.textContent = svc.name;
     var desc = document.createElement("div");
-    desc.className = "svc-url";
+    desc.className = "svc-desc";
     desc.textContent = svc.desc;
     var url = document.createElement("div");
     url.className = "svc-url";

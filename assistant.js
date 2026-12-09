@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  var AI_CONFIG = { endpoint: "", mode: "knowledge" };
+  var AI_CONFIG = { endpoint: "https://rex.tail739afc.ts.net/ai/chat", mode: "endpoint" };
 
   var DATA = window.ASSISTANT_DATA;
   if (!DATA) return;

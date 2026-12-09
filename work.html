@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QaPZzmjEdjZ42OpSKigmI7Pc2J+FazmnqSy0e8xG49c=' 'sha256-rnakR4ZznHibVuP+BW/L/VQ9o97m6uaZgLJEEIYXT68=' 'sha256-JMOykGiaJwAC1Xyf/gfISHSaHl5J7u/+7dfJvvdqwuU='; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://rex.tail739afc.ts.net https://rex.tail739afc.ts.net:8443 https://rex.tail739afc.ts.net:10000; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){try{if(localStorage.getItem("cz-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
-<title>Work — Keshav Kumar · ANLR, DeviceLab, Hardware Intelligence, AndroLink</title>
-<meta name="description" content="Selected work of Keshav Kumar: ANLR (Debian on Android), DEVH DeviceLab, Linux Hardware Intelligence, AndroLink and the SRC BEAST API — systems and DevOps engineering, shipped and deployed. Plus every public repository, live from the GitHub API.">
+<title>Work — Keshav Kumar · ANLR, DeviceLab, AndroLink</title>
+<meta name="description" content="Five production projects by Keshav Kumar: a Debian runtime for Android, device diagnostics, hardware intelligence and a Linux-Android bridge.">
 <link rel="canonical" href="https://z3ngenz.github.io/work.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Work — Keshav Kumar">
-<meta property="og:description" content="Five production projects across Android internals, Linux systems and DevOps tooling. All open source, most live.">
+<meta property="og:title" content="Work — Keshav Kumar · ANLR, DeviceLab, AndroLink">
+<meta property="og:description" content="Five production projects by Keshav Kumar: a Debian runtime for Android, device diagnostics, hardware intelligence and a Linux-Android bridge.">
 <meta property="og:url" content="https://z3ngenz.github.io/work.html">
 <meta property="og:image" content="https://z3ngenz.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -18,8 +19,8 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="Keshav Kumar — student developer. Linux systems, Android internals and DevOps tooling.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Work — Keshav Kumar">
-<meta name="twitter:description" content="Five production projects across Android internals, Linux systems and DevOps tooling. All open source, most live.">
+<meta name="twitter:title" content="Work — Keshav Kumar · ANLR, DeviceLab, AndroLink">
+<meta name="twitter:description" content="Five production projects by Keshav Kumar: a Debian runtime for Android, device diagnostics, hardware intelligence and a Linux-Android bridge.">
 <meta name="twitter:image" content="https://z3ngenz.github.io/assets/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23D95C36'/%3E%3Ctext x='32' y='45' font-family='Georgia, serif' font-size='36' font-weight='700' fill='%23F4F0E8' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,7 +81,7 @@
         <p class="problem">Problem: stock Android offers no supported route to a real Linux userspace.</p>
         <p>ANLR runs a complete Debian 13 ARM64 environment on Android. A Rust runtime core manages the rootless PRoot engine, a Kotlin app provides an in-app rootfs catalog with SHA-256-verified downloads, and a C/JNI layer implements a true pseudo-terminal — backed by an xterm terminal emulator written from scratch — so interactive shells, apt and full-screen programs behave exactly as they do on a desktop.</p>
         <figure class="entry-media">
-          <img src="assets/anlr-terminal.jpg" alt="The ANLR terminal running apt inside Debian on an Android phone" loading="lazy" width="340" height="735">
+          <img src="assets/anlr-terminal.webp" alt="The ANLR terminal running apt inside Debian on an Android phone" loading="lazy" width="720" height="1000">
           <figcaption>ANLR terminal on-device — real screenshot.</figcaption>
         </figure>
         <ul>
@@ -238,7 +239,7 @@
   <footer>
     <span>© 2026 Keshav Kumar · Bihar, India</span>
     <span><a href="index.html">← Home</a> · <a href="lab.html">Systems Lab →</a></span>
-    <span>More experiments: <a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">github.com/z3nGENZ</a></span>
+    <span>More experiments: <a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">github.com/z3nGENZ</a> · <a href="mailto:z3nxyron@gmail.com">Email</a> · <a href="contact.html#privacy">Privacy</a></span>
   </footer>
 </main>
 

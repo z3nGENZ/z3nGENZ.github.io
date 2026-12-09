@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://deva.z3ngenz.dev/sitemap.xml
+Sitemap: https://z3ngenz.github.io/sitemap.xml

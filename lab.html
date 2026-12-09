@@ -41,13 +41,13 @@
 
 <main class="wrap" id="main">
   <div class="page-head">
-    <div class="sec-head rv in"><span class="no">03</span><h2>Systems Lab</h2><span class="note">Real systems · Real data</span></div>
+    <div class="sec-head rv in"><span class="no">03</span><h1>Systems Lab</h1><span class="note">Real systems · Real data</span></div>
     <p class="lede">This is where the engineering shows. Live status of the production services, a hardware report captured by my own C engine, a device report from a real phone, and the pipeline that ships all of it. Anything that isn't live is labelled as a sample — nothing here is faked.</p>
   </div>
 
   <div class="lab-grid">
     <div class="panel wide">
-      <div class="panel-head"><h3>Deployment status</h3><span class="panel-tag live">Live check</span></div>
+      <div class="panel-head"><h2>Deployment status</h2><span class="panel-tag live">Live check</span></div>
       <p class="sub">Three production services, running as systemd units on my Debian workstation and exposed through secure tunnels. Your browser probes each one when this page loads.</p>
       <div id="svcList" aria-live="polite"></div>
       <div class="lab-actions">
@@ -58,7 +58,7 @@
     </div>
 
     <div class="panel">
-      <div class="panel-head"><h3>Hardware monitor</h3><span class="panel-tag">Sample report</span></div>
+      <div class="panel-head"><h2>Hardware monitor</h2><span class="panel-tag">Sample report</span></div>
       <p class="sub">Captured by <b>Linux Hardware Intelligence</b> (C11 engine) from its example report on a Debian 13 workstation. This is recorded sample data, not a live feed.</p>
       <table class="spec-table">
         <tr><th>CPU</th><td>AMD Ryzen 7 7445HS — 6 cores / 12 threads</td></tr>
@@ -72,7 +72,7 @@
     </div>
 
     <div class="panel">
-      <div class="panel-head"><h3>Device diagnostics demo</h3><span class="panel-tag">Captured report</span></div>
+      <div class="panel-head"><h2>Device diagnostics demo</h2><span class="panel-tag">Captured report</span></div>
       <p class="sub">A real <b>DEVH DeviceLab</b> demo run against a physical phone — the figures below are from that captured report, not a mock-up.</p>
       <table class="spec-table">
         <tr><th>Device</th><td>moto g67 power 5G</td></tr>
@@ -86,7 +86,7 @@
     </div>
 
     <div class="panel wide">
-      <div class="panel-head"><h3>Build &amp; release pipeline</h3><span class="panel-tag live">How it ships</span></div>
+      <div class="panel-head"><h2>Build &amp; release pipeline</h2><span class="panel-tag live">How it ships</span></div>
       <p class="sub">The same path every project takes from commit to production. Diagram of the real pipeline — the status board above is its output.</p>
       <p class="scroll-hint" aria-hidden="true">Scroll the diagram →</p>
       <div class="pipe-diagram" role="img" aria-label="Pipeline diagram: push to GitHub, GitHub Actions CI, tests and builds, signed release, systemd deploy">
@@ -128,7 +128,7 @@
     </div>
 
     <div class="panel wide">
-      <div class="panel-head"><h3>Session transcript — ANLR on a real phone</h3><span class="panel-tag">Captured session</span></div>
+      <div class="panel-head"><h2>Session transcript — ANLR on a real phone</h2><span class="panel-tag">Captured session</span></div>
       <p class="sub">Transcript from an actual ANLR v0.3.0 session on the moto g67 power 5G (the screenshot on the home page is from the same session).</p>
       <div class="transcript"><span class="t-dim">ANLR terminal — Debian via PRoot (rootless, no root needed)</span>
 <span class="t-green">root@localhost:~#</span> apt upgrade

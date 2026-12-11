@@ -1,6 +1,6 @@
 # Keshav Kumar — Portfolio
 
-Keshav Kumar (Deva) — personal portfolio, DATUM Swiss drafting theme.
+Keshav Kumar (Deva) — personal portfolio, warm DATUM drafting theme.
 Live: https://z3ngenz.github.io · https://keshav-portfolio-datum.vercel.app
 
 - `index.html` / `style.css` / `app.js` — site

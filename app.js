@@ -1,10 +1,9 @@
-
 var SYSTEMS=[
- {id:'anlr',num:'01',name:'ANLR',full:'ANLR — Android Native Linux Runtime',tags:['Rust','Kotlin','C-JNI','Debian 13 ARM64'],desc:'Debian 13 ARM64 running on stock Android — no root required for the core — with a hand-written terminal emulator. The hardest thing I have built, layer by layer.',link:null,linkLabel:null},
- {id:'devh',num:'02',name:'DEVH DeviceLab',full:'DEVH — DeviceLab Diagnostics',tags:['Python','ADB','Fastboot'],desc:'Android diagnostics over ADB/Fastboot: health, partitions, logs and hardware truth from a single Python tool. Built for the bench, used on real phones.',link:null,linkLabel:null},
- {id:'andro',num:'03',name:'AndroLink',full:'AndroLink — Device Control in Go',tags:['Go','ADB','SSH'],desc:'Control Android devices over ADB and SSH from Go — fast, single-binary, scriptable. The glue between rex and every phone on the desk.',link:null,linkLabel:null},
- {id:'lhi',num:'04',name:'LHI Cloud',full:'LHI Cloud — Hardware Intelligence SaaS',tags:['C11','Linux','Windows Agent','Vercel'],desc:'Linux Hardware Intelligence turned hosted SaaS: a ~45 KB agent reports CPU, RAM, storage, SMART and thermals. Live now, with rex as the reference machine.',link:'https://lhi-cloud.vercel.app',linkLabel:'Visit live site'},
- {id:'muft',num:'05',name:'MuftWeb',full:'MuftWeb — Free Websites for Startups',tags:['Web','Vercel','Policy-first'],desc:'Free website studio for startups and entrepreneurs: ₹0 design, client-owned hosting, a 12-point policy agreed before work starts. Live and taking briefs.',link:'https://muftweb.vercel.app',linkLabel:'Visit live site'}
+ {id:'anlr',num:'01',name:'ANLR',full:'ANLR — Android Native Linux Runtime',tags:['Rust','Kotlin','C-JNI','Debian 13 ARM64'],status:'Flagship build · Open source',desc:'Debian 13 ARM64 running on stock Android — no root required for the core — with a hand-written terminal emulator. The hardest thing I have built, layer by layer.',feats:['Full Debian 13 ARM64 userland on a stock, unrooted phone','Rust core with a Kotlin app shell, bridged through hand-written C-JNI','Terminal emulator written from scratch — rendering, input, escapes','Proven daily on a rooted Moto G67 Power 5G test device'],learned:'How Android, the Linux kernel and a terminal actually meet — nothing teaches like building the bridge yourself.',link:null,linkLabel:null},
+ {id:'devh',num:'02',name:'DEVH DeviceLab',full:'DEVH — DeviceLab Diagnostics',tags:['Python','ADB','Fastboot'],status:'Working tool · Used on real phones',desc:'Android diagnostics over ADB/Fastboot: health, partitions, logs and hardware truth from a single Python tool. Built for the bench, used on real phones.',feats:['One Python tool for device health, partitions and logs','Reads what the phone reports — and flags what it hides','ADB for live diagnostics, Fastboot for the low-level work','The tool behind my Android automation service (Basic $20 and up)'],learned:'A phone lies politely through its settings app; ADB and Fastboot tell the truth.',link:null,linkLabel:null},
+ {id:'andro',num:'03',name:'AndroLink',full:'AndroLink — Device Control in Go',tags:['Go','ADB','SSH'],status:'Daily driver · Single binary',desc:'Control Android devices over ADB and SSH from Go — fast, single-binary, scriptable. The glue between rex and every phone on the desk.',feats:['One Go binary — no runtime, no dependencies to install','Drives devices over ADB locally and SSH remotely','Scriptable, so repetitive device work becomes one command','Connects rex to every phone on the bench'],learned:'Go earns its keep in tooling: fast to build, trivial to ship, easy to script around.',link:null,linkLabel:null},
+ {id:'lhi',num:'04',name:'LHI Cloud',full:'LHI Cloud — Hardware Intelligence SaaS',tags:['C11','Linux','Windows Agent','Vercel'],status:'Live product · lhi-cloud.vercel.app',desc:'Linux Hardware Intelligence turned hosted SaaS: a ~45 KB agent reports CPU, RAM, storage, SMART and thermals. Live now, with rex as the reference machine.',feats:['~45 KB C11 agent — small enough to run anywhere, always on','CPU, RAM, storage, SMART health and thermals, plus hardware-change detection','Agents for Linux and Windows; dashboard live on Vercel','rex (Ryzen 7 · 12 cores · 14 GB RAM · 453 GB NVMe) is the labelled reference machine'],learned:'Hardware tells stories over time — monitoring is really about noticing the change, not the number.',link:'https://lhi-cloud.vercel.app',linkLabel:'Visit live site'},
+ {id:'muft',num:'05',name:'MuftWeb',full:'MuftWeb — Free Websites for Startups',tags:['Web','Vercel','Policy-first'],status:'Live service · Taking briefs',desc:'Free website studio for startups and entrepreneurs: ₹0 design, client-owned hosting, a 12-point policy agreed before work starts. Live and taking briefs.',feats:['₹0 design fee — the client brings hosting, I bring the design','12-point policy agreed in writing before any work starts','Every finished site joins my public showcase','Live on Vercel and open for startup briefs right now'],learned:'Free only works with clear rules — the policy page is the product as much as the design is.',link:'https://muftweb.vercel.app',linkLabel:'Visit live site'}
 ];
 var selected=0, manualExplode=null, wire=false, paused=false;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,9 +15,9 @@ document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el)});
 
 /* hero iso + pills */
 (function(){
- var g=document.getElementById('isoStack');var colors=['#111418','#2A313A','#007A4D','#10D98E','#4A525C'];
+ var g=document.getElementById('isoStack');var colors=['#3B2314','#5C3A22','#9E3B0E','#FFB84D','#6B4A33'];
  var html='';
- for(var i=0;i<5;i++){var y=170-i*32;html+='<g data-iso="'+i+'" style="cursor:pointer"><polygon points="110,'+(y-28)+' 310,'+(y-28)+' 350,'+(y-4)+' 150,'+(y-4)+'" fill="'+colors[i]+'" stroke="#111418"/><polygon points="150,'+(y-4)+' 350,'+(y-4)+' 350,'+(y+14)+' 150,'+(y+14)+'" fill="#FFFFFF" stroke="#111418"/><text x="162" y="'+(y+9)+'" fill="#111418" font-family="Space Mono" font-size="11" font-weight="700">0'+(i+1)+' '+SYSTEMS[i].name.toUpperCase()+'</text></g>'}
+ for(var i=0;i<5;i++){var y=170-i*32;html+='<g data-iso="'+i+'" style="cursor:pointer"><polygon points="110,'+(y-28)+' 310,'+(y-28)+' 350,'+(y-4)+' 150,'+(y-4)+'" fill="'+colors[i]+'" stroke="#3B2314"/><polygon points="150,'+(y-4)+' 350,'+(y-4)+' 350,'+(y+14)+' 150,'+(y+14)+'" fill="#FFFDF7" stroke="#3B2314"/><text x="162" y="'+(y+9)+'" fill="#3B2314" font-family="Space Mono" font-size="11" font-weight="700">0'+(i+1)+' '+SYSTEMS[i].name.toUpperCase()+'</text></g>'}
  g.innerHTML=html;
  var pills=document.getElementById('heroPills');
  SYSTEMS.forEach(function(s,i){var b=document.createElement('button');b.className='pill'+(i===0?' active':'');b.setAttribute('role','tab');b.innerHTML='<i>●</i> '+s.num+' '+s.name;b.onclick=function(){selectSystem(i)};pills.appendChild(b)});
@@ -26,12 +25,14 @@ document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el)});
 })();
 function renderHeroDesc(){
  var s=SYSTEMS[selected];
- document.getElementById('heroDesc').innerHTML='<strong style="color:var(--ink)">'+s.full+'</strong><br>'+s.desc+(s.link?' <a class="pass-link" href="'+s.link+'" target="_blank" rel="noopener">'+s.linkLabel+' ↗</a>':'');
+ document.getElementById('heroDesc').innerHTML='<span class="status-line">'+s.status+'</span><br><strong style="color:var(--ink)">'+s.full+'</strong><br>'+s.desc+'<ul>'+s.feats.slice(0,3).map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul>'+(s.link?' <a class="pass-link" href="'+s.link+'" target="_blank" rel="noopener">'+s.linkLabel+' ↗</a>':'');
  document.querySelectorAll('#heroPills .pill').forEach(function(p,i){p.classList.toggle('active',i===selected)});
+ var sd=document.getElementById('stageDetail');
+ if(sd){sd.innerHTML='<span class="status-line">Now inspecting · '+s.num+' / 05</span><br><strong>'+s.full+'</strong> — '+s.desc+'<ul>'+s.feats.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul>'}
 }
 function selectSystem(i){
  selected=i; renderHeroDesc();
- document.querySelectorAll('.pass-card').forEach(function(c,j){c.classList.toggle('active',j===i)});
+ document.querySelectorAll('#passRail .pass-card').forEach(function(c,j){c.classList.toggle('active',j===i)});
  document.getElementById('stageRead').textContent='EXPLODE '+currentExplode.toFixed(2)+' · 0'+(i+1)+' / 05';
 }
 
@@ -41,7 +42,7 @@ function selectSystem(i){
  SYSTEMS.forEach(function(s,i){
   var d=document.createElement('article');d.className='pass-card'+(i===0?' active':'');d.id='dt-pass-'+s.id;d.tabIndex=0;
   d.setAttribute('role','button');d.setAttribute('aria-label','Inspect '+s.name);
-  d.innerHTML='<span class="pass-num">'+s.num+' // SYSTEM</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="pass-meta">'+s.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div>'+(s.link?'<p style="margin-top:8px"><a class="pass-link" href="'+s.link+'" target="_blank" rel="noopener" data-cardlink>'+s.linkLabel+' ↗ — '+s.link.replace('https://','')+'</a></p>':'');
+  d.innerHTML='<span class="pass-num">'+s.num+' // SYSTEM</span><h3>'+s.name+'</h3><p class="status-line" style="margin:2px 0 0">'+s.status+'</p><p>'+s.desc+'</p><ul class="pass-feats">'+s.feats.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><p class="pass-learned"><b>What it taught me:</b> '+s.learned+'</p><div class="pass-meta">'+s.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div>'+(s.link?'<p style="margin-top:8px"><a class="pass-link" href="'+s.link+'" target="_blank" rel="noopener" data-cardlink>'+s.linkLabel+' ↗ — '+s.link.replace('https://','')+'</a></p>':'');
   d.addEventListener('click',function(e){if(e.target.closest('[data-cardlink]'))return;selectSystem(i)});
   d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectSystem(i)}});
   rail.appendChild(d);
@@ -114,12 +115,12 @@ function initThree(){
   camera=new THREE.PerspectiveCamera(38,1,0.1,100);camera.position.set(6,5,8);camera.lookAt(0,0,0);
   scene.add(new THREE.AmbientLight(0xffffff,0.85));
   var dir=new THREE.DirectionalLight(0xffffff,0.9);dir.position.set(4,6,5);scene.add(dir);
-  var cols=[0x111418,0x2A313A,0x007A4D,0x10D98E,0x4A525C];
+  var cols=[0x3B2314,0x5C3A22,0x9E3B0E,0xFFB84D,0x8A5A33];
   for(var i=0;i<5;i++){
     var mat=new THREE.MeshStandardMaterial({color:cols[i],roughness:.45,metalness:.25});
     var mesh=new THREE.Mesh(new THREE.BoxGeometry(3.6,0.42,2.4),mat);
     mesh.userData.i=i; slabs.push(mesh); scene.add(mesh);
-    var edges=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),new THREE.LineBasicMaterial({color:0x10D98E}));mesh.add(edges);
+    var edges=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),new THREE.LineBasicMaterial({color:0xFFB84D}));mesh.add(edges);
   }
   threeOn=true;
   /* drag orbit — touch uses pan-y at CSS level so vertical page scroll is never trapped */

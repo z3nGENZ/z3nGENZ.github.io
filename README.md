@@ -1,6 +1,6 @@
 # Keshav Kumar — Portfolio
 
-Keshav Kumar (Deva) — personal portfolio, warm DATUM drafting theme.
+Keshav Kumar (Deva) — personal portfolio, warm cream / terracotta / honey redesign.
 Live: https://z3ngenz.github.io · https://keshav-portfolio-datum.vercel.app
 
 - `index.html` / `style.css` / `app.js` — site

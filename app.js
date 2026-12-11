@@ -84,7 +84,7 @@ mnav.addEventListener('keydown',function(e){
     toastTimer=setTimeout(function(){ toast.classList.remove('show'); },2400);
   }
   btn.addEventListener('click',function(){
-    var done=function(){ btn.textContent='Copied ✓'; showToast('z3nxyron@gmail.com — clipboard me copy ho gaya'); setTimeout(function(){ btn.textContent='Copy email ↗'; },1800); };
+    var done=function(){ btn.textContent='Copied ✓'; showToast('z3nxyron@gmail.com — copied to clipboard'); setTimeout(function(){ btn.textContent='Copy email ↗'; },1800); };
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText('z3nxyron@gmail.com').then(done).catch(function(){ fallback(); }); }
     else fallback();
     function fallback(){

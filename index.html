@@ -1,641 +1,743 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light"/>
-<meta name="description" content="Keshav Kumar — Class 12 student developer from Bihar. I build systems software: Debian inside stock Android, tools that read phones honestly, Go tooling, and APIs that stay up. 19 public projects on GitHub."/>
+<meta name="theme-color" content="#F3EBDD"/>
+<meta name="description" content="Hey, I'm Keshav — a student developer from Bihar. Linux, Android, system tools and web development. Six real projects, 19 public repositories, 2 live products."/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="Keshav Kumar — The Field Journal"/>
-<meta property="og:description" content="Hey, I'm Keshav — a student developer from Bihar. Six real projects: Debian inside Android, device diagnostics, hardware monitoring, and APIs that stay up."/>
-<meta property="og:image" content="https://z3ngenz.github.io/assets/keshav.jpg"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F1E7'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%231B3A8F' stroke-width='3'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23C8501B'/%3E%3C/svg%3E"/>
-<title>Keshav Kumar — The Field Journal · Systems Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap">
-<link rel="stylesheet" href="style.css?v=18">
+<meta property="og:title" content="Keshav Kumar — Hey, I'm Keshav."/>
+<meta property="og:description" content="Debian inside Android, device diagnostics, hardware monitoring, websites for startups and APIs that stay up."/>
+<title>Keshav Kumar — Hey, I'm Keshav.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F3EBDD'/%3E%3Cpath d='M4 13c4-4 8-4 12 0s8 4 12 0' fill='none' stroke='%231F3D2B' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M4 21c4-4 8-4 12 0s8 4 12 0' fill='none' stroke='%23E8B27A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="toastText">Email copied</span><small>Copied</small></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div id="scrollProgress" aria-hidden="true"></div>
+<svg class="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
 
-<header class="docbar">
-  <div class="docbar-in">
-    <span class="doc-id"><b>Field Journal</b><span>FJ-KK/01</span><span class="rev">FJ-KK/01</span><span class="keep">Keshav Kumar · Bihar, IN · Dec 2026</span></span>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="dot"></span><span id="toastText">Email copied</span></div>
+
+<!-- ================= HERO ================= -->
+<div class="hero-frame">
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <svg class="hero-hills" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 210 Q 260 90 520 190 T 1040 170 T 1440 220 V520 H0 Z" fill="#CBD8C2" opacity=".75"/>
+    <path d="M0 300 Q 300 190 620 290 T 1440 300 V520 H0 Z" fill="#A9BE9E" opacity=".8"/>
+    <path d="M0 400 Q 360 300 720 390 T 1440 400 V520 H0 Z" fill="#7E9A78"/>
+    <g fill="#1F3D2B" opacity=".55">
+      <path d="M120 330 l14-42 14 42z"/><path d="M170 345 l11-34 11 34z"/><path d="M1240 320 l14-44 14 44z"/><path d="M1295 338 l11-34 11 34z"/><path d="M330 380 l12-36 12 36z"/><path d="M1080 385 l12-36 12 36z"/>
+    </g>
+    <g fill="#F6EEDB" opacity=".8"><circle cx="210" cy="120" r="3"/><circle cx="1180" cy="95" r="3"/><circle cx="980" cy="150" r="2.4"/><circle cx="430" cy="90" r="2.4"/></g>
+  </svg>
+  <svg class="river-svg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path id="riverPath" d="M300 -10 C 240 90, 380 150, 315 240 C 255 325, 360 380, 300 530" fill="none" stroke="#F0C287" stroke-width="26" stroke-linecap="round" opacity=".45"/>
+    <path d="M300 -10 C 240 90, 380 150, 315 240 C 255 325, 360 380, 300 530" fill="none" stroke="#E8B27A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/>
+    <g id="riverDots" fill="#F0C287" stroke="#1F3D2B" stroke-width="1.4"></g>
+  </svg>
+  <canvas id="fogCanvas" data-testid="hero-fog-canvas" aria-hidden="true"></canvas>
+
+  <div class="navbar">
+    <a class="logo" href="#top" aria-label="Keshav Kumar — home">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 12c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#1F3D2B" stroke-width="2.8" stroke-linecap="round"/><path d="M3 22c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#E8B27A" stroke-width="2.8" stroke-linecap="round"/></svg>
+      Keshav.
+    </a>
     <nav class="main" aria-label="Primary">
-      <a href="#entries" data-nav>Projects</a>
-      <a href="#skills" data-nav>Skills</a>
-      <a href="#about" data-nav>About</a>
-      <a href="#services" data-nav>Services</a>
-      <a href="#contact" data-nav>Contact</a>
+      <a href="#clarity">Projects</a><a href="#services">Work</a><a href="#process">Journey</a><a href="#work">Field notes</a><a href="#pricing">Services</a>
     </nav>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav"><span class="burger" aria-hidden="true"></span>Menu</button>
+    <a class="pill-btn nav-cta" href="#book">Let's talk <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+
+  <div class="hero-copy">
+    <span class="eyebrow"><i></i>Linux · Android · Systems</span>
+    <h1 class="hero-display" style="margin-top:22px">Hey, I'm Keshav.</h1>
+    <p class="sub">I'm from Bihar, and most of my time goes between school, coding and figuring out how things actually work — what happens <em class="font-editorial">behind the screen.</em></p>
+    <div class="hero-ctas">
+      <a class="pill-btn" href="#book">Let's talk <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+      <a class="pill-btn ghost" href="#services">See how it works <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+    </div>
+    <p class="hero-meta-line">19 public repositories · 6 main projects · 2 live products</p>
+  </div>
+
+  <aside class="tele left" aria-label="Public repositories">
+    <div class="k"><span>Public repos</span><span>GitHub</span></div>
+    <div class="big">19</div>
+    <p class="note">Projects I've actually worked on — some online, some still being improved.</p>
+    <div class="bars" aria-hidden="true"><i style="height:32%"></i><i style="height:44%"></i><i style="height:40%"></i><i style="height:58%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:82%"></i><i style="height:100%"></i></div>
+    <div class="bar-labels" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
+  </aside>
+
+  <aside class="tele right" aria-label="Live products">
+    <div class="k"><span>Live products</span><span>● Up</span></div>
+    <div class="big">2 live</div>
+    <svg class="spark" viewBox="0 0 200 52" preserveAspectRatio="none" aria-hidden="true"><path d="M2 44 L34 38 L66 40 L98 26 L130 28 L162 14 L198 6" fill="none" stroke="#F0C287" stroke-width="2.6" stroke-linecap="round"/><path d="M2 44 L34 38 L66 40 L98 26 L130 28 L162 14 L198 6 V52 H2 Z" fill="rgba(240,194,135,.18)"/></svg>
+    <div class="tele-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>LHI Cloud → live</div>
+    <div class="tele-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>MuftWeb → taking briefs</div>
+  </aside>
 </header>
+</div>
 
 <div class="mnav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mnav-head">
-    <span class="t">Field Journal <i>FJ-KK/01</i></span>
-    <button type="button" class="mnav-close" id="menuClose" aria-label="Close menu">✕</button>
+    <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 12c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#1F3D2B" stroke-width="2.8" stroke-linecap="round"/><path d="M3 22c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#E8B27A" stroke-width="2.8" stroke-linecap="round"/></svg>Keshav.</a>
+    <button class="menu-btn" id="menuClose" aria-label="Close menu" style="display:grid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav aria-label="Mobile">
-    <a class="mlink" style="--i:0" href="#entries"><span class="sq" aria-hidden="true"></span><span><b>My projects</b><span class="md">Six projects I've built, tested and improved</span></span><span class="ref">SEC. 01–06</span></a>
-    <a class="mlink" style="--i:1" href="#journey"><span class="sq" aria-hidden="true"></span><span><b>My journey</b><span class="md">Bihar, first Linux, rex, and what's next</span></span><span class="ref">LOG</span></a>
-    <a class="mlink" style="--i:2" href="#skills"><span class="sq" aria-hidden="true"></span><span><b>Skills &amp; certificates</b><span class="md">Tools I've worked with, and what I've completed</span></span><span class="ref">SEC. 07</span></a>
-    <a class="mlink" style="--i:3" href="#about"><span class="sq" aria-hidden="true"></span><span><b>About me</b><span class="md">A little about me, my machine and my interests</span></span><span class="ref">SEC. 08</span></a>
-    <a class="mlink" style="--i:4" href="#services"><span class="sq" aria-hidden="true"></span><span><b>Services</b><span class="md">MuftWeb ₹0 design · Android automation · custom tools</span></span><span class="ref">SEC. 09</span></a>
-    <a class="mlink" style="--i:5" href="#contact"><span class="sq" aria-hidden="true"></span><span><b>Contact</b><span class="md">Email me — I usually reply within 24 hours</span></span><span class="ref">SEC. 10</span></a>
+    <a href="#clarity">Projects <span>01</span></a>
+    <a href="#services">Work <span>02</span></a>
+    <a href="#process">Journey <span>03</span></a>
+    <a href="#work">Field notes <span>04</span></a>
+    <a href="#pricing">Services <span>05</span></a>
+    <a href="#book">Let's talk <span>06</span></a>
   </nav>
-  <div class="mnav-foot">
-    <a class="mnav-mail" href="mailto:z3nxyron@gmail.com"><span><small>EMAIL THE KEEPER</small>z3nxyron@gmail.com</span><span aria-hidden="true">↗</span></a>
-    <a class="mnav-resume" href="assets/resume.pdf" download>Résumé (PDF) ↓</a>
+  <a class="pill-btn" href="mailto:z3nxyron@gmail.com" style="margin-top:26px;justify-content:space-between">z3nxyron@gmail.com <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+</div>
+
+<main id="main-content">
+<!-- trust strip -->
+<div class="wrap trust" aria-label="Tools I work with">
+  <p>Built with, every week</p>
+  <div class="trust-row">
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg>RUST</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>GO</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>PYTHON</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>KOTLIN</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>C / JNI</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>LINUX</span>
   </div>
 </div>
 
-<main id="main">
-<!-- ================= HERO — JOURNAL COVER ================= -->
-<div class="hero" id="top">
-  <span class="cross" style="top:70px;right:5%" aria-hidden="true">+</span>
-  <span class="cross" style="bottom:120px;left:2.5%" aria-hidden="true">+</span>
-  <div class="wrap hero-in">
-    <p class="hero-over"><span>Field Journal — <b>FJ-KK/01</b></span><span>Keshav Kumar</span><span>Bihar, India · December 2026</span><span>Status: <b>Open for work</b></span></p>
-    <h1>Hey, I'm Keshav<span class="cob">.</span><span class="serifline">I wanted to understand what happens <em>behind the screen.</em></span></h1>
-    <p class="hero-lede">I'm from Bihar, and most of my time goes between <strong>school, coding and figuring out how things actually work.</strong></p>
-    <p class="hero-lede" style="margin-top:12px">I got interested in computers because I wanted to understand what happens behind the screen. That interest slowly took me into Linux, Android, system tools and web development.</p>
-    <p class="hero-lede" style="margin-top:12px">I usually work on whatever problem catches my attention. Sometimes it's getting Debian to run inside Android. Sometimes it's writing a tool to manage devices or building an API that works in the background.</p>
-    <p class="hero-lede" style="margin-top:12px">Most of the projects here started because I needed something, couldn't find exactly what I wanted, or simply wanted to understand how it worked.</p>
-    <div class="hero-ctas">
-      <a class="btn cob" href="#entries">Read the entries ↓</a>
-      <a class="btn line" href="#about">Meet the keeper</a>
-      <a class="btn line" href="assets/resume.pdf" download>Résumé (PDF)</a>
-    </div>
-    <div class="hero-meta" aria-label="Key numbers">
-      <div class="hmeta"><strong>19</strong><span>Public repositories</span></div>
-      <div class="hmeta"><strong>06</strong><span>Main projects</span></div>
-      <div class="hmeta"><strong>02<i> live</i></strong><span>Live products</span></div>
-    </div>
-    <div class="route" id="route" aria-hidden="true">
-      <svg viewBox="0 0 1180 74" preserveAspectRatio="none" focusable="false">
-        <path class="route-path" pathLength="100" d="M6,56 C220,56 300,18 560,20 C820,22 960,50 1174,34" fill="none" stroke="#1B3A8F" stroke-width="2.5"/>
-        <rect class="stop-sq s1" x="0" y="49" width="13" height="13" fill="#F6F1E7" stroke="#1B3A8F" stroke-width="2.5"/>
-        <rect class="stop-sq s2" x="420" y="13" width="13" height="13" fill="#F6F1E7" stroke="#1B3A8F" stroke-width="2.5"/>
-        <rect class="stop-sq s3" x="800" y="32" width="13" height="13" fill="#F6F1E7" stroke="#1B3A8F" stroke-width="2.5"/>
-        <rect class="stop-sq s4" x="1162" y="27" width="14" height="14" fill="#C8501B"/>
-      </svg>
-    </div>
-    <div class="stops">
-      <div class="stop"><span class="sq" aria-hidden="true"></span><b>Bihar — where it started</b><span>School · Class 12, PCM</span><span class="coord">25.6°N 85.1°E</span></div>
-      <div class="stop"><span class="sq" aria-hidden="true"></span><b>First time using Linux</b><span>Curiosity, then Debian</span><span class="coord">the start</span></div>
-      <div class="stop"><span class="sq" aria-hidden="true"></span><b>My workstation — rex</b><span>Debian · development &amp; testing</span><span class="coord">12 cores · up</span></div>
-      <div class="stop end"><span class="sq" aria-hidden="true"></span><b>What's next — kernel</b><span>Android internals</span><span class="coord">in progress…</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= ENTRIES — THE SIX SYSTEMS ================= -->
-<section class="sec" id="entries">
+<!-- ================= CHAOS TO CLARITY ================= -->
+<section class="sec" id="clarity" style="padding-top:56px">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><p class="ref">Ref. <b>FJ-01 → FJ-06</b> · Field entries</p><h2>My projects — <span class="serif">six projects I've spent time building, testing and improving.</span></h2></div>
-      <p class="side">These are the projects I've actually worked on. Some are available online, some are on GitHub, and some are still being improved.</p>
+      <span class="eyebrow"><i></i>Chaos to clarity</span>
+      <h2 class="section-heading">Watch scattered ideas straighten into systems.</h2>
+      <p>Most of my projects started because I needed something, couldn't find exactly what I wanted, or simply wanted to understand how it worked. Scroll — the mess sorts itself into three columns.</p>
     </div>
-
-    <!-- SEC. 01 · ANLR -->
-    <article class="proj rv" id="anlr">
-      <div class="proj-head">
-        <h3>01 — ANLR<span class="sub">Debian inside Android</span></h3>
-        <p class="pref"><b>Ref. FJ-01</b>Working · Active development</p>
+    <div class="board-tools">
+      <div class="seg" id="boardSeg" role="group" aria-label="Board state">
+        <span class="thumb" id="segThumb"></span>
+        <button type="button" data-state="messy" aria-pressed="true">Messy</button>
+        <button type="button" data-state="clean" aria-pressed="false">Clean</button>
       </div>
-      <div class="proj-cols">
-        <div class="story">
-          <p class="dropcap">I wanted to use Linux on my phone without replacing Android or installing a custom ROM. That was the idea behind ANLR.</p>
-          <p>I worked on running Debian 13 ARM64 inside stock Android. The project uses Rust for the core, Kotlin for the Android side, and C/JNI to connect the two.</p>
-          <p>One of the biggest challenges was the terminal. Instead of depending on a ready-made terminal library, I decided to build that part myself. It took time, and there were plenty of things I had to figure out along the way.</p>
-          <p>The terminal handles things like input, screen output and escape sequences.</p>
-          <p style="margin-top:16px;font-weight:700;color:var(--ink)">What I've worked on:</p>
-          <ul class="feats">
-            <li>Running <b>Debian 13</b> on stock Android</li>
-            <li>Connecting <b>Rust, Kotlin and C/JNI</b></li>
-            <li>Building a <b>terminal emulator myself</b></li>
-            <li>Testing the environment on my Android device</li>
-          </ul>
-        </div>
-        <div class="plate">
-          <div class="fig" role="img" aria-label="Typeset terminal session: uname on ANLR showing Debian 13 on aarch64, runtime up on the stock kernel">
-            <div><span class="tp">rex@anlr:~$</span> uname -a</div>
-            <div>Linux anlr 6.6.118 aarch64 · Debian 13</div>
-            <div><span class="tp">rex@anlr:~$</span> cat /etc/os-release</div>
-            <div>PRETTY_NAME="Debian GNU/Linux 13"</div>
-            <div><span class="ok">OK</span> runtime up · stock kernel · no ROM</div>
-            <div><span class="dim"># terminal: hand-written, 0 libraries</span></div>
-          </div>
-          <p class="figcap"><b>FIG. 1.1</b> — ANLR terminal session, typeset from the real thing</p>
-          <table class="spec">
-            <tr><td>Function</td><td>Debian 13 ARM64 on stock Android</td></tr>
-            <tr><td>Tech</td><td>Rust · Kotlin · C · JNI · Debian · Android</td></tr>
-            <tr><td>Surface</td><td>Hand-written terminal emulator</td></tr>
-            <tr><td>Status</td><td>Working · Active development</td></tr>
-          </table>
-          <div class="proj-foot">
-            <span class="status-chip">Working · Active development</span>
-            <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">ANLR repository ↗</a>
-          </div>
-        </div>
+      <div class="counter" data-testid="duplicates-merged-counter"><b id="mergedCount">0</b> loose ends tied up</div>
+    </div>
+    <div class="board" id="clarityBoard" data-testid="clarity-board" aria-label="Project board: ideas sorting into Systems, Tools and Web columns">
+      <div class="col-heads" aria-hidden="true">
+        <div>Column 01<b>Systems</b></div>
+        <div>Column 02<b>Tools</b></div>
+        <div>Column 03<b>Web &amp; APIs</b></div>
       </div>
-    </article>
-
-    <!-- SEC. 02 · DEVH — flipped -->
-    <article class="proj flip rv" id="devh">
-      <div class="proj-head">
-        <h3>02 — DEVH DeviceLab<span class="sub">Android device diagnostics</span></h3>
-        <p class="pref"><b>Ref. FJ-02</b>Working · Used on real devices</p>
-      </div>
-      <div class="proj-cols">
-        <div class="story">
-          <p>I wanted a better way to check what was actually happening inside an Android phone.</p>
-          <p>The information shown in Settings isn't always enough when you're debugging a device. So I started building DEVH.</p>
-          <p>It's a Python-based tool that uses ADB and Fastboot to collect device information, inspect partitions and gather logs.</p>
-          <p>I use it on real devices, not just for testing a demo. It has also become part of the automation work I do.</p>
-          <p style="margin-top:16px;font-weight:700;color:var(--ink)">What it does:</p>
-          <ul class="feats">
-            <li>Collects <b>device information</b></li>
-            <li>Checks <b>partitions and system details</b></li>
-            <li>Reads <b>logs through ADB</b></li>
-            <li>Uses <b>Fastboot</b> for supported device operations</li>
-            <li>Generates <b>reports that are easier to understand</b></li>
-          </ul>
-        </div>
-        <div class="plate">
-          <div class="fig" role="img" aria-label="Typeset DEVH diagnostic readout listing device, root status, partitions and battery health fields">
-            <div><span class="tp">$</span> devh scan --device portov</div>
-            <div class="row"><span>device</span><b>moto g67 power 5G</b></div>
-            <div class="row"><span>android</span><b>16 · slot _a</b></div>
-            <div class="row"><span>root</span><b>KernelSU · uid=0</b></div>
-            <div class="row"><span>partitions</span><b>dynamic · super 7.5 GB</b></div>
-            <div><span class="ok">OK</span> report written · bench-ready</div>
-          </div>
-          <p class="figcap"><b>FIG. 2.1</b> — DEVH scan readout, typeset</p>
-          <table class="spec">
-            <tr><td>Function</td><td>Android diagnostics over ADB / Fastboot</td></tr>
-            <tr><td>Tech</td><td>Python · ADB · Fastboot</td></tr>
-            <tr><td>Surface</td><td>One command, full report</td></tr>
-            <tr><td>Status</td><td>Working · Used on real devices</td></tr>
-          </table>
-          <div class="proj-foot">
-            <span class="status-chip">Working · Used on real devices</span>
-            <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">DEVH repository ↗</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- SEC. 03 · AndroLink — wide -->
-    <article class="proj wide rv" id="androlink">
-      <div class="proj-head">
-        <h3>03 — AndroLink<span class="sub">Managing Android devices from one place</span></h3>
-        <p class="pref"><b>Ref. FJ-03</b>Status: Daily use</p>
-      </div>
-      <div class="proj-cols">
-        <div class="story">
-          <p>I got tired of repeating the same device-management tasks.</p>
-          <p>Connect a phone, run a command, check the result, then do it all again for another device. I wanted a simpler way to handle that. That's why I started AndroLink.</p>
-          <p>It's a Go-based tool that supports local device connections through ADB and remote connections through SSH. The idea is to keep common device operations accessible through one binary and scriptable commands.</p>
-          <div class="spec-strip">
-            <div><span class="k">Form</span><span class="v">Single Go binary</span></div>
-            <div><span class="k">Channels</span><span class="v">ADB local · SSH remote</span></div>
-            <div><span class="k">Interaction</span><span class="v">Scriptable commands</span></div>
-          </div>
-          <p style="margin-top:16px;font-weight:700;color:var(--ink)">What I've worked on:</p>
-          <ul class="feats">
-            <li>A <b>single Go binary</b></li>
-            <li>Local device access through <b>ADB</b></li>
-            <li>Remote access through <b>SSH</b></li>
-            <li>Commands that can be used in <b>scripts and automation</b></li>
-          </ul>
-          <div class="proj-foot">
-            <span class="status-chip">Daily use</span>
-            <span class="tags"><span class="tag">Go</span><span class="tag">ADB</span><span class="tag">SSH</span></span>
-            <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">AndroLink repository ↗</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- SEC. 04 · LHI Cloud -->
-    <article class="proj rv" id="lhi">
-      <div class="proj-head">
-        <h3>04 — LHI Cloud<span class="sub">Hardware monitoring</span></h3>
-        <p class="pref"><b>Ref. FJ-04</b>Status: Live · lhi-cloud.vercel.app</p>
-      </div>
-      <div class="proj-cols">
-        <div class="story">
-          <p class="dropcap">LHI Cloud started with a small C program I wrote to collect information about a machine.</p>
-          <p>It could report things like CPU, RAM and storage. Later, I started thinking about how to make that information useful across multiple machines. That eventually became LHI Cloud.</p>
-          <p>The agent collects hardware information, including CPU, memory, storage, SMART health and temperature. It can also help identify changes in hardware configuration.</p>
-          <p>I use my machine, <strong>rex</strong>, as an example on the website. The displayed information is a snapshot, not a live feed. I've made that clear on the site because I don't want to present sample data as live monitoring.</p>
-          <p style="margin-top:16px;font-weight:700;color:var(--ink)">What it includes:</p>
-          <ul class="feats">
-            <li>A lightweight <b>C11 agent</b></li>
-            <li><b>Linux and Windows</b> support</li>
-            <li>Hardware and storage information</li>
-            <li><b>SMART health and temperature</b> information</li>
-            <li>Hardware <b>change detection</b></li>
-          </ul>
-        </div>
-        <div class="plate">
-          <div class="fig" role="img" aria-label="Typeset LHI agent report for rex: Ryzen 7, 12 cores, 14 GB RAM, 453 GB NVMe">
-            <div><span class="tp">$</span> lhi-agent report --machine rex</div>
-            <div class="row"><span>cpu</span><b>Ryzen 7 · 12 cores</b></div>
-            <div class="row"><span>ram</span><b>14 GB</b></div>
-            <div class="row"><span>storage</span><b>453 GB NVMe</b></div>
-            <div class="row"><span>os</span><b>Debian · workstation</b></div>
-            <div><span class="ok">OK</span> snapshot labelled · not a live feed</div>
-          </div>
-          <p class="figcap"><b>FIG. 4.1</b> — rex, the reference machine · values as recorded</p>
-          <table class="spec">
-            <tr><td>Function</td><td>Hosted hardware-intelligence monitoring</td></tr>
-            <tr><td>Tech</td><td>C11 · Linux · Windows · Vercel</td></tr>
-            <tr><td>Pricing</td><td>Free for 3 machines · Pro $4 · Team $9 per machine</td></tr>
-            <tr><td>Status</td><td>Live</td></tr>
-          </table>
-          <div class="proj-foot">
-            <span class="status-chip live">● Live product</span>
-            <a class="txt-link" href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">Visit LHI Cloud ↗</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- SEC. 05 · MuftWeb — flipped -->
-    <article class="proj flip rv" id="muftweb">
-      <div class="proj-head">
-        <h3>05 — MuftWeb<span class="sub">Websites for startups</span></h3>
-        <p class="pref"><b>Ref. FJ-05</b>Status: Live · Taking briefs</p>
-      </div>
-      <div class="proj-cols">
-        <div class="story">
-          <p>I noticed that some small startups need a website but don't always have the budget to pay for design.</p>
-          <p>I wanted to try something different, so I started MuftWeb.</p>
-          <p>I offer website design without a design fee. The client brings their own hosting and domain, and the finished website can be included in my public portfolio.</p>
-          <p>There is also a 12-point policy that both sides agree to before work starts. I prefer keeping expectations clear instead of dealing with misunderstandings later.</p>
-          <p style="margin-top:16px;font-weight:700;color:var(--ink)">How it works:</p>
-          <ul class="feats">
-            <li>I handle the <b>website design</b></li>
-            <li>The client owns their <b>hosting and domain</b></li>
-            <li>The design fee is <b>₹0</b></li>
-            <li>The finished project may appear in my <b>public showcase</b></li>
-            <li>Both sides <b>agree to the policy</b> before starting</li>
-          </ul>
-        </div>
-        <div class="plate">
-          <div class="fig" role="img" aria-label="Typeset MuftWeb policy summary: zero design fee, client hosting, twelve point policy, showcase listing">
-            <div><span class="tp">§</span> muftweb — terms, in short</div>
-            <div class="row"><span>design fee</span><b>₹0</b></div>
-            <div class="row"><span>hosting</span><b>client-owned</b></div>
-            <div class="row"><span>policy</span><b>12 points · agreed first</b></div>
-            <div class="row"><span>showcase</span><b>public listing</b></div>
-            <div><span class="ok">OK</span> briefs open · startups only</div>
-          </div>
-          <p class="figcap"><b>FIG. 5.1</b> — MuftWeb, the offer on one plate</p>
-          <table class="spec">
-            <tr><td>Function</td><td>Free website studio for startups</td></tr>
-            <tr><td>Model</td><td>₹0 design fee · client hosting &amp; domain · showcase</td></tr>
-            <tr><td>Policy</td><td>12 points · agreed before work starts</td></tr>
-            <tr><td>Status</td><td>Live · Taking briefs</td></tr>
-          </table>
-          <div class="proj-foot">
-            <span class="status-chip live">● Live service</span>
-            <a class="txt-link" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Visit MuftWeb ↗</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- SEC. 06 · SRC BEAST -->
-    <article class="proj rv" id="srcbeast">
-      <div class="proj-head">
-        <h3>06 — SRC BEAST API<span class="sub">Backend API service</span></h3>
-        <p class="pref"><b>Ref. FJ-06</b>Status: In production</p>
-      </div>
-      <div class="proj-cols">
-        <div class="story">
-          <p>Not every project needs a user interface.</p>
-          <p>SRC BEAST is one of those projects. It's a Node.js API service that runs in the background and handles requests.</p>
-          <p>I use PostgreSQL for persistent data and Redis for faster operations where needed.</p>
-          <p>Working on this project has also taught me that writing code and maintaining a running service are two different things. Logging, reliability and keeping things working matter just as much as the initial implementation.</p>
-          <ul class="feats">
-            <li><b>Node.js</b> API service, running in the background</li>
-            <li><b>PostgreSQL</b> for persistent data</li>
-            <li><b>Redis</b> for faster operations where needed</li>
-            <li>Built as a <b>REST API</b></li>
-          </ul>
-        </div>
-        <div class="plate">
-          <div class="fig" role="img" aria-label="Typeset SRC BEAST API stack plate: Node service, Postgres, Redis, REST surface">
-            <div><span class="tp">$</span> src-beast status</div>
-            <div class="row"><span>runtime</span><b>Node.js</b></div>
-            <div class="row"><span>records</span><b>Postgres</b></div>
-            <div class="row"><span>hot data</span><b>Redis</b></div>
-            <div class="row"><span>surface</span><b>REST</b></div>
-            <div><span class="ok">OK</span> in production · serving requests</div>
-          </div>
-          <p class="figcap"><b>FIG. 6.1</b> — SRC BEAST, stack on one plate</p>
-          <table class="spec">
-            <tr><td>Function</td><td>Production API layer</td></tr>
-            <tr><td>Tech</td><td>Node.js · PostgreSQL · Redis · REST API</td></tr>
-            <tr><td>Surface</td><td>REST endpoints</td></tr>
-            <tr><td>Status</td><td>In production</td></tr>
-          </table>
-          <div class="proj-foot">
-            <span class="status-chip live">● In production</span>
-            <span class="tags"><span class="tag">Node.js</span><span class="tag">Postgres</span><span class="tag">Redis</span><span class="tag">REST</span></span>
-          </div>
-        </div>
-      </div>
-    </article>
+    </div>
+    <p style="margin-top:16px;color:var(--ink-soft);font-size:.92rem" class="rv">Six main projects, three columns. The duplicate sticky notes — <em class="font-editorial">“try again”, “rewrite this”, “one more test”</em> — merge into the real thing.</p>
   </div>
 </section>
 
-<!-- ================= THE LOG SO FAR ================= -->
-<section class="sec" id="journey">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><p class="ref">Ref. <b>LOG-01 → 04</b> · Route record</p><h2>My journey — <span class="serif">where it started, and where it's going.</span></h2></div>
-      <p class="side">I'm from Bihar. School takes up a good part of my day, and I spend much of my free time learning and building things.</p>
-    </div>
-    <div class="log-list rv">
-      <div class="log-row"><span class="sq" aria-hidden="true"></span><span class="no">ENTRY 01</span><div><h3>Bihar — where it started</h3><p>I'm from Bihar. School takes up a good part of my day, and I spend much of my free time learning and building things. I'm studying Physics, Chemistry and Mathematics, and I also spend time exploring Linux, programming and hardware.</p></div><span class="coord">25.6°N 85.1°E · → 2027</span></div>
-      <div class="log-row"><span class="sq" aria-hidden="true"></span><span class="no">ENTRY 02</span><div><h3>First time using Linux</h3><p>My interest in Linux started with curiosity. I wanted to know what was happening underneath the usual desktop experience. I started exploring Debian, system services, partitions and the command line. Eventually, that interest became one of the reasons I started working on ANLR.</p></div><span class="coord">the start</span></div>
-      <div class="log-row"><span class="sq" aria-hidden="true"></span><span class="no">ENTRY 03</span><div><h3>My workstation — rex</h3><p>I use a Debian workstation called rex for development and testing. It's where I work on many of my projects, manage repositories and test different things. I also use Tailscale to connect to it remotely. Machine details: Ryzen 7 · 12 cores · 14 GB RAM · 453 GB NVMe · Debian.</p></div><span class="coord">12 cores · up</span></div>
-      <div class="log-row end"><span class="sq" aria-hidden="true"></span><span class="no">WHAT'S NEXT</span><div><h3>Android and kernel internals</h3><p>I'm currently interested in learning more about how Android works underneath the usual interface. I've been exploring boot images, partitions, Android internals and related system components on my test device. I still have a lot to learn, and that's exactly why I want to keep working on it.</p></div><span class="coord">in progress…</span></div>
-    </div>
-  </div>
-</section>
+<div class="wrap"><div class="halftone-divider" aria-hidden="true"></div></div>
 
-<!-- ================= SKILLS & CERTIFICATES ================= -->
-<section class="sec" id="skills">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><p class="ref">Ref. <b>FJ-07</b> · Capability record</p><h2>Skills &amp; technologies — <span class="serif">the tools I've actually worked with.</span></h2></div>
-      <p class="side">I don't want to list technologies just because they look good on a portfolio. These are the tools I've worked with across my projects.</p>
-    </div>
-    <div class="skill-rows rv">
-      <div class="skill-row">
-        <div class="sk-head"><p class="k">Group 01 / Systems</p><h3>Systems and Linux</h3><p class="proof">PROJECT REFERENCES — ANLR<br>DEVH · LHI CLOUD</p></div>
-        <div class="sk-body">
-          <p>Linux, Android internals and the languages I use to work close to the system.</p>
-          <ul>
-            <li>Linux and Debian</li>
-            <li>Android internals</li>
-            <li>Rust</li>
-            <li>C and JNI</li>
-            <li>Kotlin</li>
-            <li>ADB and Fastboot</li>
-            <li>System services and partitions</li>
-          </ul>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="sk-head"><p class="k">Group 02 / Development</p><h3>Development and APIs</h3><p class="proof">PROJECT REFERENCES — ANDROLINK<br>SRC BEAST · LHI CLOUD</p></div>
-        <div class="sk-body">
-          <p>The languages and data tools behind my tools, services and APIs.</p>
-          <ul>
-            <li>Python</li>
-            <li>Go</li>
-            <li>JavaScript</li>
-            <li>Node.js</li>
-            <li>REST APIs</li>
-            <li>PostgreSQL</li>
-            <li>Redis</li>
-            <li>SQLite</li>
-          </ul>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="sk-head"><p class="k">Group 03 / Deployment</p><h3>Deployment and Automation</h3><p class="proof">PROJECT REFERENCES — GITHUB<br>CI/CD · RELEASES</p></div>
-        <div class="sk-body">
-          <p>How my projects get built, packaged and kept running.</p>
-          <ul>
-            <li>Git and GitHub</li>
-            <li>GitHub Actions</li>
-            <li>CI/CD workflows</li>
-            <li>Linux server administration</li>
-            <li>SSH and SFTP</li>
-            <li>Tailscale</li>
-            <li>Vercel</li>
-            <li>Package building and releases</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <h3 style="margin:34px 0 4px;font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.3rem">Learning and certificates</h3>
-    <p style="color:var(--ink-soft)">I also spend time learning outside my own projects. These are learning completions and badges, not professional certification exams.</p>
-    <div class="cert-grid">
-      <div class="cert rv"><span class="stamp">Completion</span><p class="k">AWS · Learning plans</p><h3>AWS learning plans</h3><p>Two learning plans I completed:</p>
-        <ul>
-          <li><b>Machine Learning Learning Plan</b></li>
-          <li><b>Generative AI for Decision Makers</b></li>
-          <li>Learning-plan completions — not certification exams</li>
-        </ul>
-      </div>
-      <div class="cert rv"><span class="stamp">Badges</span><p class="k">Anthropic · Claude Academy</p><h3>Claude Academy badges</h3><p>Three badges from Anthropic's Claude Academy:</p>
-        <ul>
-          <li><b>Claude 101</b></li>
-          <li><b>Claude Code 101</b></li>
-          <li><b>Building Effective Human-Agent Teams</b> (Beta)</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ABOUT — THE KEEPER ================= -->
-<section class="sec" id="about">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><p class="ref">Ref. <b>FJ-08</b> · Keeper’s page</p><h2>A little about me — <span class="serif">still learning, still building.</span></h2></div>
-      <p class="side">I'm Keshav Kumar, a developer from Bihar. I enjoy working on systems-related problems, especially Linux, Android and tools that make everyday technical work easier.</p>
-    </div>
-    <div class="about-grid">
-      <div class="rv">
-        <figure class="photo-plate" style="margin:0">
-          <img src="assets/keshav.jpg" alt="Keshav Kumar at night, leaning against a red Ford Mustang" width="533" height="800" loading="lazy">
-          <figcaption class="photo-cap"><span><b>FIG. 8.1</b> — Keshav Kumar</span><span>Bihar, IN · Night</span></figcaption>
-        </figure>
-        <div class="open-card">
-          <p class="k">Current status · Logged</p>
-          <h3>Open for work</h3>
-          <p>Open to discussing freelance projects and internships. Based in Bihar, India, working remotely. I usually aim to reply within 24 hours.</p>
-          <ul>
-            <li><span>Status</span><b>OPEN · FREELANCE + INTERNSHIPS</b></li>
-            <li><span>Reply time</span><b>WITHIN 24 HOURS</b></li>
-            <li><span>Works with</span><b>STARTUPS · INDIE TEAMS</b></li>
-            <li><span>Timezone</span><b>IST · UTC+5:30</b></li>
-          </ul>
-        </div>
-      </div>
-      <div class="about-body rv">
-        <p>I'm Keshav Kumar, a developer from Bihar.</p>
-        <p>I enjoy working on systems-related problems, especially Linux, Android and tools that make everyday technical work easier.</p>
-        <p>I don't have everything figured out yet. I'm still learning, making mistakes, fixing things and starting new projects.</p>
-        <p>Most of my work happens on my Debian machine, <strong style="color:var(--ink)">rex</strong>, and my Android test device. I like understanding how things work instead of only using ready-made solutions.</p>
-        <p style="margin-top:16px;font-weight:700;color:var(--ink)">My main interests are:</p>
-        <ul class="feats">
-          <li>Linux and Android systems</li>
-          <li>Device tools and automation</li>
-          <li>Go and Rust development</li>
-          <li>Backend APIs</li>
-          <li>Web development and creative interfaces</li>
-        </ul>
-        <table class="spec-full" aria-label="Keeper specifications">
-          <tr><td>Name</td><td>Keshav Kumar</td></tr>
-          <tr><td>Role</td><td>Systems Developer &amp; Creative Developer</td></tr>
-          <tr><td>Base</td><td>Bihar, India · Asia/Kolkata (IST)</td></tr>
-          <tr><td>School</td><td>Class 12 · DPS Bihar · PCM · 2027</td></tr>
-          <tr><td>Languages</td><td>Python · Go · Rust · C · Kotlin · JavaScript</td></tr>
-          <tr><td>Workstation</td><td>rex — Debian, Ryzen 7, 12 cores, 14 GB RAM, 453 GB NVMe</td></tr>
-          <tr><td>Test device</td><td>Moto G67 Power 5G — rooted, KernelSU, Android 16</td></tr>
-          <tr><td>Focus</td><td>Linux/Android internals · ADB tooling · Go/Rust systems · production APIs</td></tr>
-          <tr><td>Output</td><td>19 public projects · 6 flagship systems · 2 live products</td></tr>
-          <tr><td>GitHub</td><td><a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">github.com/z3nGENZ ↗</a></td></tr>
-          <tr><td>Live</td><td><a href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">LHI Cloud ↗</a> · <a href="https://muftweb.vercel.app" target="_blank" rel="noopener">MuftWeb ↗</a></td></tr>
-        </table>
-        <div class="btn-row">
-          <a class="btn cob" href="#contact">Work with me</a>
-          <a class="btn line" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">View GitHub ↗</a>
-          <a class="btn line" href="assets/resume.pdf" download>Résumé (PDF)</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SERVICES — NOTICES ================= -->
+<!-- ================= SERVICES GALLERY = SIX PROJECTS ================= -->
 <section class="sec" id="services">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><p class="ref">Ref. <b>FJ-09</b> · Notices</p><h2>Services — <span class="serif">the kinds of work I'm open to discussing.</span></h2></div>
-      <p class="side">These are the kinds of work I'm open to discussing. I prefer discussing the requirements and scope first, then sharing a plan and price before starting.</p>
+      <span class="eyebrow"><i></i>What I actually built</span>
+      <h2 class="section-heading">Six projects I've spent time building, testing and improving.</h2>
+      <p>Some are available online, some are on GitHub, and some are still being improved. Every plate below is the real thing, in my own words.</p>
     </div>
-    <div class="svc-grid">
-      <article class="svc featured rv">
-        <p class="no">NOTICE 01 / FOR STARTUPS</p>
-        <h3>MuftWeb — Website Design</h3>
-        <p class="price">₹0 <small>design fee</small></p>
-        <p>I help early-stage startups get a website without paying a design fee. You provide hosting and a domain, and I work on the website design. The project terms are discussed and agreed upon before starting.</p>
-        <ul class="feats">
-          <li>I handle the <b>website design</b></li>
-          <li>You own your <b>hosting and domain</b></li>
-          <li>The finished project may appear in my <b>public showcase</b></li>
-          <li>Both sides agree to the <b>12-point policy</b> before starting</li>
-        </ul>
-        <div class="svc-cta"><a class="btn inkb" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Visit MuftWeb ↗</a></div>
+    <div class="gallery">
+
+      <article class="bento-card rv">
+        <div class="plate"><span class="fig">FIG 01</span><span class="status">Working</span>
+          <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="250" fill="#DDE4D8"/><circle cx="330" cy="46" r="70" fill="#E8B27A" opacity=".55"/>
+            <g class="anim-float"><rect x="118" y="28" width="164" height="200" rx="26" fill="#1F3D2B"/><rect x="130" y="44" width="140" height="168" rx="14" fill="#152B1E"/>
+            <text x="144" y="78" font-family="JetBrains Mono,monospace" font-size="13" fill="#F0C287">rex@anlr:~$</text>
+            <text x="144" y="102" font-family="JetBrains Mono,monospace" font-size="12" fill="#F6EEDB">Debian 13</text>
+            <text x="144" y="124" font-family="JetBrains Mono,monospace" font-size="12" fill="#F6EEDB">aarch64 · stock</text>
+            <text x="144" y="152" font-family="JetBrains Mono,monospace" font-size="12" fill="#9FE8A9">OK runtime up</text>
+            <rect x="144" y="170" width="52" height="10" rx="3" fill="#E8B27A"/></g>
+            <g fill="#1F3D2B" opacity=".3"><circle cx="52" cy="200" r="3"/><circle cx="76" cy="200" r="3"/><circle cx="100" cy="200" r="3"/><circle cx="52" cy="222" r="3"/><circle cx="76" cy="222" r="3"/><circle cx="100" cy="222" r="3"/></g>
+          </svg></div>
+        </div>
+        <div class="bento-body">
+          <h3>01. ANLR</h3><p class="sub">Debian inside Android</p>
+          <p>I wanted to use Linux on my phone without replacing Android or installing a custom ROM. That was the idea behind ANLR — Debian 13 ARM64 inside stock Android, Rust core, Kotlin on the Android side, C/JNI connecting the two.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Terminal emulator built myself — input, output, escape sequences</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tested on my own Android device</li>
+          </ul>
+          <div class="bento-foot"><span class="chips"><span class="chip">Rust</span><span class="chip">Kotlin</span><span class="chip">C · JNI</span></span>
+          <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        </div>
       </article>
-      <article class="svc rv">
-        <p class="no">NOTICE 02 / AUTOMATION</p>
-        <h3>Android Automation</h3>
-        <p>I can work on Android automation tasks using Python, ADB and related tools.</p>
-        <ul class="tiers">
-          <li><span>Basic</span><b>$20</b></li>
-          <li><span>Standard</span><b>$50</b></li>
-          <li><span>Premium</span><b>$100</b></li>
-        </ul>
-        <p style="font-size:.88rem;color:var(--ink-soft);margin-top:8px">Starting prices — the final scope and price depend on the work.</p>
-        <ul class="feats">
-          <li>Device information collection</li>
-          <li>Repetitive command automation</li>
-          <li>Device testing scripts</li>
-          <li>Logs and report generation</li>
-        </ul>
-        <div class="svc-cta"><a class="btn line" href="#contact">Ask about a script</a></div>
+
+      <article class="bento-card rv">
+        <div class="plate"><span class="fig">FIG 02</span><span class="status">Real devices</span>
+          <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="250" fill="#EAE0CE"/><circle cx="66" cy="52" r="58" fill="#DDE4D8"/>
+            <g class="anim-float"><rect x="92" y="36" width="216" height="178" rx="18" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2"/>
+            <text x="114" y="72" font-family="JetBrains Mono,monospace" font-size="13" fill="#1F3D2B">$ devh scan</text>
+            <g stroke="#1F3D2B" stroke-width="1.4" stroke-dasharray="4 5" opacity=".5"><path d="M114 92h172M114 124h172M114 156h172"/></g>
+            <g font-family="JetBrains Mono,monospace" font-size="12" fill="#34563D"><text x="114" y="114">device</text><text x="286" y="114" text-anchor="end" font-weight="700" fill="#1F3D2B">portov</text>
+            <text x="114" y="146">android</text><text x="286" y="146" text-anchor="end" font-weight="700" fill="#1F3D2B">16 · slot _a</text>
+            <text x="114" y="178">root</text><text x="286" y="178" text-anchor="end" font-weight="700" fill="#1F3D2B">uid=0</text></g>
+            <circle cx="282" cy="62" r="13" fill="#E8B27A"/><path d="M276 62l4.5 4.5L289 58" stroke="#1F3D2B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg></div>
+        </div>
+        <div class="bento-body">
+          <h3>02. DEVH DeviceLab</h3><p class="sub">Android device diagnostics</p>
+          <p>The information in Settings isn't always enough when you're debugging a device. DEVH is a Python tool that uses ADB and Fastboot to collect device information, inspect partitions and gather logs.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Used on real devices, not just a demo</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Reports that are easier to understand</li>
+          </ul>
+          <div class="bento-foot"><span class="chips"><span class="chip">Python</span><span class="chip">ADB</span><span class="chip">Fastboot</span></span>
+          <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        </div>
       </article>
-      <article class="svc rv">
-        <p class="no">NOTICE 03 / CUSTOM BUILDS</p>
-        <h3>Custom Tools and APIs</h3>
-        <p>I also work on custom Linux/Android tools and backend services. Depending on the requirement, I can use Rust, Go, C, Python or Node.js.</p>
-        <ul class="feats">
-          <li>Custom Linux and Android tools</li>
-          <li>Backend services and REST APIs</li>
-          <li>Requirements and scope discussed first</li>
-          <li>Plan and price shared before starting</li>
-        </ul>
-        <div class="svc-cta"><a class="btn line" href="#contact">Start a conversation</a></div>
+
+      <article class="bento-card rv">
+        <div class="plate"><span class="fig">FIG 03</span><span class="status">Daily use</span>
+          <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="250" fill="#DDE4D8"/>
+            <path class="anim-dash" d="M70 190 C 140 90, 260 210, 330 70" fill="none" stroke="#1F3D2B" stroke-width="2.6" stroke-linecap="round"/>
+            <g class="anim-float"><rect x="36" y="168" width="68" height="46" rx="10" fill="#1F3D2B"/><text x="70" y="197" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#F0C287">ADB</text></g>
+            <g class="anim-float"><rect x="296" y="42" width="68" height="46" rx="10" fill="#E8B27A"/><text x="330" y="71" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#1F3D2B">SSH</text></g>
+            <circle cx="200" cy="140" r="30" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2"/>
+            <path d="M188 140h24M200 128v24" stroke="#1F3D2B" stroke-width="2.6" stroke-linecap="round"/>
+            <g fill="#1F3D2B" opacity=".3"><circle cx="330" cy="205" r="3"/><circle cx="354" cy="205" r="3"/><circle cx="330" cy="227" r="3"/><circle cx="354" cy="227" r="3"/></g>
+          </svg></div>
+        </div>
+        <div class="bento-body">
+          <h3>03. AndroLink</h3><p class="sub">Managing Android devices from one place</p>
+          <p>I got tired of repeating the same device-management tasks. AndroLink is a Go tool — local connections through ADB, remote through SSH, common operations in one binary with scriptable commands.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>One Go binary, local + remote</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Commands that fit scripts and automation</li>
+          </ul>
+          <div class="bento-foot"><span class="chips"><span class="chip">Go</span><span class="chip">ADB</span><span class="chip">SSH</span></span>
+          <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        </div>
       </article>
+
+      <article class="bento-card rv">
+        <div class="plate"><span class="fig">FIG 04</span><span class="status">Live</span>
+          <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="250" fill="#1F3D2B"/>
+            <g fill="rgba(240,194,135,.35)"><circle cx="46" cy="46" r="2.4"/><circle cx="76" cy="46" r="2.4"/><circle cx="106" cy="46" r="2.4"/><circle cx="46" cy="76" r="2.4"/><circle cx="76" cy="76" r="2.4"/><circle cx="106" cy="76" r="2.4"/></g>
+            <path d="M36 196 L110 168 L172 178 L238 116 L300 128 L364 62" fill="none" stroke="#F0C287" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M36 196 L110 168 L172 178 L238 116 L300 128 L364 62 V250 H36 Z" fill="rgba(232,178,122,.2)"/>
+            <g class="anim-float"><rect x="226" y="34" width="138" height="58" rx="14" fill="#F6EEDB"/>
+            <text x="244" y="60" font-family="JetBrains Mono,monospace" font-size="11" fill="#546A5B">REX · RYZEN 7</text>
+            <text x="244" y="82" font-family="Fraunces,serif" font-size="19" font-weight="600" fill="#1F3D2B">12 cores · 14 GB</text></g>
+            <circle cx="364" cy="62" r="7" fill="#F0C287" stroke="#F6EEDB" stroke-width="2.4"/>
+          </svg></div>
+        </div>
+        <div class="bento-body">
+          <h3>04. LHI Cloud</h3><p class="sub">Hardware monitoring</p>
+          <p>It started with a small C program that reported CPU, RAM and storage. Now the agent collects hardware info, SMART health and temperature, and can spot hardware changes. My machine rex is the example on the site — a labelled snapshot, not a live feed.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Lightweight C11 agent, Linux + Windows</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Free for 3 machines · Pro $4 · Team $9</li>
+          </ul>
+          <div class="bento-foot"><span class="chips"><span class="chip">C11</span><span class="chip">Linux</span><span class="chip">Windows</span></span>
+          <a class="txt-link" href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">Visit <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="bento-card rv">
+        <div class="plate"><span class="fig">FIG 05</span><span class="status">Taking briefs</span>
+          <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="250" fill="#F0C287"/>
+            <circle cx="340" cy="210" r="86" fill="#E8B27A" opacity=".7"/>
+            <g class="anim-float"><rect x="84" y="34" width="232" height="182" rx="18" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2"/>
+            <path d="M84 52a18 18 0 0 1 18-18h196a18 18 0 0 1 18 18v14H84z" fill="#1F3D2B"/>
+            <circle cx="106" cy="50" r="5" fill="#F0C287"/><circle cx="126" cy="50" r="5" fill="#F6EEDB" opacity=".7"/><circle cx="146" cy="50" r="5" fill="#F6EEDB" opacity=".45"/>
+            <text x="106" y="112" font-family="Fraunces,serif" font-size="27" font-weight="600" fill="#1F3D2B">Your startup,</text>
+            <text x="106" y="142" font-family="Fraunces,serif" font-size="27" font-style="italic" fill="#34563D">finally online.</text>
+            <rect x="106" y="162" width="104" height="30" rx="15" fill="#1F3D2B"/><text x="158" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#F0C287">₹0 DESIGN</text></g>
+          </svg></div>
+        </div>
+        <div class="bento-body">
+          <h3>05. MuftWeb</h3><p class="sub">Websites for startups</p>
+          <p>Some small startups need a website but don't have the budget for design. So I offer website design without a design fee — you bring your own hosting and domain, and the finished site can join my public showcase.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Design fee ₹0, you own hosting + domain</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>12-point policy agreed before work starts</li>
+          </ul>
+          <div class="bento-foot"><span class="chips"><span class="chip">Web design</span><span class="chip">₹0 fee</span></span>
+          <a class="txt-link" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Visit <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="bento-card rv">
+        <div class="plate"><span class="fig">FIG 06</span><span class="status">In production</span>
+          <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="250" fill="#EAE0CE"/>
+            <g class="anim-spin" opacity=".5"><circle cx="200" cy="125" r="86" fill="none" stroke="#1F3D2B" stroke-width="1.6" stroke-dasharray="3 9"/></g>
+            <g class="anim-float"><rect x="128" y="66" width="144" height="118" rx="18" fill="#1F3D2B"/>
+            <text x="200" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="21" font-weight="700" fill="#F0C287">{ API }</text>
+            <text x="200" y="146" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#F6EEDB">200 OK · staying up</text></g>
+            <g font-family="JetBrains Mono,monospace" font-size="11" font-weight="700"><rect x="38" y="52" width="76" height="32" rx="16" fill="#F6EEDB" stroke="#1F3D2B"/><text x="76" y="72" text-anchor="middle" fill="#1F3D2B">POSTGRES</text>
+            <rect x="292" y="168" width="70" height="32" rx="16" fill="#E8B27A"/><text x="327" y="188" text-anchor="middle" fill="#1F3D2B">REDIS</text></g>
+          </svg></div>
+        </div>
+        <div class="bento-body">
+          <h3>06. SRC BEAST API</h3><p class="sub">Backend API service</p>
+          <p>Not every project needs a user interface. SRC BEAST is a Node.js API service running in the background — PostgreSQL for persistent data, Redis where speed matters. It taught me that maintaining a running service is its own skill.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Logging and reliability, not just code</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Running in production</li>
+          </ul>
+          <div class="bento-foot"><span class="chips"><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span></span>
+          <span class="chip" style="background:var(--surface-tint)">REST API</span></div>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
 
-<!-- ================= CONTACT — LAST ENTRY ================= -->
-<section class="sec" id="contact">
+<!-- ================= PROCESS / JOURNEY ================= -->
+<section class="sec" id="process" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><p class="ref">Ref. <b>FJ-10</b> · Last entry, for now</p><h2>Let's talk — <span class="serif">have a project, an idea, or a problem?</span></h2></div>
-      <p class="side">Have a project, an idea or a technical problem you want to discuss? You can email me. It doesn't need to be a perfectly written brief. Just explain what you're trying to build or what isn't working.</p>
+      <span class="eyebrow"><i></i>The cadence</span>
+      <h2 class="section-heading">Bihar, first Linux, rex, and what's next.</h2>
+      <p>My journey, in the order it actually happened — school on one side, systems on the other.</p>
     </div>
-    <div class="contact-grid">
-      <aside class="rv">
-        <p class="mono" style="font-size:.62rem;letter-spacing:.12em;color:#FFB287;font-weight:600">DIRECT LINE</p>
-        <div class="email-line">
-          <a href="mailto:z3nxyron@gmail.com">z3nxyron@gmail.com</a>
-          <button type="button" class="copy-btn" id="copyEmail">Copy email ↗</button>
+    <div class="process-grid">
+      <div class="map-plate rv" aria-label="Illustrated map from Bihar to the kernel">
+        <svg viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="520" height="440" fill="#E7DCC2"/>
+          <path d="M0 300 Q140 220 280 290 T520 270 V440 H0Z" fill="#B9C8B2"/>
+          <path d="M0 360 Q180 290 340 350 T520 340 V440 H0Z" fill="#7E9A78"/>
+          <path class="anim-dash" id="journeyPath" d="M70 360 C150 260, 190 320, 255 220 C320 120, 380 180, 450 80" fill="none" stroke="#1F3D2B" stroke-width="3" stroke-linecap="round"/>
+          <g font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#1F3D2B">
+            <circle cx="70" cy="360" r="10" fill="#E8B27A" stroke="#1F3D2B" stroke-width="2"/><text x="92" y="365">BIHAR</text>
+            <circle cx="255" cy="220" r="10" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2"/><text x="277" y="225">DEBIAN</text>
+            <circle cx="355" cy="150" r="10" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2"/><text x="377" y="155">REX</text>
+            <circle cx="450" cy="80" r="11" fill="#1F3D2B"/><text x="398" y="52">KERNEL →</text>
+          </g>
+          <g fill="#1F3D2B" opacity=".5"><path d="M110 300l12-36 12 36z"/><path d="M430 300l12-36 12 36z"/><path d="M470 320l10-30 10 30z"/></g>
+          <circle cx="84" cy="80" r="34" fill="#F0C287" opacity=".8"/>
+        </svg>
+        <div class="map-cap"><b>25.6°N, 85.1°E</b><p>Where it started. Everything since has been one long route downstream.</p></div>
+      </div>
+      <div>
+        <svg class="river-line" viewBox="0 0 800 64" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M4 40 C160 8, 300 56, 440 30 C580 6, 700 44, 796 24" fill="none" stroke="rgba(31,61,43,.18)" stroke-width="3" stroke-linecap="round"/>
+          <path id="processRiver" d="M4 40 C160 8, 300 56, 440 30 C580 6, 700 44, 796 24" fill="none" stroke="#E8B27A" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+        <div class="stages">
+          <article class="stage rv"><span class="no">01</span><h3>Bihar</h3><span class="when">Where it started</span>
+            <p>I'm from Bihar. School takes up a good part of my day — Physics, Chemistry, Mathematics — and I spend much of my free time learning and building things.</p></article>
+          <article class="stage rv"><span class="no">02</span><h3>First Linux</h3><span class="when">Curiosity</span>
+            <p>I wanted to know what was happening underneath the usual desktop. Debian, system services, partitions, the command line — that became one of the reasons behind ANLR.</p></article>
+          <article class="stage rv"><span class="no">03</span><h3>rex</h3><span class="when">Every week</span>
+            <p>My Debian workstation — Ryzen 7, 12 cores, 14 GB RAM, 453 GB NVMe. Where I build, test and manage repositories, reached remotely over Tailscale.</p></article>
+          <article class="stage rv"><span class="no">04</span><h3>Kernel</h3><span class="when">What's next</span>
+            <p>Boot images, partitions, Android internals on my test device. I still have a lot to learn — that's exactly why I want to keep working on it.</p></article>
         </div>
-        <div class="c-row"><p class="k">Availability</p><p class="v">Open to discussing freelance projects and internships</p></div>
-        <div class="c-row"><p class="k">Based in</p><p class="v">Bihar, India · IST (UTC+5:30)</p></div>
-        <div class="c-row"><p class="k">Reply time</p><p class="v">I usually aim to reply within 24 hours</p></div>
-        <div class="c-row"><p class="k">Elsewhere</p><p class="v"><a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub — github.com/z3nGENZ ↗</a></p></div>
-        <div class="steps-mini">
-          <p class="k" style="font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.12em;color:#FFB287;font-weight:600">HOW IT GOES</p>
-          <ol>
-            <li>You email me what you're trying to build — or what isn't working. A rough brief is fine</li>
-            <li>I reply within 24 hours with questions and a small plan</li>
-            <li>Once the scope is agreed in writing, I build it and deliver</li>
-          </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="halftone-divider" aria-hidden="true"></div></div>
+
+<!-- ================= HOW I WORK / ABOUT ================= -->
+<section class="sec" id="how-it-works">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><i></i>Human + quiet tools</span>
+      <h2 class="section-heading">I build it myself. Then I test it on real hardware.</h2>
+      <p>I'm Keshav Kumar, a developer from Bihar. I don't have everything figured out yet — I'm still learning, making mistakes, fixing things and starting new projects.</p>
+    </div>
+    <div class="handoff-grid">
+      <article class="person-card rv">
+        <div class="ph"><img src="assets/keshav.jpg" alt="Keshav Kumar" loading="lazy"></div>
+        <div class="person-body">
+          <h3>A little about me</h3>
+          <p>I enjoy systems-related problems — Linux, Android, and tools that make everyday technical work easier. Most of my work happens on rex and my Android test device. I like understanding how things work instead of only using ready-made solutions.</p>
+          <ul class="check-list">
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Linux and Android systems</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Device tools and automation</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Go and Rust development</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Backend APIs, web and creative interfaces</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
+            <a class="pill-btn" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+            <a class="pill-btn invert" href="assets/resume.pdf" download>Résumé (PDF) <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></span></a>
+          </div>
         </div>
-      </aside>
-      <form id="contactForm" novalidate class="rv">
-        <div class="field" id="fwName">
-          <label for="fName">Your name <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="fName" autocomplete="name" placeholder="e.g. Aarav Sharma" aria-describedby="errName" required>
-          <p class="error" id="errName" role="alert"><span>Please add your name (2+ characters).</span></p>
+      </article>
+      <article class="person-card rv" style="background:var(--ink);color:var(--paper-hero);border-color:var(--ink)">
+        <div class="person-body" style="padding-top:30px">
+          <span class="eyebrow" style="background:rgba(246,238,219,.12);color:var(--accent-bright);border-color:rgba(246,238,219,.25)"><i></i>The quiet background crew</span>
+          <h3 style="margin-top:16px;font-size:1.9rem">rex + portov, on duty.</h3>
+          <p style="color:rgba(246,238,219,.8)">The two machines behind everything on this page. One builds, one gets flashed, scanned and rescued — repeatedly.</p>
+          <ul class="check-list" style="margin-top:20px">
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F0C287" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span><b>rex</b> — Debian workstation, Ryzen 7 · 12 cores · 14 GB · 453 GB NVMe, over Tailscale</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F0C287" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>portov</b> — moto g67 power 5G, Android 16, KernelSU root, my test device</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F0C287" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg><span>GitHub Actions CI/CD, signed releases, .deb + APK packaging</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F0C287" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>SSH / SFTP, Cloudflare, Vercel — deploys that stay up</span></li>
+          </ul>
+          <div style="margin-top:24px;background:rgba(246,238,219,.08);border:1px dashed rgba(246,238,219,.3);border-radius:var(--radius-row);padding:16px 18px;font-family:var(--font-mono);font-size:.8rem;line-height:1.9">
+            <span style="color:var(--accent-bright)">rex@debian:~$</span> whoami<br>
+            keshav · class 12 · PCM · graduating 2027<br>
+            <span style="color:#9FE8A9">OK</span> open to freelance + internships
+          </div>
         </div>
-        <div class="field" id="fwEmail">
-          <label for="fEmail">Your email <span class="req" aria-hidden="true">*</span></label>
-          <input type="email" id="fEmail" autocomplete="email" placeholder="you@company.com" aria-describedby="errEmail" required>
-          <p class="error" id="errEmail" role="alert"><span>Enter a valid email address so I can reply.</span></p>
+      </article>
+    </div>
+
+    <div class="loop-panel rv">
+      <span class="eyebrow"><i></i>Live handoff loop</span>
+      <h3>Problem catches my attention. It leaves as a working system.</h3>
+      <div class="loop-steps">
+        <div class="loop-step"><span class="no">01 · THE ITCH</span><h4>Needed it, or wanted to know</h4><p>Debian on my phone. A better device readout. The same task, one time too many. Every project here started as an itch.</p></div>
+        <div class="loop-step"><span class="no">02 · THE BUILD</span><h4>By hand where it matters</h4><p>A terminal emulator written from scratch. A C11 agent. One Go binary. Ready-made where sensible, hand-built where I'd learn.</p></div>
+        <div class="loop-step"><span class="no">03 · THE PROOF</span><h4>Real devices, live sites</h4><p>Tested on portov, deployed to production, labelled honestly — snapshot where it's a snapshot, live where it's live.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIELD NOTES ================= -->
+<section class="sec" id="work" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><i></i>Field notes</span>
+      <h2 class="section-heading">Quiet results, counted honestly.</h2>
+      <p>No invented statistics. These are the numbers I can point at — repositories, projects, live products, and the certificates I actually completed.</p>
+    </div>
+    <div class="notes">
+      <article class="note-card rv"><span class="who">GitHub · z3nGENZ</span>
+        <div class="stat"><span class="countup" data-target="19">19</span></div>
+        <p class="stat-label">public repositories</p>
+        <p>Six main projects among them — ANLR, DEVH, AndroLink, LHI Cloud, MuftWeb and SRC BEAST API.</p></article>
+      <article class="note-card rv"><span class="who">Live · Right now</span>
+        <div class="stat"><span class="countup" data-target="2">2</span> live</div>
+        <p class="stat-label">products you can open today</p>
+        <p>LHI Cloud with its downloadable agent, and MuftWeb taking briefs. SRC BEAST runs in production behind the scenes.</p></article>
+      <article class="note-card rv"><span class="who">Learning · Completed</span>
+        <div class="stat"><span class="countup" data-target="5">5</span></div>
+        <p class="stat-label">certificates &amp; badges</p>
+        <p>AWS learning plans and Anthropic Claude Academy badges — learning completions, not professional certification exams. I say so plainly.</p></article>
+    </div>
+
+    <div class="skills-grid">
+      <article class="skill-card rv"><h3>Systems &amp; Linux</h3><p class="proof">PROOF → ANLR · DEVH · LHI CLOUD</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Linux and Debian</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Android internals</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rust · C and JNI · Kotlin</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>ADB and Fastboot</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>System services and partitions</li>
+        </ul></article>
+      <article class="skill-card rv"><h3>Development &amp; APIs</h3><p class="proof">PROOF → ANDROLINK · SRC BEAST · LHI</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Python · Go · JavaScript</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Node.js · REST APIs</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>PostgreSQL · Redis · SQLite</li>
+        </ul></article>
+      <article class="skill-card rv"><h3>Deployment &amp; Automation</h3><p class="proof">PROOF → EVERY LIVE THING ABOVE</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Git and GitHub · GitHub Actions</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>CI/CD workflows</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Linux server administration</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>SSH and SFTP · Tailscale · Vercel</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Package building and releases</li>
+        </ul></article>
+    </div>
+
+    <div class="cert-row">
+      <article class="cert rv"><h3>AWS</h3><p>Learning-plan completions — not formal AWS certification exams.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Machine Learning Learning Plan</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Generative AI for Decision Makers</li>
+        </ul></article>
+      <article class="cert rv"><h3>Anthropic Claude Academy</h3><p>Badges from learning outside my own projects.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Claude 101</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Claude Code 101</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Building Effective Human-Agent Teams (Beta)</li>
+        </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING / SERVICES ================= -->
+<section class="sec" id="pricing" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow"><i></i>Services</span>
+      <h2 class="section-heading">Clear prices. Less than you'd expect.</h2>
+      <p>These are the kinds of work I'm open to discussing. Real starting prices, scope agreed before anything starts.</p>
+      <div class="seg" id="priceSeg" role="group" aria-label="Pricing view" style="margin-top:22px">
+        <span class="thumb" id="priceThumb"></span>
+        <button type="button" data-view="start" aria-pressed="true">Starting at</button>
+        <button type="button" data-view="scope" aria-pressed="false">What's included</button>
+      </div>
+    </div>
+    <div class="tiers">
+      <article class="tier rv">
+        <h3>MuftWeb</h3><p class="for">Website design for early-stage startups, without a design fee.</p>
+        <div class="price">₹0 <small>design fee</small></div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>I handle the website design</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>You own your hosting and domain</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Finished site may join my public showcase</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>12-point policy agreed before starting</li>
+        </ul>
+        <a class="pill-btn invert" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Apply on MuftWeb <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+      </article>
+      <article class="tier featured rv">
+        <span class="pop">MOST ASKED</span>
+        <h3>Android Automation</h3><p class="for">Python + ADB automation, the same work behind DEVH and AndroLink.</p>
+        <div class="price">$20 <small>starting · Basic</small></div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Basic $20</b> — device info collection, one script</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Standard $50</b> — repetitive commands automated, logs + reports</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Premium $100</b> — device testing scripts, fuller workflow</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Final scope and price depend on the work</li>
+        </ul>
+        <a class="pill-btn" href="#book" style="background:var(--paper-hero);color:var(--ink);border-color:var(--paper-hero)">Book a chat <span class="disc" style="background:var(--ink);color:var(--accent-bright)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+      </article>
+      <article class="tier rv">
+        <h3>Custom Tools &amp; APIs</h3><p class="for">Linux/Android tools and backend services, built to your requirement.</p>
+        <div class="price">Let's <small>discuss first</small></div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rust, Go, C, Python or Node.js</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Requirements and scope discussed first</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Plan and price shared before starting</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Also open to internships</li>
+        </ul>
+        <a class="pill-btn invert" href="mailto:z3nxyron@gmail.com">Email me <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+      </article>
+    </div>
+
+    <!-- calculator -->
+    <div class="calc" data-testid="roi-calculator">
+      <div class="calc-in">
+        <span class="eyebrow"><i></i>Automation leak calculator</span>
+        <h3 style="margin-top:14px">How much time is manual device work eating?</h3>
+        <p>Drag the sliders. A rough, honest estimate of the hours an ADB/Python script could hand back — the same maths behind my automation work.</p>
+        <div class="slider-row">
+          <label for="calcDevices">Devices handled / month <output id="outDevices">120</output></label>
+          <input type="range" id="calcDevices" min="10" max="600" step="10" value="120">
+          <div class="slider-scale"><span>10</span><span>600</span></div>
         </div>
-        <div class="field" id="fwMsg">
-          <label for="fMsg">What do you need built? <span class="req" aria-hidden="true">*</span></label>
-          <textarea id="fMsg" placeholder="What should it do? What is slow, broken, or missing right now?" aria-describedby="errMsg" required></textarea>
-          <p class="error" id="errMsg" role="alert"><span>Describe the project in at least 12 characters.</span></p>
+        <div class="slider-row">
+          <label for="calcMinutes">Minutes per device, by hand <output id="outMinutes">18 min</output></label>
+          <input type="range" id="calcMinutes" min="3" max="60" step="1" value="18">
+          <div class="slider-scale"><span>3 min</span><span>60 min</span></div>
         </div>
-        <button type="submit" class="btn cob submit">Send via email →</button>
-        <p class="form-note">This opens your email app with the message ready, addressed to <strong>z3nxyron@gmail.com</strong>.</p>
-        <div class="sent-note" id="sentNote" role="status">Your email app should have opened with the message ready for Keshav. If nothing opened, write directly to <a href="mailto:z3nxyron@gmail.com"><strong>z3nxyron@gmail.com</strong></a>.</div>
-      </form>
+        <div class="slider-row">
+          <label for="calcRate">Your time is worth <output id="outRate">$15/hr</output></label>
+          <input type="range" id="calcRate" min="5" max="80" step="1" value="15">
+          <div class="slider-scale"><span>$5/hr</span><span>$80/hr</span></div>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <span class="k">Estimated monthly time recovered</span>
+        <div class="big" id="calcHours">— hrs</div>
+        <div class="calc-stats">
+          <div><b id="calcValue">—</b><span>value of that time / month</span></div>
+          <div><b id="calcYear">—</b><span>hours back over a year</span></div>
+        </div>
+        <div class="traj" id="trajChart" aria-hidden="true"></div>
+        <div class="traj-labels" aria-hidden="true"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span></div>
+        <p style="margin-top:16px;font-size:.84rem;color:rgba(246,238,219,.75)">Assumes a script cuts hands-on time by ~85% after setup. A Standard automation build starts at $50 — the rest is your time, returned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section class="sec" id="book" style="padding-top:20px">
+  <div class="wrap">
+    <div class="book-wrap">
+      <div class="book-card">
+        <div class="book-left">
+          <span class="eyebrow"><i></i>20-minute chat</span>
+          <h2 class="section-heading">Ready to talk it through?</h2>
+          <p>Have a project, an idea or a technical problem you want to discuss? It doesn't need to be a perfectly written brief — just explain what you're trying to build, or what isn't working.</p>
+          <div class="copy-mail">
+            <span>z3nxyron@gmail.com</span>
+            <button type="button" id="copyEmail">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <p aria-live="polite" id="copyStatus" style="font-size:.85rem;margin-top:10px;min-height:1.2em"></p>
+          <div class="book-meta">
+            <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Based in Bihar, India · IST (UTC+5:30)</span></div>
+            <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>I usually aim to reply within 24 hours</span></div>
+            <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Open to freelance projects and internships</span></div>
+          </div>
+        </div>
+        <form class="book-form" id="bookForm" novalidate>
+          <div id="formFields">
+            <fieldset class="step"><legend>1. Pick a day</legend>
+              <div class="chip-group" data-group="day">
+                <button type="button" aria-pressed="false">Tue</button>
+                <button type="button" aria-pressed="false">Wed</button>
+                <button type="button" aria-pressed="false">Thu</button>
+              </div></fieldset>
+            <fieldset class="step"><legend>2. Pick a time (IST)</legend>
+              <div class="chip-group" data-group="time">
+                <button type="button" aria-pressed="false">10:00 AM</button>
+                <button type="button" aria-pressed="false">1:30 PM</button>
+                <button type="button" aria-pressed="false">4:00 PM</button>
+              </div></fieldset>
+            <fieldset class="step"><legend>3. What are we discussing?</legend>
+              <div class="chip-group" data-group="topic">
+                <button type="button" aria-pressed="false">Website (MuftWeb)</button>
+                <button type="button" aria-pressed="false">Android automation</button>
+                <button type="button" aria-pressed="false">Custom tool / API</button>
+              </div></fieldset>
+            <div class="step field">
+              <label for="bookEmail">4. Your email</label>
+              <input type="email" id="bookEmail" name="email" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+            <button class="pill-btn" type="submit">Hold my slot <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+            <p style="font-size:.83rem;color:var(--ink-soft);margin-top:12px">This holds the slot on this page and opens your mail app with everything filled in — nothing is sent anywhere else.</p>
+          </div>
+          <div class="confirm" id="bookingConfirm" data-testid="booking-confirmation">
+            <div class="seal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <p class="font-data" style="letter-spacing:.16em;font-size:.68rem;font-weight:700;margin-top:16px">SLOT HELD</p>
+            <h3 id="confirmTitle">See you then.</h3>
+            <p id="confirmText"></p>
+            <a class="pill-btn" id="confirmMail" href="mailto:z3nxyron@gmail.com" style="margin-top:22px">Send it by email <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
+<!-- ================= FOOTER + WINDOWSILL ================= -->
 <footer>
   <div class="wrap">
     <div class="footer-grid">
-      <div style="max-width:22rem;font-size:.9rem;line-height:1.7">Field Journal <span class="mono" style="font-size:.72rem">FJ-KK/01</span><br>Field Journal · FJ-KK/01 · Keshav Kumar — these are the things I've worked on so far.</div>
-      <div class="col"><a href="#entries">ENTRIES</a><br><a href="#journey">THE LOG</a><br><a href="#skills">SKILLS</a><br><a href="#about">KEEPER</a><br><a href="#services">SERVICES</a><br><a href="#contact">CONTACT</a></div>
-      <div class="col"><a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GITHUB ↗</a><br><a href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">LHI CLOUD ↗</a><br><a href="https://muftweb.vercel.app" target="_blank" rel="noopener">MUFTWEB ↗</a><br><a href="assets/resume.pdf" download>RÉSUMÉ (PDF)</a><br><a href="mailto:z3nxyron@gmail.com">EMAIL</a><br><a href="#top">BACK TO COVER ↑</a></div>
+      <div class="footer-brand">
+        <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 12c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#1F3D2B" stroke-width="2.8" stroke-linecap="round"/><path d="M3 22c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#E8B27A" stroke-width="2.8" stroke-linecap="round"/></svg>Keshav.</a>
+        <p>Hey, I'm Keshav — a student developer from Bihar building systems software: Debian inside Android, tools that read phones honestly, and APIs that stay up.</p>
+      </div>
+      <div><h4>Projects</h4><ul>
+        <li><a href="#services">ANLR</a></li><li><a href="#services">DEVH DeviceLab</a></li><li><a href="#services">AndroLink</a></li>
+        <li><a href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">LHI Cloud ↗</a></li>
+        <li><a href="https://muftweb.vercel.app" target="_blank" rel="noopener">MuftWeb ↗</a></li>
+      </ul></div>
+      <div><h4>Elsewhere</h4><ul>
+        <li><a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="assets/resume.pdf" download>Résumé (PDF)</a></li>
+        <li><a href="mailto:z3nxyron@gmail.com">z3nxyron@gmail.com</a></li>
+      </ul></div>
+      <div><h4>On this page</h4><ul>
+        <li><a href="#clarity">Chaos to clarity</a></li><li><a href="#process">Journey</a></li>
+        <li><a href="#work">Field notes</a></li><li><a href="#pricing">Services</a></li><li><a href="#book">Let's talk</a></li>
+      </ul></div>
     </div>
-    <div class="endmark">
-      <span class="wm">Keshav Kumar<i>.</i></span>
-      <span class="fin">— These are the things I've worked on so far. I'm still learning, and there will be more entries.</span>
+
+    <div class="sill-scene" id="sillScene" data-testid="studio-windowsill-scene" data-lamp-state="on">
+      <span class="lamp-hint">Tap the lamp</span>
+      <!-- 0.0x wall -->
+      <div class="sill-layer" data-depth="0">
+        <svg width="100%" height="100%" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <rect width="1200" height="380" fill="#F6EEDB"/>
+          <g fill="rgba(31,61,43,.14)"><circle cx="120" cy="70" r="2"/><circle cx="300" cy="46" r="2"/><circle cx="560" cy="84" r="2"/><circle cx="820" cy="52" r="2"/><circle cx="1050" cy="90" r="2"/><circle cx="440" cy="130" r="2"/><circle cx="700" cy="120" r="2"/><circle cx="950" cy="150" r="2"/></g>
+        </svg>
+      </div>
+      <!-- 0.35x window + fern shadows -->
+      <div class="sill-layer" data-depth="0.35">
+        <svg width="100%" height="100%" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <rect x="430" y="26" width="340" height="250" rx="14" fill="#DDE4D8"/>
+          <rect x="430" y="26" width="340" height="250" rx="14" fill="none" stroke="#1F3D2B" stroke-width="5"/>
+          <path d="M600 26v250M430 151h340" stroke="#1F3D2B" stroke-width="4"/>
+          <circle cx="690" cy="86" r="30" fill="#F0C287"/>
+          <path d="M430 230 Q520 180 610 222 T770 216 V276 H430Z" fill="#A9BE9E"/>
+          <g fill="rgba(31,61,43,.16)">
+            <ellipse cx="180" cy="150" rx="70" ry="16" transform="rotate(-24 180 150)"/>
+            <ellipse cx="1010" cy="130" rx="80" ry="17" transform="rotate(20 1010 130)"/>
+            <ellipse cx="240" cy="220" rx="56" ry="13" transform="rotate(-14 240 220)"/>
+          </g>
+        </svg>
+      </div>
+      <!-- 0.5x sill -->
+      <div class="sill-layer" data-depth="0.5">
+        <svg width="100%" height="100%" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <rect x="0" y="296" width="1200" height="26" fill="#34563D"/>
+          <rect x="0" y="322" width="1200" height="58" fill="#1F3D2B"/>
+          <g stroke="rgba(246,238,219,.22)" stroke-width="2"><path d="M40 308h240M380 308h300M760 308h360"/></g>
+        </svg>
+      </div>
+      <!-- 0.85x objects -->
+      <div class="sill-layer" data-depth="0.85">
+        <svg width="100%" height="100%" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <!-- fern -->
+          <g class="fern-sway"><g stroke="#34563D" stroke-width="5" fill="none" stroke-linecap="round">
+            <path d="M215 252 C180 190 140 170 105 178"/><path d="M215 252 C200 180 170 140 135 128"/>
+            <path d="M215 252 C215 175 205 130 185 105"/><path d="M215 252 C235 178 260 138 292 122"/>
+            <path d="M215 252 C255 195 295 178 330 186"/></g>
+            <g fill="#546A5B"><ellipse cx="105" cy="178" rx="17" ry="8" transform="rotate(-18 105 178)"/><ellipse cx="135" cy="128" rx="17" ry="8" transform="rotate(-38 135 128)"/><ellipse cx="185" cy="105" rx="16" ry="8" transform="rotate(-70 185 105)"/><ellipse cx="292" cy="122" rx="17" ry="8" transform="rotate(34 292 122)"/><ellipse cx="330" cy="186" rx="17" ry="8" transform="rotate(14 330 186)"/></g>
+          </g>
+          <path d="M172 252h86l-11 46H183z" fill="#C46A3B"/><rect x="166" y="240" width="98" height="16" rx="5" fill="#A8552E"/>
+          <!-- notebooks -->
+          <g><rect x="470" y="272" width="150" height="24" rx="5" fill="#DDE4D8" stroke="#1F3D2B" stroke-width="1.6"/>
+          <rect x="482" y="248" width="138" height="24" rx="5" fill="#E8B27A" stroke="#1F3D2B" stroke-width="1.6"/>
+          <rect x="494" y="224" width="124" height="24" rx="5" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="1.6"/>
+          <text x="556" y="241" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#1F3D2B">FIELD NOTES</text></g>
+          <!-- mug -->
+          <g><path class="steam" d="M688 196c-6-12 6-16 0-28" fill="none" stroke="#546A5B" stroke-width="3.4" stroke-linecap="round"/>
+          <path class="steam d2" d="M706 196c-6-12 6-16 0-28" fill="none" stroke="#546A5B" stroke-width="3.4" stroke-linecap="round"/>
+          <path class="steam d3" d="M724 196c-6-12 6-16 0-28" fill="none" stroke="#546A5B" stroke-width="3.4" stroke-linecap="round"/>
+          <rect x="668" y="204" width="76" height="92" rx="12" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2.2"/>
+          <path d="M744 224h16a20 20 0 0 1 0 40h-16" fill="none" stroke="#1F3D2B" stroke-width="5"/>
+          <path d="M682 238c7-7 14-7 21 0s14 7 21 0" fill="none" stroke="#E8B27A" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M682 256c7-7 14-7 21 0s14 7 21 0" fill="none" stroke="#1F3D2B" stroke-width="3.4" stroke-linecap="round"/></g>
+          <!-- lamp -->
+          <g><ellipse cx="952" cy="296" rx="62" ry="11" fill="#8A6A34"/>
+          <path d="M952 292 C940 230 905 190 862 168" fill="none" stroke="#B08A44" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="952" cy="292" r="13" fill="#B08A44"/><circle cx="862" cy="168" r="12" fill="#B08A44"/>
+          <path d="M806 138 L884 118 L906 184 L830 204 Z" fill="#C49A52" stroke="#8A6A34" stroke-width="2"/>
+          <circle class="lamp-bulb" cx="862" cy="186" r="15" fill="#F0C287"/></g>
+        </svg>
+      </div>
+      <!-- 1.0x light cone -->
+      <div class="sill-layer" data-depth="1">
+        <svg width="100%" height="100%" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path class="lamp-cone" d="M830 204 L906 184 L1010 380 L700 380 Z" fill="rgba(240,194,135,.34)"/>
+        </svg>
+      </div>
+      <button type="button" class="lamp-btn" id="lampBtn" aria-pressed="true" aria-label="Toggle the desk lamp" style="right:12%;bottom:26%;width:150px;height:190px"></button>
     </div>
-    <p style="font-size:.82rem;margin-top:16px">© 2026 Keshav Kumar · Bihar, India · Field Journal FJ-KK/01</p>
+    <div class="colophon">
+      <span>FIELD JOURNAL · FJ-KK/01 · KESHAV KUMAR</span>
+      <span>These are the things I've worked on so far. I'm still learning — there will be more entries.</span>
+      <span>BIHAR, INDIA · DEC 2026</span>
+    </div>
   </div>
 </footer>
 
-<script src="app.js?v=18"></script>
+<!-- sticky live bar -->
+<aside class="status-bar" aria-label="Live status">
+  <span class="online"><span class="dot"></span>Keshav online · <span data-testid="live-clock" id="liveClock">--:-- IST</span></span>
+  <div class="ticker" tabindex="0" aria-label="Project ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+  <span class="counter-live"><span data-testid="live-pipeline-counter" id="liveCounter">19</span> public repos</span>
+</aside>
+
+<script src="app.js?v=19"></script>
 </body>
 </html>

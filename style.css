@@ -1,4 +1,3 @@
-
 :root{
   --paper:#FAF1E0; --paper2:#FFF9EC; --card:#FFFDF6; --sand:#F4E5C8; --peach:#F8DFC0;
   --ink:#33200F; --brown:#5C3A22; --slate:#7A5A3E; --line:#E2CDA3; --line2:#CFA96F;
@@ -509,4 +508,59 @@ dialog#detail::backdrop{background:rgba(46,26,14,.55);backdrop-filter:blur(3px)}
   .hero h1{font-size:2.35rem}
   .stage{min-height:290px;height:290px}
   .hstat strong{font-size:1.15rem}
+}
+
+/* ============================================================
+   MENU FIX — button always visible on mobile, panel truly
+   full-screen (panel now lives outside the header, so the
+   header's backdrop-filter can no longer trap its fixed box)
+   ============================================================ */
+.burger{display:none;width:18px;height:2px;background:currentColor;border-radius:2px;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor;flex:0 0 auto}
+@media (max-width:900px){
+  header{overflow:visible}
+  .header-in{overflow:visible;flex-wrap:nowrap}
+  .logo{flex:0 1 auto;min-width:0}
+  .menu-btn{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:130;flex:0 0 auto;margin-left:auto;align-items:center;justify-content:center;gap:10px;min-width:104px;min-height:48px;padding:0 18px;background:var(--terra);color:#FFF7E8;border:1.5px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--honey);font-weight:700;font-size:.95rem;letter-spacing:.02em;white-space:nowrap}
+  .menu-btn:hover{background:var(--terra-d)}
+  .menu-btn:active{transform:scale(.96)}
+  .menu-btn .burger{display:inline-block}
+  .mobile-nav{position:fixed;inset:0;height:100dvh;z-index:200}
+  .mobile-nav.open{display:flex;flex-direction:column}
+}
+@media (min-width:721px) and (max-width:900px){
+  .mobile-nav{background:linear-gradient(165deg,var(--paper2) 0%,var(--sand) 58%,var(--peach) 100%);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .mnav-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px dashed var(--line2)}
+  .mnav-head .logo-mark{font-size:1.35rem}
+  .mnav-close{width:48px;height:48px;min-height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);font-size:1.15rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--terra)}
+  .mobile-nav nav{display:flex;flex-direction:column;padding:14px 16px 6px;gap:8px}
+  .mobile-nav a.mlink{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 16px;border:1.5px solid var(--line2);background:var(--card);border-radius:20px 20px 20px 6px;text-decoration:none;font-weight:700;font-size:1.12rem;color:var(--ink)}
+  .mobile-nav a.mlink .mn{font-family:"Geist Mono",monospace;font-size:.68rem;font-weight:700;color:var(--terra);background:var(--sand);border:1px solid var(--line2);border-radius:999px;padding:5px 8px;white-space:nowrap}
+  .mobile-nav a.mlink .md{display:block;font-size:.8rem;font-weight:500;color:var(--slate);margin-top:1px}
+  .mnav-foot{display:block;margin-top:auto;padding:16px;border-top:1px dashed var(--line2);background:rgba(255,253,246,.65)}
+  .mnav-avail{display:inline-flex;align-items:center;gap:8px;font-family:"Geist Mono",monospace;font-size:.66rem;letter-spacing:.08em;font-weight:700;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:8px 12px}
+  .mnav-avail i{width:8px;height:8px;border-radius:50%;background:var(--terra);display:block}
+  .mnav-mail{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;background:var(--ink);color:var(--paper2);border-radius:16px 16px 16px 5px;padding:14px 16px;text-decoration:none;font-weight:700;word-break:break-all}
+  .mnav-mail small{display:block;font-family:"Geist Mono",monospace;font-size:.62rem;letter-spacing:.1em;color:var(--honey);font-weight:700}
+  .mnav-resume{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:700;background:transparent;color:var(--ink)}
+  body.menu-open{overflow:hidden}
+}
+
+/* ============================================================
+   MENU CLOSE MOTION — mirrors the open animation in reverse:
+   panel slides/fades out, links stagger out last-to-first,
+   foot and head fade with it, burger morphs back from an ✕.
+   Transform/opacity only; nothing below runs under
+   prefers-reduced-motion (JS then closes instantly).
+   ============================================================ */
+@media (max-width:900px) and (prefers-reduced-motion: no-preference){
+  .mobile-nav.closing{animation:mnavPanelOut .42s var(--ease-expo) both}
+  @keyframes mnavPanelOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-14px)}}
+  .mobile-nav.closing .mnav-head{animation:mnavOut .3s var(--ease-expo) both}
+  .mobile-nav.closing a.mlink{animation:mnavOut .3s var(--ease-expo) both;animation-delay:calc((5 - var(--i,0))*40ms)}
+  .mobile-nav.closing .mnav-foot{animation:mnavOut .3s var(--ease-expo) .08s both}
+  @keyframes mnavOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-12px)}}
+  .menu-btn .burger{position:relative;transition:transform .38s var(--ease-expo),box-shadow .38s var(--ease-expo)}
+  .menu-btn .burger::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:currentColor;border-radius:2px;opacity:0;transform:rotate(0deg);transition:opacity .25s var(--ease),transform .38s var(--ease-expo)}
+  .menu-btn[aria-expanded="true"] .burger{transform:rotate(45deg);box-shadow:0 0 0 currentColor}
+  .menu-btn[aria-expanded="true"] .burger::after{opacity:1;transform:rotate(90deg)}
 }

@@ -4,6 +4,14 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light"/>
+<!-- Security hardening (meta-tag level): this site is served from GitHub Pages, which
+     does not allow custom HTTP response headers, so the policies below are delivered
+     as meta tags. Note: frame-ancestors and X-Frame-Options only take effect as real
+     HTTP headers — browsers ignore frame-ancestors inside a meta tag — so clickjacking
+     protection stays limited until the site is served with header support. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta http-equiv="X-Content-Type-Options" content="nosniff"/>
 <meta name="description" content="Keshav Kumar — systems developer from Bihar, India. Debian on Android, ADB diagnostics, Go/Rust/C tools, production APIs. 19 public projects on GitHub."/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Keshav Kumar // Systems Developer Portfolio"/>
@@ -12,21 +20,49 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2333200F'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23F2A93B' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E"/>
 <title>Keshav Kumar // Systems Developer Portfolio</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://z3ngenz.github.io/#person",
+      "name": "Keshav Kumar",
+      "jobTitle": "Systems Developer",
+      "url": "https://z3ngenz.github.io/",
+      "image": "https://z3ngenz.github.io/assets/keshav.jpg",
+      "email": "mailto:z3nxyron@gmail.com",
+      "description": "Systems developer from Bihar, India. Debian on Android, ADB diagnostics, Go/Rust/C tools, production APIs. 19 public projects on GitHub.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Bihar",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://github.com/z3nGENZ",
+        "https://himalayas.app/@cyberz3n"
+      ],
+      "knowsAbout": ["Linux", "Android", "Debian", "ADB", "Fastboot", "Rust", "Go", "Python", "Kotlin", "C", "JavaScript", "DevOps"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://z3ngenz.github.io/#website",
+      "name": "Keshav Kumar // Systems Developer Portfolio",
+      "url": "https://z3ngenz.github.io/",
+      "inLanguage": "en",
+      "author": { "@id": "https://z3ngenz.github.io/#person" },
+      "publisher": { "@id": "https://z3ngenz.github.io/#person" },
+      "about": { "@id": "https://z3ngenz.github.io/#person" }
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist@5.2.5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist-mono@5.2.5/index.css">
-<noscript><style>
-.rv{opacity:1!important;transform:none!important}
-.knot-fallback{display:flex!important}
-.hero h1 .line>span{transform:none!important;animation:none!important}
-@media(max-width:900px){
-  .menu-btn{display:none!important}
-  .mobile-nav{display:block!important;position:static!important;height:auto!important;inset:auto!important;border-top:1px solid var(--line);background:var(--paper)}
-  .mobile-nav .mnav-head{display:none!important}
-  .mobile-nav .mnav-foot{display:none!important}
-}
-</style></noscript>
-<link rel="stylesheet" href="style.css?v=10">
+<noscript></noscript>
+
+<link rel="stylesheet" href="style.css?v=11"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -399,6 +435,6 @@ knot.ship(); // 19 repos</pre>
   </div>
 </dialog>
 
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

@@ -1,3 +1,15 @@
+
+.rv{opacity:1!important;transform:none!important}
+.knot-fallback{display:flex!important}
+.hero h1 .line>span{transform:none!important;animation:none!important}
+@media(max-width:900px){
+  .menu-btn{display:none!important}
+  .mobile-nav{display:block!important;position:static!important;height:auto!important;inset:auto!important;border-top:1px solid var(--line);background:var(--paper)}
+  .mobile-nav .mnav-head{display:none!important}
+  .mobile-nav .mnav-foot{display:none!important}
+}
+
+
 :root{
   --paper:#FAF1E0; --paper2:#FFF9EC; --card:#FFFDF6; --sand:#F4E5C8; --peach:#F8DFC0;
   --ink:#33200F; --brown:#5C3A22; --slate:#7A5A3E; --line:#E2CDA3; --line2:#CFA96F;

@@ -1,3 +1,4 @@
+
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var finePointer=window.matchMedia('(pointer: fine)').matches;
 var coarse=window.matchMedia('(pointer: coarse)').matches;

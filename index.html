@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="dark"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"/>
+<meta name="color-scheme" content="light"/>
+<!-- Security hardening (meta-tag level): this site is served from GitHub Pages, which
+     does not allow custom HTTP response headers, so the policies below are delivered
+     as meta tags. Note: frame-ancestors and X-Frame-Options only take effect as real
+     HTTP headers — browsers ignore frame-ancestors inside a meta tag — so clickjacking
+     protection stays limited until the site is served with header support. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
-<meta name="description" content="Keshav Kumar — systems developer from Bihar, India. Debian on Android, ADB diagnostics, Go/Rust/C tools, production APIs. 19 public projects on GitHub. Portfolio presented as a pixel desktop OS."/>
+<meta name="description" content="Keshav Kumar — systems developer from Bihar, India. Debian on Android, ADB diagnostics, Go/Rust/C tools, production APIs. 19 public projects on GitHub."/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="Keshav Kumar // Portfolio Room — Pixel Desktop OS"/>
-<meta property="og:description" content="A tiny desktop for big systems. Drag the windows, press the 15 keys, explore six shipped systems by Keshav Kumar."/>
+<meta property="og:title" content="Keshav Kumar // Systems Developer Portfolio"/>
+<meta property="og:description" content="I build systems end to end — a Debian runtime inside stock Android, ADB diagnostics, hardware intelligence, live products. 19 public projects on GitHub."/>
 <meta property="og:image" content="https://z3ngenz.github.io/assets/keshav.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232858FF'/%3E%3Crect x='4' y='4' width='10' height='10' fill='%23E4FF58'/%3E%3Crect x='18' y='4' width='10' height='10' fill='%23FC5FA9'/%3E%3Crect x='4' y='18' width='10' height='10' fill='%23E8F0FF'/%3E%3Crect x='18' y='18' width='10' height='10' fill='%23111A31'/%3E%3C/svg%3E"/>
-<title>Keshav Kumar // Portfolio Room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2333200F'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23F2A93B' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E"/>
+<title>Keshav Kumar // Systems Developer Portfolio</title>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,14 +33,21 @@
       "image": "https://z3ngenz.github.io/assets/keshav.jpg",
       "email": "mailto:z3nxyron@gmail.com",
       "description": "Systems developer from Bihar, India. Debian on Android, ADB diagnostics, Go/Rust/C tools, production APIs. 19 public projects on GitHub.",
-      "address": { "@type": "PostalAddress", "addressRegion": "Bihar", "addressCountry": "IN" },
-      "sameAs": ["https://github.com/z3nGENZ", "https://himalayas.app/@cyberz3n"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Bihar",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://github.com/z3nGENZ",
+        "https://himalayas.app/@cyberz3n"
+      ],
       "knowsAbout": ["Linux", "Android", "Debian", "ADB", "Fastboot", "Rust", "Go", "Python", "Kotlin", "C", "JavaScript", "DevOps"]
     },
     {
       "@type": "WebSite",
       "@id": "https://z3ngenz.github.io/#website",
-      "name": "Keshav Kumar // Portfolio Room",
+      "name": "Keshav Kumar // Systems Developer Portfolio",
       "url": "https://z3ngenz.github.io/",
       "inLanguage": "en",
       "author": { "@id": "https://z3ngenz.github.io/#person" },
@@ -46,295 +58,229 @@
 }
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/silkscreen@5.2.5/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist-mono@5.2.5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist@5.2.5/index.css">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist-mono@5.2.5/index.css">
 <noscript><style>
-.boot{display:none!important}
-.desktop{height:auto!important}
-.win{position:static!important;width:auto!important;margin:0 0 14px;box-shadow:4px 4px 0 rgba(13,21,38,.85)}
-.win.min{display:block!important}
-.win.hidden-win{display:flex!important}
-.app-switch,.tray{display:none!important}
-.rail{position:static!important;flex-direction:row!important;flex-wrap:wrap}
+.rv{opacity:1!important;transform:none!important}
+.knot-fallback{display:flex!important}
+.hero h1 .line>span{transform:none!important;animation:none!important}
+@media(max-width:900px){
+  .menu-btn{display:none!important}
+  .mobile-nav{display:block!important;position:static!important;height:auto!important;inset:auto!important;border-top:1px solid var(--line);background:var(--paper)}
+  .mobile-nav .mnav-head{display:none!important}
+  .mobile-nav .mnav-foot{display:none!important}
+}
 </style></noscript>
-<link rel="stylesheet" href="style.css?v=14">
-
-
+<link rel="stylesheet" href="style.css?v=15"/>
 </head>
 <body>
-<div id="scrollProgress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="#top" aria-label="Keshav Kumar — home"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>KESHAV<em>/</em>ROOM</b></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primaryNav"><span class="mbars" aria-hidden="true"><i></i><i></i><i></i></span>MENU</button>
-    <nav class="topnav" id="primaryNav" aria-label="Primary">
-      <a href="#desktop" data-nav>Desktop</a>
+<header>
+  <div class="header-in">
+    <a class="logo" href="#top" aria-label="Keshav Kumar — home"><span class="logo-mark">KK<i>.</i></span><span class="logo-sub">Keshav Kumar // Systems Developer</span></a>
+    <nav class="main" aria-label="Primary">
       <a href="#projects" data-nav>Projects</a>
+      <a href="#lab" data-nav>Lab</a>
       <a href="#skills" data-nav>Skills</a>
       <a href="#about" data-nav>About</a>
       <a href="#services" data-nav>Services</a>
       <a href="#contact" data-nav>Contact</a>
     </nav>
-    <a class="top-mail" href="mailto:z3nxyron@gmail.com">Email me ↗</a>
+    <span class="avail"><span class="dot" aria-hidden="true"></span>AVAILABLE FOR SELECT PROJECTS</span>
+    <a class="talk" href="mailto:z3nxyron@gmail.com">Let’s talk ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav"><span class="burger" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
   </div>
 </header>
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mnav-head">
+      <span class="logo-mark">KK<i style="font-style:normal;color:var(--terra)">.</i></span>
+      <span class="mono" style="font-size:.7rem;letter-spacing:.12em;color:var(--slate)">MENU</span>
+      <button type="button" class="mnav-close" id="menuClose" aria-label="Close menu">✕</button>
+    </div>
+    <nav aria-label="Mobile">
+      <a class="mlink" style="--i:0" href="#projects"><span class="mn">01</span><span>Projects<span class="md">6 flagship systems, shipped</span></span></a>
+      <a class="mlink" style="--i:1" href="#lab"><span class="mn">02</span><span>Lab<span class="md">Interactive generative studies</span></span></a>
+      <a class="mlink" style="--i:2" href="#skills"><span class="mn">03</span><span>Skills<span class="md">Stack &amp; certificates</span></span></a>
+      <a class="mlink" style="--i:3" href="#about"><span class="mn">04</span><span>About<span class="md">Photo, story &amp; specs</span></span></a>
+      <a class="mlink" style="--i:4" href="#services"><span class="mn">05</span><span>Services<span class="md">MuftWeb, automation &amp; builds</span></span></a>
+      <a class="mlink" style="--i:5" href="#contact"><span class="mn">06</span><span>Contact<span class="md">Email me — reply in 24 hours</span></span></a>
+    </nav>
+    <div class="mnav-foot">
+      <span class="mnav-avail"><i aria-hidden="true"></i>AVAILABLE FOR SELECT PROJECTS</span>
+      <a class="mnav-mail" href="mailto:z3nxyron@gmail.com"><span><small>EMAIL ME</small>z3nxyron@gmail.com</span><span aria-hidden="true">↗</span></a>
+      <a class="mnav-resume" href="assets/resume.pdf" download>Download résumé (PDF) ↓</a>
+    </div>
+</div>
 
 <main id="main">
-<!-- HERO / BOOT -->
+<!-- HERO -->
 <div class="hero" id="top">
-  <div class="wrap hero-in">
-    <div>
-      <p class="kicker">Keshav Kumar · Systems Developer · Bihar, India — 25.6° N · 85.1° E</p>
-      <h1>Welcome to your <span class="y">portfolio</span> <span class="m">room.</span></h1>
-      <p class="lede">A tiny pixel desktop for big systems. I’m <strong>Keshav Kumar</strong> — I ship a Debian runtime inside stock Android, ADB diagnostics, hardware intelligence and production APIs. Drag the windows, press the 15 keys, open the projects.</p>
+  <div class="ruler-x" aria-hidden="true"></div><div class="ruler-y" aria-hidden="true"></div>
+  <span class="coord" style="top:26px;left:34px" aria-hidden="true">660</span>
+  <span class="coord" style="top:26px;right:30px" aria-hidden="true">230</span>
+  <span class="coord" style="bottom:16px;left:34px" aria-hidden="true">8060</span>
+  <span class="coord" style="top:44%;left:26px" aria-hidden="true">25.6° N · 85.1° E</span>
+  <span class="cross" style="top:19%;right:44%" aria-hidden="true"></span>
+  <span class="cross" style="bottom:14%;left:38%" aria-hidden="true"></span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Independent systems developer · Portfolio 2026</p>
+      <h1><span class="line"><span>I build</span></span><span class="line"><span>what systems</span></span><span class="line"><span><em>demand.</em></span></span></h1>
+      <p class="lede">I’m <strong>Keshav Kumar</strong> — a Class 12 student developer from Bihar, India who ships systems software end to end: a Debian runtime inside stock Android, ADB diagnostics, hardware intelligence, and APIs that run in production.</p>
       <div class="hero-ctas">
-        <a class="btn volt" href="#desktop">Open Portfolio OS ↓</a>
-        <a class="btn ghostb" href="#projects">Skip to projects</a>
-        <a class="btn ghostb" href="assets/resume.pdf" download>Résumé ↓</a>
+        <a class="btn primary" href="#projects">Explore projects ↗</a>
+        <a class="btn ghost" href="#about">About me</a>
+        <a class="btn ghost" href="assets/resume.pdf" download>Résumé ↓</a>
       </div>
-      <p class="hero-note">C/R OS — BUILD 01.15 · FICTIONAL DESKTOP, REAL WORK INSIDE · NO HARDWARE CONNECTION — EVERYTHING RUNS IN THIS PAGE</p>
-    </div>
-    <div>
       <div class="hero-stats" aria-label="Key numbers">
-        <div class="hstat"><strong>19</strong><span>GitHub projects</span></div>
-        <div class="hstat"><strong>6</strong><span>Flagship systems</span></div>
-        <div class="hstat"><strong>2 live</strong><span>Products online</span></div>
+        <div class="hstat"><strong data-count="19">19</strong><span>GitHub projects</span></div>
+        <div class="hstat"><strong data-count="6">6</strong><span>Flagship systems</span></div>
+        <div class="hstat"><strong><span data-count="2">2</span> live</strong><span>Products online</span></div>
       </div>
-      <p class="hero-note">WORKSTATION: rex — DEBIAN · RYZEN 7 · 12 CORES · TEST PHONE: MOTO G67 POWER 5G, ROOTED, KERNELSU</p>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="gl" tabindex="0" role="group" aria-label="Interactive torus knot. Drag to rotate, arrow keys to orbit, R to reset view."></canvas>
+      <div class="knot-fallback" id="knotFallback" aria-hidden="true"><svg viewBox="0 0 640 640" width="100%" style="max-width:520px;height:auto" role="img" aria-label="Static drawing of the torus knot"><circle cx="320" cy="320" r="298" fill="none" stroke="#E2CDA3"/><circle cx="320" cy="320" r="238" fill="none" stroke="#E2CDA3"/><g fill="none" stroke="#BC4B1D"><ellipse cx="320" cy="320" rx="215" ry="150" stroke-width="5" transform="rotate(20 320 320)"/><ellipse cx="320" cy="320" rx="215" ry="150" stroke-width="5" transform="rotate(80 320 320)"/><ellipse cx="320" cy="320" rx="215" ry="150" stroke-width="5" transform="rotate(140 320 320)"/></g><g fill="none" stroke="#F2A93B" stroke-width="1.6" opacity="0.8"><ellipse cx="320" cy="320" rx="215" ry="150" transform="rotate(50 320 320)"/><ellipse cx="320" cy="320" rx="215" ry="150" transform="rotate(110 320 320)"/><ellipse cx="320" cy="320" rx="215" ry="150" transform="rotate(170 320 320)"/></g></svg></div>
+      <span class="fps-badge" id="fpsBadge">— FPS</span>
+      <div class="hud-card status-card" aria-live="polite">
+        <p class="k">Interactive experiment / 001</p>
+        <p class="v" id="statusText">System online // <b>stat: active</b></p>
+        <p style="color:var(--slate);margin-top:4px">A (2,3) torus knot — the shape of my work: one loop through every layer, kernel to cloud.</p>
+      </div>
+      <button class="hud-card term-card" id="termCard" aria-haspopup="dialog">
+        <span class="file">applet.ts</span>
+        <pre>const knot = buildKnot(2, 3);
+knot.bind("android");
+knot.bind("linux");
+knot.ship(); // 19 repos</pre>
+        <span class="open">Open notes ↗</span>
+      </button>
+      <div class="stage-controls" role="toolbar" aria-label="3D controls">
+        <span>Drag to rotate · Shift+drag to move</span>
+        <button id="btnPause3d" aria-pressed="false">Pause</button>
+        <button id="btnReset3d">Reset view</button>
+        <button id="btnLaunch3d" style="display:none">Launch 3D</button>
+      </div>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-in">
+      <button class="tick-card" data-open-project="0"><svg width="52" height="34" viewBox="0 0 52 34" aria-hidden="true"><polyline points="0,26 10,26 15,8 22,30 28,17 52,17" fill="none" stroke="#BC4B1D" stroke-width="2"/></svg><span><span class="n">01 / FLAGSHIP</span><br><span class="t">ANLR</span><br><span class="s">Debian 13 on stock Android</span></span></button>
+      <button class="tick-card" data-open-project="3"><svg width="52" height="34" viewBox="0 0 52 34" aria-hidden="true"><polyline points="0,20 8,20 13,10 19,27 25,14 33,22 40,12 52,18" fill="none" stroke="#BC4B1D" stroke-width="2"/></svg><span><span class="n">02 / LIVE PRODUCT</span><br><span class="t">LHI Cloud</span><br><span class="s">Hardware intelligence SaaS</span></span></button>
+      <button class="tick-card" data-open-project="1"><svg width="52" height="34" viewBox="0 0 52 34" aria-hidden="true"><g stroke="#BC4B1D" stroke-width="2"><line x1="4" y1="6" x2="4" y2="28"/><line x1="16" y1="6" x2="16" y2="28"/><line x1="28" y1="6" x2="28" y2="28"/><line x1="40" y1="6" x2="40" y2="28"/></g><line x1="0" y1="17" x2="52" y2="17" stroke="#F2A93B" stroke-width="2"/></svg><span><span class="n">03 / WORKING TOOL</span><br><span class="t">DEVH DeviceLab</span><br><span class="s">ADB / Fastboot diagnostics</span></span></button>
+      <span class="tick-scroll">Scroll to explore ↓</span>
     </div>
   </div>
 </div>
 
-
-<!-- DESKTOP STAGE -->
-<div class="desktop-zone" id="desktop">
+<!-- PROJECTS -->
+<section class="sec" id="projects">
   <div class="wrap">
-    <div class="desktop-head">
-      <h2>Portfolio <em>OS</em> — the desktop</h2>
-      <p class="hint">DRAG TITLE BARS · MIN / EXPAND / CLOSE WORK · PRESS KEYS, WATCH THE RUN LOG · ON PHONE, USE THE APP SWITCHER</p>
+    <div class="sec-head rv">
+      <div><p class="sec-num">02 / Selected work</p><h2>Six systems,<br><em>shipped.</em></h2></div>
+      <p class="side">Not mockups — working software. Two are live products you can open right now, one runs in production, and the rest are open source on GitHub. Click any card’s “Case notes” for the full study.</p>
     </div>
-    <div class="desktop" id="desktopEl">
-      <div class="boot" id="boot" aria-hidden="true">
-        <p class="blogo">KESHAV<em>/</em>ROOM</p>
-        <div class="boot-strips"><i></i><i></i><i></i><i></i></div>
-        <p>BOOTING C/R OS — BUILD 01.15</p>
-      </div>
-
-      <div class="rail" role="toolbar" aria-label="App launchers">
-        <button class="launcher" data-open-win="win-projects"><span class="ic">▦</span>PROJECTS</button>
-        <button class="launcher" data-open-win="win-deck"><span class="ic">▤</span>DECK LAB</button>
-        <button class="launcher" data-open-win="win-library"><span class="ic">▩</span>ACTIONS</button>
-        <button class="launcher" data-open-win="win-log"><span class="ic">≣</span>RUN LOG</button>
-        <button class="launcher" data-open-win="win-profiles"><span class="ic">⇄</span>PROFILES</button>
-        <button class="launcher" data-open-win="win-about"><span class="ic">◎</span>ABOUT</button>
-        <button class="launcher" data-open-win="win-services"><span class="ic">₹</span>SERVICES</button>
-        <button class="launcher" data-open-win="win-contact"><span class="ic">@</span>CONTACT</button>
-        <p class="rail-foot">C/R OS<br>BUILD 01.15<br>· · ·<br>REX ONLINE</p>
-      </div>
-
-      <div class="app-switch" id="appSwitch" role="tablist" aria-label="App switcher">
-        <button data-open-win="win-deck" class="on">DECK LAB</button>
-        <button data-open-win="win-projects">PROJECTS</button>
-        <button data-open-win="win-library">ACTIONS</button>
-        <button data-open-win="win-log">RUN LOG</button>
-        <button data-open-win="win-profiles">PROFILES</button>
-        <button data-open-win="win-about">ABOUT</button>
-        <button data-open-win="win-services">SERVICES</button>
-        <button data-open-win="win-contact">CONTACT</button>
-      </div>
-
-      <!-- PROJECTS WINDOW -->
-      <section class="win" id="win-projects" style="left:656px;top:20px;width:432px;z-index:5" aria-label="Projects window">
-        <div class="win-head" data-drag><span class="wt">PROJECTS — SIX SHIPPED SYSTEMS</span><span class="win-ctl"><button data-act="min" aria-label="Minimize Projects window">_</button><button data-act="exp" aria-label="Expand or restore Projects window">▢</button><button data-act="close" aria-label="Close Projects window">✕</button></span></div>
-        <div class="win-body">
-          <span class="win-tag">19 PUBLIC REPOS · GITHUB.COM/Z3NGENZ</span>
-          <div class="wproj">
-            <a href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener"><span class="pn">ANLR<small>Debian 13 ARM64 on stock Android · Rust/Kotlin/C-JNI</small></span><span class="pa">REPO ↗</span></a>
-            <a href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener"><span class="pn">DEVH DeviceLab<small>ADB / Fastboot diagnostics · Python</small></span><span class="pa">REPO ↗</span></a>
-            <a href="https://github.com/z3nGENZ/androlink" target="_blank" rel="noopener"><span class="pn">AndroLink<small>Device control over ADB + SSH · Go</small></span><span class="pa">REPO ↗</span></a>
-            <a href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener"><span class="pn">LHI Cloud<small>Hardware intelligence SaaS · ~45 KB C11 agent · LIVE</small></span><span class="pa">LIVE ↗</span></a>
-            <a href="https://muftweb.vercel.app" target="_blank" rel="noopener"><span class="pn">MuftWeb<small>Free websites for startups · ₹0 design · LIVE</small></span><span class="pa">LIVE ↗</span></a>
-            <a href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener"><span class="pn">SRC BEAST API<small>Production API · Node / Postgres / Redis</small></span><span class="pa">REPO ↗</span></a>
-          </div>
-          <p style="margin-top:12px">Full case notes for every system are in the <a href="#projects">projects section below</a> — no window-juggling required.</p>
-        </div>
-      </section>
-
-      <!-- DECK LAB WINDOW -->
-      <section class="win mob-active" id="win-deck" style="left:120px;top:20px;width:520px;z-index:6" aria-label="Deck Lab window">
-        <div class="win-head" data-drag><span class="wt">DECK LAB — 15-KEY DECK</span><span class="win-ctl"><button data-act="min" aria-label="Minimize Deck Lab window">_</button><button data-act="exp" aria-label="Expand or restore Deck Lab window">▢</button><button data-act="close" aria-label="Close Deck Lab window">✕</button></span></div>
-        <div class="win-body">
-          <span class="sim-note">INTERACTIVE BROWSER SIMULATION — KEYS OPEN WINDOWS ON THIS PAGE ONLY</span>
-          <div class="deck" id="deck" role="group" aria-label="15-key portfolio deck, 5 columns by 3 rows"></div>
-          <p class="slot-info" id="slotInfo" aria-live="polite">Selected slot: <b>—</b>. Press a key to run it. Pick a tile in ACTION LIBRARY, then tap a slot to re-assign it.</p>
-          <div class="deck-foot">
-            <button class="chip-btn volt" id="btnTestRun">▶ TEST RUN</button>
-            <button class="chip-btn" id="btnResetDeck">RESET PROFILE</button>
-            <button class="chip-btn mag" id="btnOpenLog">OPEN RUN LOG</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ACTION LIBRARY WINDOW -->
-      <section class="win hidden-win" id="win-library" style="left:150px;top:120px;width:470px;z-index:4" aria-label="Action Library window">
-        <div class="win-head" data-drag><span class="wt">ACTION LIBRARY — PICK, THEN TAP A SLOT</span><span class="win-ctl"><button data-act="min" aria-label="Minimize Action Library window">_</button><button data-act="exp" aria-label="Expand or restore Action Library window">▢</button><button data-act="close" aria-label="Close Action Library window">✕</button></span></div>
-        <div class="win-body">
-          <h3>Your workflow, one press away.</h3>
-          <p>Select a tile, then tap any key in DECK LAB to assign it there. Tiles are my real projects, tools and links — pressing the key opens the matching window on this page.</p>
-          <p class="lib-group">SYSTEMS</p>
-          <div class="tiles" data-lib-group></div>
-          <p class="lib-note">Demo mapping: on a real programmable key this tile would launch the tool. Here it opens the project’s window and writes to the Run Log — nothing leaves this page.</p>
-        </div>
-      </section>
-
-      <!-- RUN LOG WINDOW -->
-      <section class="win hidden-win" id="win-log" style="left:640px;top:330px;width:430px;z-index:4" aria-label="Run Log window">
-        <div class="win-head" data-drag><span class="wt">RUN LOG — DEMO EVENTS</span><span class="win-ctl"><button data-act="min" aria-label="Minimize Run Log window">_</button><button data-act="exp" aria-label="Expand or restore Run Log window">▢</button><button data-act="close" aria-label="Close Run Log window">✕</button></span></div>
-        <div class="win-body">
-          <ul class="runlog" id="runLog" aria-live="polite"></ul>
-          <div class="deck-foot">
-            <button class="chip-btn" id="btnClearLog">CLEAR LOG</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROFILES WINDOW -->
-      <section class="win hidden-win" id="win-profiles" style="left:180px;top:300px;width:470px;z-index:4" aria-label="Profiles window">
-        <div class="win-head" data-drag><span class="wt">PROFILES — ONE DECK, MANY WAYS TO WORK</span><span class="win-ctl"><button data-act="min" aria-label="Minimize Profiles window">_</button><button data-act="exp" aria-label="Expand or restore Profiles window">▢</button><button data-act="close" aria-label="Close Profiles window">✕</button></span></div>
-        <div class="win-body">
-          <h3>One deck. Many ways to work.</h3>
-          <p>Switching a profile re-deals all 15 keys in DECK LAB. Your manual re-assignments reset with the profile — the log notes every switch.</p>
-          <div class="prof-btns" style="margin-top:12px">
-            <button class="prof-btn on" data-profile="systems"><b>SYSTEMS</b><span>ANLR, DEVH, LHI, kernel work — the deep end.</span></button>
-            <button class="prof-btn" data-profile="android"><b>ANDROID</b><span>ADB, Fastboot, KernelSU — the phone bench.</span></button>
-            <button class="prof-btn" data-profile="web"><b>WEB</b><span>APIs, dashboards, deploys — the shipped layer.</span></button>
-          </div>
-          <p class="slot-info" id="profInfo">Active profile: <b>SYSTEMS</b></p>
-        </div>
-      </section>
-
-      <!-- ABOUT WINDOW -->
-      <section class="win hidden-win" id="win-about" style="left:430px;top:90px;width:480px;z-index:4" aria-label="About window">
-        <div class="win-head" data-drag><span class="wt">ABOUT — KESHAV KUMAR</span><span class="win-ctl"><button data-act="min" aria-label="Minimize About window">_</button><button data-act="exp" aria-label="Expand or restore About window">▢</button><button data-act="close" aria-label="Close About window">✕</button></span></div>
-        <div class="win-body">
-          <div class="about-flex">
-            <img src="assets/keshav.jpg" alt="Keshav Kumar at night, leaning against a red Ford Mustang" width="533" height="800" loading="lazy">
-            <div>
-              <h3>One developer. Full stack, literally.</h3>
-              <p>Class 12 (Physics, Chemistry, Maths) at Delhi Public School, Bihar — graduating 2027. I build systems software end to end and ship in the hours around school.</p>
-              <p>Workstation: <b>rex</b>, a Debian machine on Tailscale. Test bench: one rooted Moto G67 Power 5G (KernelSU) that has survived every experiment so far.</p>
-            </div>
-          </div>
-          <dl class="spec-mini">
-            <div><dt>Base</dt><dd>Bihar, India · IST (UTC+5:30)</dd></div>
-            <div><dt>Languages</dt><dd>Python · Go · Rust · C · Kotlin · JavaScript</dd></div>
-            <div><dt>Output</dt><dd>19 public projects · 6 flagship systems · 2 live products</dd></div>
-            <div><dt>Status</dt><dd>Open for freelance + internships · replies within 24 hours</dd></div>
-          </dl>
-          <div class="deck-foot">
-            <a class="chip-btn volt" href="assets/resume.pdf" download style="text-decoration:none;display:inline-flex;align-items:center">RÉSUMÉ (PDF) ↓</a>
-            <a class="chip-btn" href="https://github.com/z3nGENZ" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">GITHUB ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- SERVICES WINDOW -->
-      <section class="win hidden-win" id="win-services" style="left:210px;top:170px;width:460px;z-index:4" aria-label="Services window">
-        <div class="win-head" data-drag><span class="wt">SERVICES — HIRE THE ROOM</span><span class="win-ctl"><button data-act="min" aria-label="Minimize Services window">_</button><button data-act="exp" aria-label="Expand or restore Services window">▢</button><button data-act="close" aria-label="Close Services window">✕</button></span></div>
-        <div class="win-body">
-          <div class="wsvc"><h4>MuftWeb — a website for your startup</h4><p class="pr">₹0 design fee</p><p>You bring hosting, I bring the design. 12-point policy agreed before work starts; your site joins my public showcase.</p></div>
-          <div class="wsvc"><h4>Android automation — ADB + Python</h4><p class="pr">$20 / $50 / $100</p><p>Basic one-task script, Standard multi-step flow with logging, Premium full suite with support — built on DEVH tooling.</p></div>
-          <div class="wsvc"><h4>Systems tools &amp; APIs</h4><p class="pr">Scoped per project</p><p>Rust / Go / C / Python tooling, Node APIs with Postgres + Redis. Plan and price in writing before anything starts.</p></div>
-          <p>Details in the <a href="#services">services section below</a>, or <a href="mailto:z3nxyron@gmail.com">email me</a>.</p>
-        </div>
-      </section>
-
-      <!-- CONTACT WINDOW -->
-      <section class="win hidden-win" id="win-contact" style="left:470px;top:200px;width:450px;z-index:4" aria-label="Contact window">
-        <div class="win-head" data-drag><span class="wt">CONTACT — SAY HELLO</span><span class="win-ctl"><button data-act="min" aria-label="Minimize Contact window">_</button><button data-act="exp" aria-label="Expand or restore Contact window">▢</button><button data-act="close" aria-label="Close Contact window">✕</button></span></div>
-        <div class="win-body">
-          <h3>Have an idea? Let’s build it.</h3>
-          <div class="mail-line">
-            <a href="mailto:z3nxyron@gmail.com">z3nxyron@gmail.com</a>
-            <button type="button" class="chip-btn" id="copyEmailWin">COPY</button>
-          </div>
-          <form id="winForm" novalidate>
-            <div class="wfield"><label for="wName">Your name</label><input id="wName" type="text" autocomplete="name" placeholder="e.g. Aarav Sharma"></div>
-            <div class="wfield"><label for="wMsg">What do you need built?</label><textarea id="wMsg" placeholder="What should it do? What is slow, broken, or missing?"></textarea></div>
-            <button type="submit" class="chip-btn volt" style="width:100%;justify-content:center;display:flex">SEND VIA EMAIL →</button>
-            <p class="lib-note">Opens your email app addressed to z3nxyron@gmail.com — nothing is sent or stored by this page.</p>
-          </form>
-        </div>
-      </section>
-
-      <div class="tray" id="tray" aria-label="Minimized windows"></div>
-      <div class="status-strip" aria-hidden="true"><span class="pip"></span> REX · ONLINE <span class="pip m"></span> <span id="clock">--:--</span> IST</div>
-    </div>
-    <p class="hint mono" style="margin-top:12px;font-size:.7rem;color:var(--slate)">KEYBOARD: TAB REACHES EVERY LAUNCHER, KEY AND WINDOW CONTROL · FOCUS A TITLE BAR AND USE ARROW KEYS TO NUDGE THE WINDOW · ESC CLOSES NOTHING YOU DIDN’T ASK FOR</p>
-  </div>
-</div>
-
-<!-- PROJECTS (scroll) -->
-<section class="sec light" id="projects">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="sec-num">01 / Selected work</p><h2>Six systems, <em>shipped.</em></h2></div>
-      <p class="side">Not mockups — working software. Two are live products you can open right now, one runs in production, and the rest are open source on GitHub.</p>
-    </div>
-    <div class="proj-grid">
-      <article class="proj"><div class="proj-top"><span class="num">01 // SYSTEM</span><span class="status">Flagship build · Open source</span></div><h3>ANLR</h3><p class="full">ANLR — Android Native Linux Runtime</p><p class="desc">Debian 13 ARM64 running on stock Android — no root required for the core — with a hand-written terminal emulator. The hardest thing I have built, layer by layer.</p><ul class="feats"><li>Full Debian 13 ARM64 userland on a stock, unrooted phone</li><li>Rust core with a Kotlin app shell, bridged through hand-written C-JNI</li><li>Terminal emulator written from scratch — rendering, input, escapes</li><li>Proven daily on a rooted Moto G67 Power 5G test device</li></ul><p class="learned"><b>What it taught me:</b> How Android, the Linux kernel and a terminal actually meet — nothing teaches like building the bridge yourself.</p><div class="tags"><span class="tag">Rust</span><span class="tag">Kotlin</span><span class="tag">C-JNI</span><span class="tag">Debian 13 ARM64</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener">View repo ↗</a></div></article>
-      <article class="proj"><div class="proj-top"><span class="num">02 // SYSTEM</span><span class="status">Working tool · Used on real phones</span></div><h3>DEVH DeviceLab</h3><p class="full">DEVH — DeviceLab Diagnostics</p><p class="desc">Android diagnostics over ADB/Fastboot: health, partitions, logs and hardware truth from a single Python tool. Built for the bench, used on real phones.</p><ul class="feats"><li>One Python tool for device health, partitions and logs</li><li>Reads what the phone reports — and flags what it hides</li><li>ADB for live diagnostics, Fastboot for the low-level work</li><li>The tool behind my Android automation service (Basic $20 and up)</li></ul><p class="learned"><b>What it taught me:</b> A phone lies politely through its settings app; ADB and Fastboot tell the truth.</p><div class="tags"><span class="tag">Python</span><span class="tag">ADB</span><span class="tag">Fastboot</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener">View repo ↗</a></div></article>
-      <article class="proj"><div class="proj-top"><span class="num">03 // SYSTEM</span><span class="status">Daily driver · Single binary</span></div><h3>AndroLink</h3><p class="full">AndroLink — Device Control in Go</p><p class="desc">Control Android devices over ADB and SSH from Go — fast, single-binary, scriptable. The glue between rex and every phone on the desk.</p><ul class="feats"><li>One Go binary — no runtime, no dependencies to install</li><li>Drives devices over ADB locally and SSH remotely</li><li>Scriptable, so repetitive device work becomes one command</li><li>Connects rex to every phone on the bench</li></ul><p class="learned"><b>What it taught me:</b> Go earns its keep in tooling: fast to build, trivial to ship, easy to script around.</p><div class="tags"><span class="tag">Go</span><span class="tag">ADB</span><span class="tag">SSH</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/androlink" target="_blank" rel="noopener">View repo ↗</a></div></article>
-      <article class="proj"><div class="proj-top"><span class="num">04 // SYSTEM</span><span class="status">Live product · lhi-cloud.vercel.app</span></div><h3>LHI Cloud</h3><p class="full">LHI Cloud — Hardware Intelligence SaaS</p><p class="desc">Linux Hardware Intelligence turned hosted SaaS: a ~45 KB agent reports CPU, RAM, storage, SMART and thermals. Live now, with rex as the reference machine.</p><ul class="feats"><li>~45 KB C11 agent — small enough to run anywhere, always on</li><li>CPU, RAM, storage, SMART health and thermals, plus hardware-change detection</li><li>Agents for Linux and Windows; dashboard live on Vercel</li><li>rex (Ryzen 7 · 12 cores · 14 GB RAM · 453 GB NVMe) is the labelled reference machine</li></ul><p class="learned"><b>What it taught me:</b> Hardware tells stories over time — monitoring is really about noticing the change, not the number.</p><div class="tags"><span class="tag">C11</span><span class="tag">Linux</span><span class="tag">Windows Agent</span><span class="tag">Vercel</span></div><div class="proj-foot"><a class="proj-link" href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">Visit live site ↗</a></div></article>
-      <article class="proj"><div class="proj-top"><span class="num">05 // SYSTEM</span><span class="status">Live service · Taking briefs</span></div><h3>MuftWeb</h3><p class="full">MuftWeb — Free Websites for Startups</p><p class="desc">Free website studio for startups and entrepreneurs: ₹0 design, client-owned hosting, a 12-point policy agreed before work starts. Live and taking briefs.</p><ul class="feats"><li>₹0 design fee — the client brings hosting, I bring the design</li><li>12-point policy agreed in writing before any work starts</li><li>Every finished site joins my public showcase</li><li>Live on Vercel and open for startup briefs right now</li></ul><p class="learned"><b>What it taught me:</b> Free only works with clear rules — the policy page is the product as much as the design is.</p><div class="tags"><span class="tag">Web</span><span class="tag">Vercel</span><span class="tag">Policy-first</span></div><div class="proj-foot"><a class="proj-link" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Visit live site ↗</a></div></article>
-      <article class="proj"><div class="proj-top"><span class="num">06 // SYSTEM</span><span class="status">In production · Node service</span></div><h3>SRC BEAST API</h3><p class="full">SRC BEAST — Production API</p><p class="desc">The API layer under the stack — a production backend in Node with Postgres for durable data and Redis for fast paths. Not a demo: it runs live and serves real requests.</p><ul class="feats"><li>REST API in Node.js, structured for production traffic</li><li>Postgres for records, Redis for caching and hot data</li><li>Deployed and running — the backend the other tools can call</li><li>Kept observable and boring-in-a-good-way, on purpose</li></ul><p class="learned"><b>What it taught me:</b> Shipping is only half the job — keeping a service up, observable and boring-in-a-good-way is the other half.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">Postgres</span><span class="tag">Redis</span><span class="tag">REST</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener">View repo ↗</a></div></article>
+    <div class="proj-grid" id="projGrid">
+      <article class="proj rv"><div class="proj-top"><span class="num">01 // SYSTEM</span><span class="status">Flagship build · Open source</span></div><h3>ANLR</h3><p class="full">ANLR — Android Native Linux Runtime</p><p class="desc">Debian 13 ARM64 running on stock Android — no root required for the core — with a hand-written terminal emulator. The hardest thing I have built, layer by layer.</p><ul class="feats"><li>Full Debian 13 ARM64 userland on a stock, unrooted phone</li><li>Rust core with a Kotlin app shell, bridged through hand-written C-JNI</li><li>Terminal emulator written from scratch — rendering, input, escapes</li><li>Proven daily on a rooted Moto G67 Power 5G test device</li></ul><p class="learned"><b>What it taught me:</b> How Android, the Linux kernel and a terminal actually meet — nothing teaches like building the bridge yourself.</p><div class="tags"><span class="tag">Rust</span><span class="tag">Kotlin</span><span class="tag">C-JNI</span><span class="tag">Debian 13 ARM64</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener">View repo ↗ — github.com/z3nGENZ/Android-Native-Linux-Runtime</a><button class="detail-btn" data-detail="0">Case notes +</button></div></article>
+      <article class="proj rv"><div class="proj-top"><span class="num">02 // SYSTEM</span><span class="status">Working tool · Used on real phones</span></div><h3>DEVH DeviceLab</h3><p class="full">DEVH — DeviceLab Diagnostics</p><p class="desc">Android diagnostics over ADB/Fastboot: health, partitions, logs and hardware truth from a single Python tool. Built for the bench, used on real phones.</p><ul class="feats"><li>One Python tool for device health, partitions and logs</li><li>Reads what the phone reports — and flags what it hides</li><li>ADB for live diagnostics, Fastboot for the low-level work</li><li>The tool behind my Android automation service (Basic $20 and up)</li></ul><p class="learned"><b>What it taught me:</b> A phone lies politely through its settings app; ADB and Fastboot tell the truth.</p><div class="tags"><span class="tag">Python</span><span class="tag">ADB</span><span class="tag">Fastboot</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener">View repo ↗ — github.com/z3nGENZ/devh-devicelab</a><button class="detail-btn" data-detail="1">Case notes +</button></div></article>
+      <article class="proj rv"><div class="proj-top"><span class="num">03 // SYSTEM</span><span class="status">Daily driver · Single binary</span></div><h3>AndroLink</h3><p class="full">AndroLink — Device Control in Go</p><p class="desc">Control Android devices over ADB and SSH from Go — fast, single-binary, scriptable. The glue between rex and every phone on the desk.</p><ul class="feats"><li>One Go binary — no runtime, no dependencies to install</li><li>Drives devices over ADB locally and SSH remotely</li><li>Scriptable, so repetitive device work becomes one command</li><li>Connects rex to every phone on the bench</li></ul><p class="learned"><b>What it taught me:</b> Go earns its keep in tooling: fast to build, trivial to ship, easy to script around.</p><div class="tags"><span class="tag">Go</span><span class="tag">ADB</span><span class="tag">SSH</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/androlink" target="_blank" rel="noopener">View repo ↗ — github.com/z3nGENZ/androlink</a><button class="detail-btn" data-detail="2">Case notes +</button></div></article>
+      <article class="proj rv"><div class="proj-top"><span class="num">04 // SYSTEM</span><span class="status">Live product · lhi-cloud.vercel.app</span></div><h3>LHI Cloud</h3><p class="full">LHI Cloud — Hardware Intelligence SaaS</p><p class="desc">Linux Hardware Intelligence turned hosted SaaS: a ~45 KB agent reports CPU, RAM, storage, SMART and thermals. Live now, with rex as the reference machine.</p><ul class="feats"><li>~45 KB C11 agent — small enough to run anywhere, always on</li><li>CPU, RAM, storage, SMART health and thermals, plus hardware-change detection</li><li>Agents for Linux and Windows; dashboard live on Vercel</li><li>rex (Ryzen 7 · 12 cores · 14 GB RAM · 453 GB NVMe) is the labelled reference machine</li></ul><p class="learned"><b>What it taught me:</b> Hardware tells stories over time — monitoring is really about noticing the change, not the number.</p><div class="tags"><span class="tag">C11</span><span class="tag">Linux</span><span class="tag">Windows Agent</span><span class="tag">Vercel</span></div><div class="proj-foot"><a class="proj-link" href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">Visit live site ↗ — lhi-cloud.vercel.app</a><button class="detail-btn" data-detail="3">Case notes +</button></div></article>
+      <article class="proj rv"><div class="proj-top"><span class="num">05 // SYSTEM</span><span class="status">Live service · Taking briefs</span></div><h3>MuftWeb</h3><p class="full">MuftWeb — Free Websites for Startups</p><p class="desc">Free website studio for startups and entrepreneurs: ₹0 design, client-owned hosting, a 12-point policy agreed before work starts. Live and taking briefs.</p><ul class="feats"><li>₹0 design fee — the client brings hosting, I bring the design</li><li>12-point policy agreed in writing before any work starts</li><li>Every finished site joins my public showcase</li><li>Live on Vercel and open for startup briefs right now</li></ul><p class="learned"><b>What it taught me:</b> Free only works with clear rules — the policy page is the product as much as the design is.</p><div class="tags"><span class="tag">Web</span><span class="tag">Vercel</span><span class="tag">Policy-first</span></div><div class="proj-foot"><a class="proj-link" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Visit live site ↗ — muftweb.vercel.app</a><button class="detail-btn" data-detail="4">Case notes +</button></div></article>
+      <article class="proj rv"><div class="proj-top"><span class="num">06 // SYSTEM</span><span class="status">In production · Node service</span></div><h3>SRC BEAST API</h3><p class="full">SRC BEAST — Production API</p><p class="desc">The API layer under the stack — a production backend in Node with Postgres for durable data and Redis for fast paths. Not a demo: it runs live and serves real requests.</p><ul class="feats"><li>REST API in Node.js, structured for production traffic</li><li>Postgres for records, Redis for caching and hot data</li><li>Deployed and running — the backend the other tools can call</li><li>Kept observable and boring-in-a-good-way, on purpose</li></ul><p class="learned"><b>What it taught me:</b> Shipping is only half the job — keeping a service up, observable and boring-in-a-good-way is the other half.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">Postgres</span><span class="tag">Redis</span><span class="tag">REST</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener">View repo ↗ — github.com/z3nGENZ/src-beast-server</a><button class="detail-btn" data-detail="5">Case notes +</button></div></article>
     </div>
   </div>
 </section>
 
-<!-- SKILLS + CERTS -->
-<section class="sec navy" id="skills">
+<!-- LAB -->
+<section class="sec" id="lab">
   <div class="wrap">
-    <div class="sec-head">
-      <div><p class="sec-num">02 / Skills</p><h2>Built low. <em>Shipped high.</em></h2></div>
-      <p class="side">Linux internals to production APIs — the same hands at every layer. Daily stack: Python · Go · Rust · C · Kotlin · JavaScript, on <strong style="color:var(--frost)">rex</strong>, my Debian workstation.</p>
+    <div class="sec-head rv">
+      <div><p class="sec-num">03 / The lab</p><h2 style="color:var(--paper2)">Continuation <em style="color:var(--honey)">studies.</em></h2></div>
+      <p class="side">Three small generative studies, drawn live on canvas — the same curiosity that produced the tools above, in miniature. Move your pointer over each one; they react.</p>
     </div>
-    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>PYTHON ✦ GO ✦ RUST ✦ C ✦ KOTLIN ✦ JAVASCRIPT ✦ LINUX ✦ ANDROID INTERNALS ✦ ADB / FASTBOOT ✦ SYSTEMD ✦ GITHUB ACTIONS ✦ TAILSCALE ✦ POSTGRES ✦ REDIS ✦&nbsp;</span><span>PYTHON ✦ GO ✦ RUST ✦ C ✦ KOTLIN ✦ JAVASCRIPT ✦ LINUX ✦ ANDROID INTERNALS ✦ ADB / FASTBOOT ✦ SYSTEMD ✦ GITHUB ACTIONS ✦ TAILSCALE ✦ POSTGRES ✦ REDIS ✦&nbsp;</span></div></div>
+
+    <article class="study rv" id="study-one">
+      <div class="study-head"><span class="n">01</span><h3>Device grid.</h3><p class="d">A scan field like DEVH’s bench view — cells light up as the probe passes, the way partitions answer an ADB probe.</p><div class="bar" data-bar></div></div>
+      <canvas id="art-grid" height="230" aria-label="Generative device grid study — decorative canvas"></canvas>
+      <div class="study-foot">
+        <button class="pill-btn" data-expand="case-one" aria-expanded="false" aria-controls="case-one">Explore this study +</button>
+        <button class="pill-btn" data-pause="art-grid" aria-pressed="false">❚❚ Pause</button>
+        <span class="hint">Pointer = probe · cells = partitions</span>
+      </div>
+      <div class="case-details" id="case-one">
+        <p>Every Android phone DEVH touches is a grid of partitions and properties. This study renders that grid as a field that answers a moving probe — bright where the probe passes, fading as the answer ages.</p>
+        <ul><li>Drawn with Canvas 2D — no libraries, no images</li><li>Pointer position drives the probe; touch drags work too</li><li>The progress rule fills as the scan sweeps the field</li></ul>
+      </div>
+    </article>
+
+    <article class="study rv" id="study-two">
+      <div class="study-head"><span class="n">02</span><h3>Signal shift.</h3><p class="d">Telemetry bands sliding against each other — CPU, thermals and storage from LHI’s agent, drawn as shifting strata.</p><div class="bar" data-bar></div></div>
+      <canvas id="art-shift" height="230" aria-label="Generative signal shift study — decorative canvas"></canvas>
+      <div class="study-foot">
+        <button class="pill-btn" data-expand="case-two" aria-expanded="false" aria-controls="case-two">Explore this study +</button>
+        <button class="pill-btn" data-pause="art-shift" aria-pressed="false">❚❚ Pause</button>
+        <span class="hint">Pointer height = load · bands = metrics</span>
+      </div>
+      <div class="case-details" id="case-two">
+        <p>LHI’s whole idea is that hardware tells stories over time. These bands are that idea as a picture: each stratum is a metric, drifting at its own rate, spiking where your pointer raises the load.</p>
+        <ul><li>Five strata, five phase speeds — like five sensors on one machine</li><li>Pointer height injects “load” into every band at once</li><li>Colours stay inside the warm palette — honey, terracotta, cream</li></ul>
+      </div>
+    </article>
+
+    <article class="study rv" id="study-three">
+      <div class="study-head"><span class="n">03</span><h3>Kernel form.</h3><p class="d">A node field held together by links — modules in a kernel, devices on a bench, services in an API graph.</p><div class="bar" data-bar></div></div>
+      <canvas id="art-form" height="230" aria-label="Generative kernel form study — decorative canvas"></canvas>
+      <div class="study-foot">
+        <button class="pill-btn" data-expand="case-three" aria-expanded="false" aria-controls="case-three">Explore this study +</button>
+        <button class="pill-btn" data-pause="art-form" aria-pressed="false">❚❚ Pause</button>
+        <span class="hint">Pointer = gravity well · nodes = modules</span>
+      </div>
+      <div class="case-details" id="case-three">
+        <p>Systems are graphs: modules call modules, devices answer a workstation, an API fronts a database. This field keeps its nodes in loose formation — disturb it and it settles back, the way a healthy system should.</p>
+        <ul><li>Nodes drift on soft springs back to their home positions</li><li>Your pointer becomes a gravity well that pulls the field in</li><li>Links draw only between near neighbours — structure emerges, nothing is hard-coded</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="sec-num">04 / Skills</p><h2>Built low.<br><em>Shipped high.</em></h2></div>
+      <p class="side">Linux internals to production APIs — the same hands at every layer. Daily stack: Python · Go · Rust · C · Kotlin · JavaScript, on <strong>rex</strong>, my Debian workstation.</p>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
     <div class="skill-grid">
-      <article class="skill"><p class="k">01 / SYSTEMS</p><h3>Linux &amp; Android</h3><p>The deep end: getting a full Debian system to live inside stock Android, and reading phones at the partition level.</p><ul><li>Debian 13 ARM64 runtime on stock Android (ANLR)</li><li>Rust core, Kotlin UI, C-JNI bridge between them</li><li>Hand-written terminal emulator — no library shortcut</li><li>ADB &amp; Fastboot diagnostics, KernelSU, dynamic partitions</li></ul><p class="proof">PROOF: ANLR · DEVH · LHI ENGINE (C11)</p></article>
-      <article class="skill"><p class="k">02 / NETWORK &amp; APPS</p><h3>Go, Web &amp; APIs</h3><p>The connected layer: single-binary tools, hosted dashboards and APIs that stay up after launch day.</p><ul><li>AndroLink — Android control over ADB/SSH, written in Go</li><li>SRC BEAST API — Node + Postgres + Redis, in production</li><li>LHI Cloud &amp; MuftWeb — live on Vercel, real users</li><li>REST design, SQLite for local-first tools</li></ul><p class="proof">PROOF: ANDROLINK · SRC BEAST · LHI CLOUD</p></article>
-      <article class="skill"><p class="k">03 / DEVOPS</p><h3>Release engineering</h3><p>How the work actually ships: pipelines, packages and signed releases from my own workstation, rex.</p><ul><li>GitHub Actions CI/CD on every serious project</li><li>Signed releases, .deb and APK packaging</li><li>systemd services, SSH/SFTP, Tailscale networking</li><li>Cloudflare in front, backups behind</li></ul><p class="proof">PROOF: 19 PUBLIC REPOS · SIGNED BUILDS</p></article>
+      <article class="skill rv"><p class="k">01 / SYSTEMS</p><h3>Linux &amp; Android</h3><p>The deep end: getting a full Debian system to live inside stock Android, and reading phones at the partition level.</p><ul><li>Debian 13 ARM64 runtime on stock Android (ANLR)</li><li>Rust core, Kotlin UI, C-JNI bridge between them</li><li>Hand-written terminal emulator — no library shortcut</li><li>ADB &amp; Fastboot diagnostics, KernelSU, dynamic partitions</li></ul><p class="proof">PROOF: ANLR · DEVH · LHI ENGINE (C11)</p></article>
+      <article class="skill rv"><p class="k">02 / NETWORK &amp; APPS</p><h3>Go, Web &amp; APIs</h3><p>The connected layer: single-binary tools, hosted dashboards and APIs that stay up after launch day.</p><ul><li>AndroLink — Android control over ADB/SSH, written in Go</li><li>SRC BEAST API — Node + Postgres + Redis, in production</li><li>LHI Cloud &amp; MuftWeb — live on Vercel, real users</li><li>REST design, SQLite for local-first tools</li></ul><p class="proof">PROOF: ANDROLINK · SRC BEAST · LHI CLOUD</p></article>
+      <article class="skill rv"><p class="k">03 / DEVOPS</p><h3>Release engineering</h3><p>How the work actually ships: pipelines, packages and signed releases from my own workstation, rex.</p><ul><li>GitHub Actions CI/CD on every serious project</li><li>Signed releases, .deb and APK packaging</li><li>systemd services, SSH/SFTP, Tailscale networking</li><li>Cloudflare in front, backups behind</li></ul><p class="proof">PROOF: 19 PUBLIC REPOS · SIGNED BUILDS</p></article>
     </div>
-    <div style="margin-top:34px">
-      <h3 style="font-family:'Silkscreen',monospace;font-size:1.25rem;color:var(--frost)">CERTIFICATES — LABELLED HONESTLY</h3>
-      <p style="color:var(--ice);margin-top:6px">Learning-plan completions and badges, not formal certification exams.</p>
-    </div>
+    <h3 style="margin:30px 0 4px;font-size:1.35rem">Certificates — labelled honestly</h3>
+    <p style="color:var(--slate)">Learning-plan completions and badges, not formal certification exams.</p>
     <div class="cert-grid">
-      <div class="cert"><p class="k">AWS · LEARNING PLAN COMPLETIONS</p><p class="intro">Two structured AWS learning plans, completed December 2026:</p><ul><li><b>Machine Learning Learning Plan</b> — how ML services fit together on AWS</li><li><b>Generative AI for Decision Makers</b> — where GenAI helps, and where it doesn’t</li><li>Issuer: AWS · Type: learning-plan completion (not a certification exam)</li></ul></div>
-      <div class="cert"><p class="k">ANTHROPIC · CLAUDE ACADEMY BADGES</p><p class="intro">Three badges from Claude Academy, earned December 2026:</p><ul><li><b>Claude 101</b> — working effectively with Claude day to day</li><li><b>Claude Code 101</b> — agentic coding workflows in the terminal</li><li><b>Building Effective Human-Agent Teams</b> (beta) — pairing people with AI agents</li></ul></div>
+      <div class="cert rv"><p class="k">AWS · LEARNING PLAN COMPLETIONS</p><p style="margin-top:8px;color:var(--brown)">Two structured AWS learning plans, completed December 2026:</p><ul><li><b>Machine Learning Learning Plan</b> — how ML services fit together on AWS</li><li><b>Generative AI for Decision Makers</b> — where GenAI helps, and where it doesn’t</li><li>Issuer: AWS · Type: learning-plan completion (not a certification exam)</li></ul></div>
+      <div class="cert rv"><p class="k">ANTHROPIC · CLAUDE ACADEMY BADGES</p><p style="margin-top:8px;color:var(--brown)">Three badges from Claude Academy, earned December 2026:</p><ul><li><b>Claude 101</b> — working effectively with Claude day to day</li><li><b>Claude Code 101</b> — agentic coding workflows in the terminal</li><li><b>Building Effective Human-Agent Teams</b> (beta) — pairing people with AI agents</li></ul></div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT (scroll) -->
-<section class="sec navy" id="about" style="background:var(--navy2);border-top:2px solid var(--cobalt)">
+<!-- ABOUT -->
+<section class="sec" id="about">
   <div class="wrap">
-    <div class="sec-head">
-      <div><p class="sec-num">03 / About</p><h2>One developer. <em>Full stack, literally.</em></h2></div>
+    <div class="sec-head rv">
+      <div><p class="sec-num">05 / About</p><h2>One developer.<br><em>Full stack, literally.</em></h2></div>
       <p class="side">Design in mind. Code at heart. Systems underneath everything.</p>
     </div>
     <div class="about-grid">
-      <div>
-        <figure class="photo-frame" style="margin:0">
+      <figure class="about-photo-col rv">
+        <div class="photo-frame">
           <img src="assets/keshav.jpg" alt="Keshav Kumar at night, leaning against a red Ford Mustang" width="533" height="800" loading="lazy">
           <figcaption class="photo-cap"><span>FIG. 01 — KESHAV KUMAR</span><span>BIHAR, IN · NIGHT</span></figcaption>
-        </figure>
+        </div>
         <div class="avail-card">
-          <p class="kicker">Right now</p>
-          <h3>OPEN FOR WORK</h3>
+          <p class="eyebrow">Right now</p>
+          <h3>Open for work</h3>
           <p>Freelance builds and internships, remote from Bihar. School hours are fixed — building happens around them, replies don’t wait for them.</p>
           <ul>
             <li><span>Status</span><b>OPEN · FREELANCE + INTERNSHIPS</b></li>
@@ -343,10 +289,10 @@
             <li><span>Timezone</span><b>IST · UTC+5:30</b></li>
           </ul>
         </div>
-      </div>
-      <div class="about-body">
+      </figure>
+      <div class="about-body rv">
         <p>I build systems software end to end — from a Debian runtime running inside stock Android, to diagnostics that read a phone the way a mechanic reads an engine. I’m in Class 12 (Physics, Chemistry, Maths) at Delhi Public School, Bihar, graduating 2027, and I ship in the hours around school.</p>
-        <p>My workstation is <strong style="color:var(--frost)">rex</strong> — a Debian machine on Tailscale. My test phone is a rooted Moto G67 Power 5G (KernelSU) — most of ANLR, DEVH and AndroLink were proven on that one device, on that one desk.</p>
+        <p>My workstation is <strong style="color:var(--ink)">rex</strong> — a Debian machine on Tailscale. My test phone is a rooted Moto G67 Power 5G (KernelSU) — most of ANLR, DEVH and AndroLink were proven on that one device, on that one desk.</p>
         <dl class="spec" aria-label="Profile specifications">
           <div><dt>Name</dt><dd>Keshav Kumar</dd></div>
           <div><dt>Role</dt><dd>Systems Developer &amp; Creative Developer</dd></div>
@@ -361,58 +307,79 @@
           <div><dt>Live</dt><dd><a href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">LHI Cloud ↗</a> · <a href="https://muftweb.vercel.app" target="_blank" rel="noopener">MuftWeb ↗</a></dd></div>
         </dl>
         <div class="btn-row">
-          <a class="btn volt" href="assets/resume.pdf" download>Download résumé (PDF)</a>
-          <a class="btn ghostb" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">View GitHub ↗</a>
+          <button class="btn darkb" data-open-about>More about me</button>
+          <a class="btn ghost" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">View GitHub ↗</a>
+          <a class="btn ghost" href="assets/resume.pdf" download>Download résumé (PDF)</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES (scroll) -->
-<section class="sec light" id="services">
+<!-- SERVICES -->
+<section class="sec" id="services">
   <div class="wrap">
-    <div class="sec-head">
-      <div><p class="sec-num">04 / Services</p><h2>What you can <em>hire me for.</em></h2></div>
+    <div class="sec-head rv">
+      <div><p class="sec-num">06 / Services</p><h2>What you can<br><em>hire me for.</em></h2></div>
       <p class="side">Real offers, real prices. Two are live products you can check today; the third is the custom work behind most of my projects.</p>
     </div>
     <div class="svc-grid">
-      <article class="svc featured">
-        <p class="kicker" style="color:var(--cobalt)">For startups</p>
+      <article class="svc featured rv">
+        <p class="eyebrow">For startups</p>
         <h3>MuftWeb — a website for your startup</h3>
         <p class="price">₹0 <small>design fee</small></p>
         <p>Design and layout are free. You bring your own hosting; the finished site goes into my public showcase. A 12-point policy is agreed before any work starts — no surprises later.</p>
-        <ul class="feats"><li>Custom design &amp; layout, mobile-first — no template look</li><li>Your hosting, your domain, your site — you own everything</li><li>12-point policy agreed up front, in writing, before work starts</li><li>Your site joins my public showcase — free visibility for you</li><li>Built for startups &amp; entrepreneurs; apply on the MuftWeb site</li></ul>
-        <div class="svc-cta"><a class="btn cob" href="https://muftweb.vercel.app" target="_blank" rel="noopener" style="border-color:var(--navy2)">Visit MuftWeb ↗</a></div>
+        <ul class="feats">
+          <li>Custom design &amp; layout, mobile-first — no template look</li>
+          <li>Your hosting, your domain, your site — you own everything</li>
+          <li>12-point policy agreed up front, in writing, before work starts</li>
+          <li>Your site joins my public showcase — free visibility for you</li>
+          <li>Built for startups &amp; entrepreneurs; apply on the MuftWeb site</li>
+        </ul>
+        <div class="svc-cta"><a class="btn primary" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Visit MuftWeb ↗</a></div>
       </article>
-      <article class="svc">
-        <p class="kicker" style="color:var(--cobalt)">Automation</p>
+      <article class="svc rv">
+        <p class="eyebrow">Automation</p>
         <h3>Android automation — ADB + Python</h3>
         <p>Scripts that drive, test and diagnose Android devices over ADB — the same tooling I built DEVH DeviceLab on. You get the script, run instructions, and output you can actually read.</p>
-        <ul class="tiers"><li><span>Basic — one script, one task</span><b>$20</b></li><li><span>Standard — multi-step flow + logging</span><b>$50</b></li><li><span>Premium — full suite + support</span><b>$100</b></li></ul>
-        <ul class="feats"><li>Works over plain ADB — no app install on the phone</li><li>Logs and reports you can send straight to your team</li></ul>
-        <div class="svc-cta"><a class="btn ghostb" href="#contact" style="color:var(--navy);border-color:var(--navy2)">Ask about a script</a></div>
+        <ul class="tiers">
+          <li><span>Basic — one script, one task</span><b>$20</b></li>
+          <li><span>Standard — multi-step flow + logging</span><b>$50</b></li>
+          <li><span>Premium — full suite + support</span><b>$100</b></li>
+        </ul>
+        <ul class="feats">
+          <li>Works over plain ADB — no app install on the phone</li>
+          <li>Logs and reports you can send straight to your team</li>
+        </ul>
+        <div class="svc-cta"><a class="btn ghost" href="#contact">Ask about a script</a></div>
       </article>
-      <article class="svc">
-        <p class="kicker" style="color:var(--cobalt)">Custom builds</p>
+      <article class="svc rv">
+        <p class="eyebrow">Custom builds</p>
         <h3>Systems tools &amp; APIs</h3>
         <p>Linux/Android tooling, Go services, or a Node API like SRC BEAST — scoped per project. Tell me what is slow, broken, or missing and I’ll reply with a plan and a price before anything starts.</p>
-        <ul class="feats"><li>Rust / Go / C / Python tooling for Linux &amp; Android</li><li>REST APIs — Node, Postgres, Redis, SQLite</li><li>CI/CD, packaging (.deb, APK) and signed releases</li><li>Plan + price in writing before anything starts</li><li>Source code and setup notes handed over with the build</li></ul>
-        <div class="svc-cta"><a class="btn ghostb" href="#contact" style="color:var(--navy);border-color:var(--navy2)">Start a conversation</a></div>
+        <ul class="feats">
+          <li>Rust / Go / C / Python tooling for Linux &amp; Android</li>
+          <li>REST APIs — Node, Postgres, Redis, SQLite</li>
+          <li>CI/CD, packaging (.deb, APK) and signed releases</li>
+          <li>Plan + price in writing before anything starts</li>
+          <li>Source code and setup notes handed over with the build</li>
+        </ul>
+        <div class="svc-cta"><a class="btn ghost" href="#contact">Start a conversation</a></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- CONTACT (scroll) -->
-<section class="sec navy" id="contact">
+<!-- CONTACT -->
+<section class="sec" id="contact">
   <div class="wrap">
-    <p class="sec-num">05 / Next up</p>
-    <h2 style="font-family:'Silkscreen',monospace;font-size:clamp(1.7rem,4.6vw,3rem);text-transform:uppercase;color:var(--frost);line-height:1.12">Have an idea?<br><span style="color:var(--voltage)">Let’s build it ↗</span></h2>
-    <p style="color:var(--ice);max-width:34rem;margin-top:12px">Freelance work, an internship, or a system you need built — email is the fastest way to reach me. Rough ideas are fine; that’s what the first reply is for.</p>
-    <div class="contact-grid" style="margin-top:28px">
-      <aside class="contact-info">
-        <p class="k">Direct</p>
+    <p class="sec-num rv">07 / Next up</p>
+    <h2 class="rv" style="margin:10px 0 8px">Have an idea?<br><em>Let’s build it ↗</em></h2>
+    <p class="rv" style="color:var(--cream-dim);max-width:34rem">Freelance work, an internship, or a system you need built — email is the fastest way to reach me. Rough ideas are fine; that’s what the first reply is for.</p>
+    <div class="magnet-wrap rv"><a class="btn primary" data-magnet href="mailto:z3nxyron@gmail.com?subject=Project%20enquiry">Start a conversation ↗</a></div>
+    <div class="contact-grid" style="margin-top:30px">
+      <aside class="contact-info rv">
+        <p class="k" style="font-family:'Geist Mono',monospace;font-size:.7rem;letter-spacing:.12em;color:var(--honey)">DIRECT</p>
         <div class="email-line">
           <a href="mailto:z3nxyron@gmail.com">z3nxyron@gmail.com</a>
           <button type="button" class="copy-btn" id="copyEmail">Copy email ↗</button>
@@ -420,7 +387,7 @@
         <div class="row"><p class="k">Availability</p><p class="v">Open for freelance projects &amp; internships</p></div>
         <div class="row"><p class="k">Based in</p><p class="v">Bihar, India · IST (UTC+5:30) · works remotely</p></div>
         <div class="row"><p class="k">Reply time</p><p class="v">Within 24 hours, usually faster</p></div>
-        <div class="row"><p class="k">Elsewhere</p><p class="v"><a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub — github.com/z3nGENZ ↗</a></p></div>
+        <div class="row"><p class="k">Elsewhere</p><p class="v"><a href="https://github.com/z3nGENZ" target="_blank" rel="noopener" style="color:var(--paper2)">GitHub — github.com/z3nGENZ ↗</a></p></div>
         <div class="steps-mini">
           <p class="k">How it goes</p>
           <ol>
@@ -430,59 +397,53 @@
           </ol>
         </div>
       </aside>
-      <form class="big-form" id="contactForm" novalidate>
+      <form id="contactForm" novalidate class="rv">
         <div class="field" id="fwName">
           <label for="fName">Your name <span class="req" aria-hidden="true">*</span></label>
           <input type="text" id="fName" autocomplete="name" placeholder="e.g. Aarav Sharma" aria-describedby="errName" required>
-          <p class="error" id="errName" role="alert">Please add your name (2+ characters).</p>
+          <p class="error" id="errName" role="alert"><span>Please add your name (2+ characters).</span></p>
         </div>
         <div class="field" id="fwEmail">
           <label for="fEmail">Your email <span class="req" aria-hidden="true">*</span></label>
           <input type="email" id="fEmail" autocomplete="email" placeholder="you@company.com" aria-describedby="errEmail" required>
-          <p class="error" id="errEmail" role="alert">Enter a valid email address so I can reply.</p>
+          <p class="error" id="errEmail" role="alert"><span>Enter a valid email address so I can reply.</span></p>
         </div>
         <div class="field" id="fwMsg">
           <label for="fMsg">What do you need built? <span class="req" aria-hidden="true">*</span></label>
           <textarea id="fMsg" placeholder="What should it do? What is slow, broken, or missing right now?" aria-describedby="errMsg" required></textarea>
-          <p class="error" id="errMsg" role="alert">Describe the project in at least 12 characters.</p>
+          <p class="error" id="errMsg" role="alert"><span>Describe the project in at least 12 characters.</span></p>
         </div>
-        <button type="submit" class="submit" id="submitBtn">Send via email →</button>
+        <button type="submit" class="btn darkb submit" id="submitBtn">Send via email →</button>
         <p class="form-note">This opens your email app with the message ready to send to <strong>z3nxyron@gmail.com</strong> — nothing is sent from this page itself, and nothing is stored here.</p>
         <div class="sent-note" id="sentNote" role="status">Your email app should now be open with the message addressed to Keshav. If nothing opened, write to <a href="mailto:z3nxyron@gmail.com"><strong>z3nxyron@gmail.com</strong></a> directly.</div>
       </form>
     </div>
   </div>
 </section>
-
-<!-- FINALE -->
-<section class="sec finale">
-  <div class="wrap">
-    <p class="sec-num">06 / Sign-off</p>
-    <h2>Make one developer<br><em>do more.</em></h2>
-    <p style="color:var(--ice);max-width:32rem;margin-top:14px">Six systems shipped, two products live, one workstation named rex. The next build could be yours.</p>
-    <div class="hero-ctas">
-      <a class="btn volt" href="mailto:z3nxyron@gmail.com?subject=Project%20enquiry">Email Keshav ↗</a>
-      <button class="btn ghostb" id="btnRestart">↻ Restart demo</button>
-    </div>
-  </div>
-</section>
 </main>
 
-<div id="motionToast" role="status" aria-live="polite"></div>
 <footer>
   <div class="wrap">
     <div class="footer-grid">
-      <div><p class="mono" style="color:var(--voltage);margin:0 0 8px;font-size:.74rem;letter-spacing:.1em">KESHAV/ROOM — KESHAV KUMAR</p><p class="small" style="margin:0;max-width:24rem">Systems developer from Bihar, India. The desktop above is a fictional pixel OS drawn for this portfolio — every project, price and link inside it is real.</p></div>
-      <div class="col"><a href="#desktop">DESKTOP</a><br><a href="#projects">PROJECTS</a><br><a href="#skills">SKILLS</a><br><a href="#about">ABOUT</a><br><a href="#services">SERVICES</a><br><a href="#contact">CONTACT</a></div>
+      <div><p class="mono" style="color:var(--honey);margin:0 0 8px;font-size:.75rem;letter-spacing:.1em">KK. — KESHAV KUMAR</p><p class="small" style="margin:0;max-width:22rem">Systems developer from Bihar, India. Every project description here is my own work; the knot above is drawn in code, like everything else I ship.</p></div>
+      <div class="col"><a href="#projects">PROJECTS</a><br><a href="#lab">LAB</a><br><a href="#skills">SKILLS</a><br><a href="#about">ABOUT</a><br><a href="#services">SERVICES</a><br><a href="#contact">CONTACT</a></div>
       <div class="col"><a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GITHUB ↗</a><br><a href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">LHI CLOUD ↗</a><br><a href="https://muftweb.vercel.app" target="_blank" rel="noopener">MUFTWEB ↗</a><br><a href="assets/resume.pdf" download>RÉSUMÉ (PDF)</a><br><a href="mailto:z3nxyron@gmail.com">EMAIL</a><br><a href="#top">BACK TO TOP ↑</a></div>
     </div>
-    <div class="wordmark">Keshav<i>/</i>Room</div>
+    <div class="wordmark">Keshav<i>.</i></div>
     <p class="small" style="margin-top:14px">© 2026 Keshav Kumar · Bihar, India · I build what systems demand.</p>
   </div>
 </footer>
 
+<dialog id="detail" aria-labelledby="dlgTitle">
+  <div class="dlg-in">
+    <button class="dlg-close" id="dlgClose" aria-label="Close dialog">✕</button>
+    <p class="eyebrow" id="dlgKicker">Project</p>
+    <h3 id="dlgTitle">—</h3>
+    <p class="sub" id="dlgSub"></p>
+    <div id="dlgBody"></div>
+  </div>
+</dialog>
 
-
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

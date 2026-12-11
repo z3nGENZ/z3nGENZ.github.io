@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist@latest/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist-mono@latest/index.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-<link rel="stylesheet" href="style.css?v=5"/>
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -35,14 +35,25 @@
     <a class="talk" href="mailto:z3nxyron@gmail.com">Let’s talk ↗</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
   </div>
-  <div class="mobile-nav" id="mobileNav">
-    <a href="#projects">Projects — 6 flagship systems</a>
-    <a href="#lab">Lab — interactive studies</a>
-    <a href="#skills">Skills &amp; certificates</a>
-    <a href="#about">About</a>
-    <a href="#services">Services &amp; pricing</a>
-    <a href="#contact">Contact</a>
-    <a href="assets/resume.pdf" download>Download résumé (PDF)</a>
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mnav-head">
+      <span class="logo-mark">KK<i style="font-style:normal;color:var(--terra)">.</i></span>
+      <span class="mono" style="font-size:.64rem;letter-spacing:.12em;color:var(--slate)">MENU</span>
+      <button type="button" class="mnav-close" id="menuClose" aria-label="Close menu">✕</button>
+    </div>
+    <nav aria-label="Mobile">
+      <a class="mlink" style="--i:0" href="#projects"><span class="mn">01</span><span>Projects<span class="md">6 flagship systems, shipped</span></span></a>
+      <a class="mlink" style="--i:1" href="#lab"><span class="mn">02</span><span>Lab<span class="md">Interactive generative studies</span></span></a>
+      <a class="mlink" style="--i:2" href="#skills"><span class="mn">03</span><span>Skills<span class="md">Stack &amp; certificates</span></span></a>
+      <a class="mlink" style="--i:3" href="#about"><span class="mn">04</span><span>About<span class="md">Photo, story &amp; specs</span></span></a>
+      <a class="mlink" style="--i:4" href="#services"><span class="mn">05</span><span>Services<span class="md">MuftWeb, automation &amp; builds</span></span></a>
+      <a class="mlink" style="--i:5" href="#contact"><span class="mn">06</span><span>Contact<span class="md">Email me — reply in 24 hours</span></span></a>
+    </nav>
+    <div class="mnav-foot">
+      <span class="mnav-avail"><i aria-hidden="true"></i>AVAILABLE FOR SELECT PROJECTS</span>
+      <a class="mnav-mail" href="mailto:z3nxyron@gmail.com"><span><small>EMAIL ME</small>z3nxyron@gmail.com</span><span aria-hidden="true">↗</span></a>
+      <a class="mnav-resume" href="assets/resume.pdf" download>Download résumé (PDF) ↓</a>
+    </div>
   </div>
 </header>
 
@@ -371,6 +382,6 @@ knot.ship(); // 19 repos</pre>
   </div>
 </dialog>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>

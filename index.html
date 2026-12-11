@@ -59,15 +59,18 @@
 .app-switch,.tray{display:none!important}
 .rail{position:static!important;flex-direction:row!important;flex-wrap:wrap}
 </style></noscript>
+<link rel="stylesheet" href="style.css?v=14">
 
-<link rel="stylesheet" href="style.css?v=13">
+
 </head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#top" aria-label="Keshav Kumar — home"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>KESHAV<em>/</em>ROOM</b></a>
-    <nav class="topnav" aria-label="Primary">
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primaryNav"><span class="mbars" aria-hidden="true"><i></i><i></i><i></i></span>MENU</button>
+    <nav class="topnav" id="primaryNav" aria-label="Primary">
       <a href="#desktop" data-nav>Desktop</a>
       <a href="#projects" data-nav>Projects</a>
       <a href="#skills" data-nav>Skills</a>
@@ -144,7 +147,7 @@
       </div>
 
       <!-- PROJECTS WINDOW -->
-      <section class="win" id="win-projects" style="left:404px;top:20px;width:432px;z-index:5" aria-label="Projects window">
+      <section class="win" id="win-projects" style="left:656px;top:20px;width:432px;z-index:5" aria-label="Projects window">
         <div class="win-head" data-drag><span class="wt">PROJECTS — SIX SHIPPED SYSTEMS</span><span class="win-ctl"><button data-act="min" aria-label="Minimize Projects window">_</button><button data-act="exp" aria-label="Expand or restore Projects window">▢</button><button data-act="close" aria-label="Close Projects window">✕</button></span></div>
         <div class="win-body">
           <span class="win-tag">19 PUBLIC REPOS · GITHUB.COM/Z3NGENZ</span>
@@ -465,6 +468,7 @@
 </section>
 </main>
 
+<div id="motionToast" role="status" aria-live="polite"></div>
 <footer>
   <div class="wrap">
     <div class="footer-grid">
@@ -478,6 +482,7 @@
 </footer>
 
 
-<script src="app.js?v=13"></script>
+
+<script src="app.js?v=14"></script>
 </body>
 </html>

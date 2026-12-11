@@ -73,7 +73,7 @@ section{scroll-margin-top:76px}
 .hstat:nth-child(2) strong{color:var(--magenta)}
 .hstat:nth-child(3) strong{color:var(--ice)}
 .hstat span{font-family:"Geist Mono",monospace;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ice)}
-.hero-note{font-family:"Geist Mono",monospace;font-size:.72rem;color:var(--slate);margin-top:12px;letter-spacing:.04em}
+.hero-note{font-family:"Geist Mono",monospace;font-size:.76rem;color:#CFE2FF;margin-top:12px;letter-spacing:.04em;line-height:1.6}
 
 /* ---------- boot overlay ---------- */
 .boot{position:absolute;inset:0;z-index:90;background:var(--navy2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;opacity:1;transition:opacity .25s var(--ease)}
@@ -231,6 +231,125 @@ section{scroll-margin-top:76px}
 .wfield textarea{min-height:84px;resize:vertical}
 .mail-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .mail-line a{font-weight:800;font-size:1.02rem;overflow-wrap:anywhere}
+
+/* ============ CTRL/ROOM MOTION SYSTEM — GPU transform/opacity only ============ */
+:root{ --spring:cubic-bezier(.22,1.25,.36,1); --snap:cubic-bezier(.22,1,.36,1); }
+#scrollProgress{position:fixed;top:0;left:0;right:0;height:3px;z-index:320;background:linear-gradient(90deg,var(--voltage) 0%,var(--magenta) 55%,var(--cobalt-l) 100%);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.menu-btn{display:none}
+.magnetic{will-change:transform}
+#motionToast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,18px);z-index:310;background:var(--navy2);color:var(--frost);border:2px solid var(--voltage);box-shadow:5px 5px 0 rgba(0,0,0,.5);font-family:"Geist Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:11px 16px;max-width:min(92vw,560px);text-align:center;opacity:0;pointer-events:none;transition:opacity .28s var(--snap),transform .34s var(--spring)}
+#motionToast.show{opacity:1;transform:translate(-50%,0)}
+#motionToast b{color:var(--voltage)}
+.win{transition:box-shadow .18s var(--snap)}
+.deck{position:relative}
+.tile{position:relative;overflow:hidden}
+.sent-note.show{animation:dialogIn .38s var(--spring) both}
+@keyframes dialogIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  /* --- masked headline + hero stagger --- */
+  .hero .kicker{animation:heroFade .55s var(--snap) both}
+  .hero h1{animation:heroMask .85s var(--snap) .08s both}
+  .hero h1 .y,.hero h1 .m{display:inline-block;animation:glyphPop .5s steps(3) .55s both}
+  .hero h1 .m{animation-delay:.7s}
+  .hero .lede{animation:heroFade .6s var(--snap) .3s both}
+  .hero-ctas{animation:heroFade .6s var(--snap) .45s both}
+  .hero-stats .hstat{animation:heroFade .55s var(--snap) both}
+  .hero-stats .hstat:nth-child(1){animation-delay:.5s}
+  .hero-stats .hstat:nth-child(2){animation-delay:.62s}
+  .hero-stats .hstat:nth-child(3){animation-delay:.74s}
+  .hero-note{animation:heroFade .6s var(--snap) .85s both}
+  @keyframes heroMask{from{opacity:0;transform:translateY(22px);clip-path:inset(0 0 88% 0)}60%{opacity:1;clip-path:inset(0 0 0 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+  @keyframes heroFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes glyphPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+  /* --- brand key-glyph assembly --- */
+  .brand .glyph i{animation:glyphAssemble .45s steps(2) both}
+  .brand .glyph i:nth-child(1){animation-delay:.05s}.brand .glyph i:nth-child(2){animation-delay:.16s}
+  .brand .glyph i:nth-child(3){animation-delay:.27s}.brand .glyph i:nth-child(4){animation-delay:.38s}
+  @keyframes glyphAssemble{from{transform:scale(0) rotate(45deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .brand:hover .glyph{animation:glyphSpin .45s steps(4)}
+  @keyframes glyphSpin{to{transform:rotate(90deg)}}
+  /* --- boot strips: richer deterministic fill --- */
+  .boot .blogo{animation:heroFade .4s var(--snap) both}
+  .boot-strips i{box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+  /* --- launcher stagger in + hover pop --- */
+  .desktop.is-live .launcher{animation:launcherIn .45s var(--spring) both;animation-delay:calc(var(--li,0)*65ms)}
+  @keyframes launcherIn{from{opacity:0;transform:translateX(-14px) scale(.9)}to{opacity:1;transform:none}}
+  .launcher:hover .ic{transform:translateY(-4px) scale(1.08);box-shadow:4px 5px 0 rgba(0,0,0,.55)}
+  .launcher:active .ic{transform:translateY(0) scale(.96)}
+  /* --- window pixel-mask open / close --- */
+  .win.is-opening{animation:winOpen .38s var(--snap) both}
+  .win.is-closing{animation:winClose .22s var(--snap) both;pointer-events:none}
+  @keyframes winOpen{0%{opacity:0;transform:scale(.93) translateY(12px);clip-path:inset(14% 10% 14% 10%)}55%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+  @keyframes winClose{to{opacity:0;transform:scale(.9) translateY(10px);clip-path:inset(20% 14% 20% 14%)}}
+  .desktop.is-live .status-strip{animation:stripIn .5s var(--spring) .35s both}
+  @keyframes stripIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .status-strip .pip{animation:pipPulse 2.2s steps(2) infinite alternate}
+  @keyframes pipPulse{from{opacity:1}to{opacity:.35}}
+  /* --- deck: key assembly + tactile press + profile scan --- */
+  .deck.assemble .dkey,.deck.scan .dkey{animation:keyAssemble .42s var(--spring) both;animation-delay:calc(var(--i,0)*26ms)}
+  @keyframes keyAssemble{from{opacity:0;transform:translateY(9px) scale(.88)}to{opacity:1;transform:none}}
+  .deck.scan .dkey{animation-name:keyAssemble,keyScan;animation-duration:.42s,.45s}
+  .dkey .g{transition:transform .12s steps(2)}
+  .dkey:hover .g{transform:scale(1.22)}
+  .dkey.pressed .g{transform:scale(.82)}
+  /* --- patch cable pulse: library tile -> deck --- */
+  .tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:repeating-linear-gradient(90deg,var(--voltage) 0 8px,var(--magenta) 8px 16px);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--snap)}
+  .tile:hover::after{transform:scaleX(.55)}
+  .tile.sel::after{transform:scaleX(1);animation:cableFlow .7s linear infinite}
+  @keyframes cableFlow{from{background-position:0 0}to{background-position:16px 0}}
+  .deck::before{content:"";position:absolute;top:-13px;left:0;width:100%;height:4px;background:repeating-linear-gradient(90deg,var(--voltage) 0 10px,transparent 10px 20px);opacity:0;pointer-events:none}
+  .deck.cable-on::before{opacity:1;animation:cableFlow .6s linear infinite}
+  .deck.cable-on{outline:2px dashed var(--magenta);outline-offset:6px}
+  /* --- scroll reveal once + hardware settle — FAIL OPEN: content is visible by
+     default; the reveal is a one-shot keyframe that only runs when the observer
+     fires just before the element enters. Nothing is ever pre-hidden. --- */
+  .motion-ready .reveal.inview{animation:revealIn .55s var(--spring) both;animation-delay:var(--rd,0ms)}
+  @keyframes revealIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  /* fast-scroll / already-deep-in-view fail-safe: no animation, content just IS there */
+  body.fast-scroll .reveal.inview,.motion-ready .reveal.snap{animation:none!important}
+  /* marquee edges fade out instead of hard-clipping */
+  .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  /* --- nav link sweep --- */
+  .topnav a{position:relative;transition:color .18s var(--snap),background .18s var(--snap),border-color .18s var(--snap)}
+  .topnav a::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:2px;background:var(--voltage);transform:scaleX(0);transform-origin:0 50%;transition:transform .22s var(--snap)}
+  .topnav a:hover::after,.topnav a.active::after{transform:scaleX(1)}
+  .topnav a.active::after{background:var(--navy2)}
+  .proj,.skill,.svc,.cert{transition:transform .25s var(--spring),box-shadow .25s var(--snap)}
+  .proj:hover,.svc:hover,.cert:hover{transform:translate(-2px,-2px)}
+  .photo-frame{transition:transform .3s var(--spring)}
+  .photo-frame:hover{transform:rotate(-.6deg) translateY(-3px)}
+}
+@media (prefers-reduced-motion: reduce){
+  #motionToast{transition:none}
+  .win,.tile,.proj,.skill,.svc,.cert,.photo-frame{transition:none}
+}
+/* --- mobile menu --- */
+@media(max-width:720px){
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-left:auto;background:var(--voltage);color:var(--navy2);border:2px solid var(--navy2);font-family:"Geist Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:9px 13px;min-height:44px;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+  .menu-btn .mbars{display:grid;gap:3px}
+  .menu-btn .mbars i{display:block;width:16px;height:2px;background:var(--navy2);transition:transform .25s var(--snap),opacity .2s}
+  .menu-btn[aria-expanded="true"] .mbars i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] .mbars i:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] .mbars i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+  .topbar-in{position:relative}
+  .topbar .topnav{display:none;flex-direction:column;align-items:stretch;position:absolute;top:calc(100% + 2px);left:0;right:0;margin:0;background:var(--navy);border-bottom:3px solid var(--voltage);padding:8px 14px 12px;box-shadow:0 14px 24px rgba(0,0,0,.4);z-index:130}
+  .topbar .topnav.open{display:flex}
+  .topbar .topnav a{padding:12px;border-bottom:1px solid #22335F;min-height:48px}
+  .topbar .topnav a:last-child{border-bottom:0}
+  .top-mail{margin-left:0}
+}
+@media(max-width:720px) and (prefers-reduced-motion: no-preference){
+  .topbar .topnav.open{animation:menuDrop .32s var(--spring) both}
+  @keyframes menuDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  .topnav.open a{animation:menuLink .35s var(--spring) both;animation-delay:calc(var(--mi,0)*45ms)}
+  @keyframes menuLink{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+}
+@media(max-width:720px) and (prefers-reduced-motion: reduce){ .topnav{transition:none} }
+/* mid-width desktops: Projects window drops below Deck Lab instead of covering it */
+@media(max-width:1150px) and (min-width:901px){
+  #win-projects{left:120px!important;top:442px!important;width:520px!important}
+}
 
 /* ---------- scroll sections ---------- */
 .sec{padding:60px 0 52px}

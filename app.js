@@ -54,7 +54,7 @@ document.addEventListener('click',function(e){
  }
 });
 document.getElementById('termCard').addEventListener('click',function(){
- openDlg('Experiment 001 · Notes','A knot of possibilities.','applet.ts — the hero experiment, explained','<p class="body">The knot is a (2,3) torus knot drawn by a custom shader: colour runs terracotta to honey along the tube, edges glow with a fresnel rim, and 1,200 points orbit it in a Fibonacci shell. One continuous loop, no beginning and no end — the same path my work takes from kernel to cloud.</p><div class="dlg-specs"><div><p class="k">Form</p><p class="v">(2,3) torus knot</p></div><div><p class="k">Surface</p><p class="v">Custom GLSL, additive</p></div><div><p class="k">Interaction</p><p class="v">Drag · keys · pause</p></div></div><pre class="mono" style="margin-top:16px;background:var(--paper);border:1px solid var(--line2);border-radius:6px;padding:12px;font-size:.78rem;overflow:auto">const knot = buildKnot(2, 3);\nknot.bind("android");\nknot.bind("linux");\nknot.ship(); // 19 repos</pre><p style="margin-top:14px"><button class="detail-btn" onclick="document.getElementById(\'detail\').close();document.getElementById(\'gl\').focus()">Return to experiment ↗</button></p>');
+ openDlg('Experiment 001 · Notes','A knot of possibilities.','applet.ts — the hero experiment, explained','<p class="body">The knot is a (2,3) torus knot drawn by a custom shader: colour runs terracotta to honey along the tube, edges glow with a fresnel rim, and 600 points orbit it in a Fibonacci shell. One continuous loop, no beginning and no end — the same path my work takes from kernel to cloud.</p><div class="dlg-specs"><div><p class="k">Form</p><p class="v">(2,3) torus knot</p></div><div><p class="k">Surface</p><p class="v">Custom GLSL, additive</p></div><div><p class="k">Interaction</p><p class="v">Drag · keys · pause</p></div></div><pre class="mono" style="margin-top:16px;background:var(--paper);border:1px solid var(--line2);border-radius:6px;padding:12px;font-size:.78rem;overflow:auto">const knot = buildKnot(2, 3);\nknot.bind("android");\nknot.bind("linux");\nknot.ship(); // 19 repos</pre><p style="margin-top:14px"><button class="detail-btn" onclick="document.getElementById(\'detail\').close();document.getElementById(\'gl\').focus()">Return to experiment ↗</button></p>');
 });
 
 /* ---------- knot fallback SVG (procedural projection) ---------- */
@@ -76,7 +76,7 @@ window.__knotSuspend=function(v){knotState.suspended=v;};
  function showFallback(msg){ fallback.classList.add('show'); canvas.style.display='none'; statusEl.innerHTML=msg||'Static preview // <b>stat: idle</b>'; fpsEl.textContent='— FPS'; }
  if(reduced){ showFallback(); return; }
  fallback.classList.add('show'); /* static fallback first — replaced by WebGL once Three.js lazy-loads */
- var started=false,renderer,scene,camera,group,az=0.7,pol=1.05,tAz=0.7,tPol=1.05,panX=0,panY=0,tPanX=0,tPanY=0,dragging=false,shiftDrag=false,px=0,py=0,paused=false,visible=true,frames=0,fpsT=performance.now(),resScale=1,slowTime=0,lastT=performance.now();
+ var started=false,renderer,scene,camera,group,az=0.7,pol=1.05,tAz=0.7,tPol=1.05,panX=0,panY=0,tPanX=0,tPanY=0,dragging=false,shiftDrag=false,px=0,py=0,paused=false,visible=true,frames=0,fpsT=performance.now(),resScale=1,slowTime=0,lastT=performance.now(),lastRender=0,frameInterval=33,kickFn=null;
  var btnPause=document.getElementById('btnPause3d'),btnLaunch=document.getElementById('btnLaunch3d');
  function setStatus(){ statusEl.innerHTML=paused?'System paused // <b>stat: idle</b>':'System online // <b>stat: active</b>'; }
  var threeLoading=false;
@@ -92,8 +92,8 @@ window.__knotSuspend=function(v){knotState.suspended=v;};
   if(started)return;
   if(typeof THREE==='undefined'){ loadThree(); return; }
   try{
-   renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
-   renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+   renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.25));
    scene=new THREE.Scene();
    camera=new THREE.PerspectiveCamera(36,1,0.1,100);
    group=new THREE.Group(); scene.add(group);
@@ -101,31 +101,46 @@ window.__knotSuspend=function(v){knotState.suspended=v;};
    var vert='varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying float vZ;\nvoid main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); vZ=position.z; gl_Position=projectionMatrix*mv; }';
    var frag='varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying float vZ;\nvoid main(){ vec3 terra=vec3(0.737,0.294,0.114); vec3 honey=vec3(0.949,0.663,0.231); vec3 col=mix(terra,honey,smoothstep(-1.6,1.6,vZ)); float fr=pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.0); col+=fr*vec3(1.0,0.78,0.4)*0.55; float band=0.92+0.08*sin(vUv.x*140.0); gl_FragColor=vec4(col*band,0.96); }';
    var mat=new THREE.ShaderMaterial({uniforms:uniforms,vertexShader:vert,fragmentShader:frag,transparent:true});
-   var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.55,0.42,220,28,2,3),mat); group.add(knot);
-   var wire=new THREE.Mesh(new THREE.TorusKnotGeometry(1.55,0.425,110,14,2,3),new THREE.MeshBasicMaterial({color:0xF2A93B,wireframe:true,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false})); group.add(wire);
-   /* particle shell — Fibonacci sphere */
-   var N=1200,pos=new Float32Array(N*3);
+   var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.55,0.42,150,20,2,3),mat); group.add(knot);
+   var wire=new THREE.Mesh(new THREE.TorusKnotGeometry(1.55,0.425,75,10,2,3),new THREE.MeshBasicMaterial({color:0xF2A93B,wireframe:true,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false})); group.add(wire);
+   /* particle shell — Fibonacci sphere (lightened for desktop perf, same look) */
+   var N=600,pos=new Float32Array(N*3);
    for(var i=0;i<N;i++){var y=1-(i/(N-1))*2,rad=Math.sqrt(Math.max(0,1-y*y)),th=i*2.39996;var R=3.05+((i*37)%10)*0.012;pos[i*3]=Math.cos(th)*rad*R;pos[i*3+1]=y*R;pos[i*3+2]=Math.sin(th)*rad*R;}
-   var pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-   var pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xBC4B1D,size:0.035,transparent:true,opacity:0.65})); group.add(pts);
-   /* orbit rings */
-   function ring(rx,ry,tilt){var ep=[];for(var j=0;j<=90;j++){var a=j/90*Math.PI*2;ep.push(new THREE.Vector3(Math.cos(a)*rx,Math.sin(a)*ry,0));}var g=new THREE.BufferGeometry().setFromPoints(ep);var l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xC2511F,transparent:true,opacity:0.28}));l.rotation.x=tilt;return l;}
-   group.add(ring(2.9,2.9,1.1)); group.add(ring(3.3,2.4,1.35));
+   /* Detail layers (particle shell + orbit rings) are built in an idle chunk
+      after the knot itself is on screen, so first render is never one long task. */
+   function addDetail(){
+    var pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    var pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xBC4B1D,size:0.035,transparent:true,opacity:0.65})); group.add(pts);
+    function ring(rx,ry,tilt){var ep=[];for(var j=0;j<=60;j++){var a=j/60*Math.PI*2;ep.push(new THREE.Vector3(Math.cos(a)*rx,Math.sin(a)*ry,0));}var g=new THREE.BufferGeometry().setFromPoints(ep);var l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xC2511F,transparent:true,opacity:0.28}));l.rotation.x=tilt;return l;}
+    group.add(ring(2.9,2.9,1.1)); group.add(ring(3.3,2.4,1.35));
+   }
    started=true;
    fallback.classList.remove('show'); canvas.style.display='';
-   function fit(){var w=canvas.clientWidth||600,h=canvas.clientHeight||480;renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5)*resScale);camera.aspect=w/h;var d=3.6/Math.sin(Math.min(0.314,Math.atan(Math.tan(0.314)*camera.aspect)));camera.userData.dist=Math.max(6.4,d);camera.updateProjectionMatrix();}
+   function fit(){var w=canvas.clientWidth||600,h=canvas.clientHeight||480;renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.25)*resScale);camera.aspect=w/h;var d=3.6/Math.sin(Math.min(0.314,Math.atan(Math.tan(0.314)*camera.aspect)));camera.userData.dist=Math.max(6.4,d);camera.updateProjectionMatrix();}
    window.addEventListener('resize',fit); fit();
+   if('requestIdleCallback' in window){requestIdleCallback(addDetail,{timeout:1500});}else{setTimeout(addDetail,400);}
    canvas.addEventListener('pointerdown',function(e){dragging=true;shiftDrag=e.shiftKey;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);});
    canvas.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;if(shiftDrag){tPanX=Math.max(-0.45,Math.min(0.45,tPanX+dx*0.004));tPanY=Math.max(-0.45,Math.min(0.45,tPanY+dy*0.004));}else{tAz+=dx*0.008;tPol=Math.max(0.63,Math.min(2.51,tPol+dy*0.006));}});
    function endDrag(){dragging=false}
    canvas.addEventListener('pointerup',endDrag); canvas.addEventListener('pointercancel',endDrag);
    canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();showFallback('Context lost // <b>stat: idle</b>');});
    canvas.addEventListener('webglcontextrestored',function(){fallback.classList.remove('show');canvas.style.display='';fit();});
-   new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(canvas);
-   (function loop(now){
-    requestAnimationFrame(loop);
-    var dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
-    if(!visible||document.hidden||paused||knotState.suspended||dlg.open)return;
+   /* Perf: render loop is hard-paused (no rAF at all) whenever the hero is
+      offscreen, the tab is hidden, playback is paused, or a dialog is open.
+      While running it is capped at ~30fps with an adaptive step-down to
+      ~20fps + lower resolution on slow devices. Same motion, far less CPU. */
+   var rafId=null;
+   function shouldRun(){return visible&&!document.hidden&&!paused&&!knotState.suspended&&!dlg.open}
+   function kick(){if(started&&rafId===null&&shouldRun()){lastT=performance.now();fpsT=lastT;frames=0;rafId=requestAnimationFrame(loop)}}
+   kickFn=kick;
+   new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)kick();}).observe(canvas);
+   document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+   setInterval(kick,600); /* cheap watchdog: resumes after pause / dialog / suspend state changes */
+   function loop(now){
+    rafId=requestAnimationFrame(loop);
+    if(!shouldRun()){cancelAnimationFrame(rafId);rafId=null;return;}
+    if(now-lastRender<frameInterval)return; /* 30fps cap (adaptive: 50ms step on slow devices) */
+    var dt=Math.min(0.05,(now-lastT)/1000); lastT=now; lastRender=now;
     az+=(tAz-az)*(1-Math.exp(-6*dt)); pol+=(tPol-pol)*(1-Math.exp(-6*dt));
     panX+=(tPanX-panX)*0.08; panY+=(tPanY-panY)*0.08;
     if(!dragging)tAz+=dt*0.12;
@@ -136,11 +151,12 @@ window.__knotSuspend=function(v){knotState.suspended=v;};
     group.rotation.z=Math.sin(now*0.0002)*0.05;
     renderer.render(scene,camera);
     frames++;
-    if(now-fpsT>=600){var fps=Math.round(frames*1000/(now-fpsT));fpsEl.textContent=fps+' FPS';if(fps<55&&fps>0){slowTime+=now-fpsT;if(slowTime>=2000&&resScale>0.75){resScale=Math.max(0.75,resScale*0.85);slowTime=0;fit();}}else slowTime=0;frames=0;fpsT=now;}
-   })(performance.now());
+    if(now-fpsT>=1000){var fps=Math.round(frames*1000/(now-fpsT));fpsEl.textContent=fps+' FPS';if(fps>0&&fps<24){frameInterval=50;slowTime+=now-fpsT;if(slowTime>=2000&&resScale>0.6){resScale=Math.max(0.6,resScale*0.85);slowTime=0;fit();}}else{frameInterval=33;slowTime=0;}frames=0;fpsT=now;}
+   }
+   kick();
   }catch(err){ showFallback(); }
  }
- btnPause.addEventListener('click',function(){ paused=!paused; this.textContent=paused?'Resume':'Pause'; this.classList.toggle('on',paused); this.setAttribute('aria-pressed',paused); setStatus(); });
+ btnPause.addEventListener('click',function(){ paused=!paused; this.textContent=paused?'Resume':'Pause'; this.classList.toggle('on',paused); this.setAttribute('aria-pressed',paused); setStatus(); if(!paused&&kickFn)kickFn(); });
  document.getElementById('btnReset3d').addEventListener('click',function(){ tAz=0.7;tPol=1.05;tPanX=0;tPanY=0; });
  canvas.addEventListener('keydown',function(e){
   if(e.key==='ArrowLeft'){tAz-=0.2;e.preventDefault()} else if(e.key==='ArrowRight'){tAz+=0.2;e.preventDefault()}
@@ -161,12 +177,28 @@ window.__knotSuspend=function(v){knotState.suspended=v;};
 function study(canvasId,draw){
  var cv=document.getElementById(canvasId); if(!cv)return null;
  var ctx=cv.getContext('2d'); var st={paused:false,t:0,mx:-999,my:-999,bar:cv.closest('.study').querySelector('[data-bar]')};
- function size(){ var r=cv.getBoundingClientRect(); var d=Math.min(window.devicePixelRatio||1,1.5); cv.width=Math.max(300,r.width*d); cv.height=230*d; ctx.setTransform(d,0,0,d,0,0); st.w=r.width; st.h=230; }
+ function size(){ var r=cv.getBoundingClientRect(); var d=Math.min(window.devicePixelRatio||1,1.25); cv.width=Math.max(300,r.width*d); cv.height=230*d; ctx.setTransform(d,0,0,d,0,0); st.w=r.width; st.h=230; }
  size(); window.addEventListener('resize',size);
  cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();st.mx=e.clientX-r.left;st.my=e.clientY-r.top;});
  cv.addEventListener('pointerleave',function(){st.mx=-999;st.my=-999;});
- var vis=true; new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(cv);
- (function loop(){ requestAnimationFrame(loop); if(!vis||document.hidden)return; if(reduced){ if(!st.drawn){draw(ctx,st);st.drawn=true;} return; } if(cv.dataset.paused==='1')return; st.t+=0.016; draw(ctx,st); if(st.bar)st.bar.style.width=((st.t*7)%100)+'%'; })( );
+ /* Perf: each study runs ONLY while its canvas is on screen and the tab is
+    visible — the rAF chain fully stops otherwise — and draws are capped at
+    ~30fps (time step doubled, so on-screen speed is unchanged). */
+ var vis=false,rafId=null,lastDraw=0;
+ function shouldRun(){return vis&&!document.hidden}
+ function kick(){if(rafId===null&&shouldRun()){lastDraw=0;rafId=requestAnimationFrame(loop)}}
+ function loop(now){
+  rafId=requestAnimationFrame(loop);
+  if(!shouldRun()){cancelAnimationFrame(rafId);rafId=null;return;}
+  if(reduced){ if(!st.drawn){draw(ctx,st);st.drawn=true;} cancelAnimationFrame(rafId);rafId=null;return; }
+  if(cv.dataset.paused==='1')return;
+  if(now-lastDraw<33)return;
+  lastDraw=now;
+  st.t+=0.033; draw(ctx,st); if(st.bar)st.bar.style.width=((st.t*7)%100)+'%';
+ }
+ new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)kick();}).observe(cv);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+ kick();
  return st;
 }
 var INK='#FBEFD8',HONEY='#F2A93B',TERRA='#E0682F',DIM='#8A6A4A';
@@ -231,6 +263,8 @@ document.querySelectorAll('[data-expand]').forEach(function(btn){
 
 /* ---------- misc ---------- */
 (function(){ var items='PYTHON ✦ GO ✦ RUST ✦ C ✦ KOTLIN ✦ JAVASCRIPT ✦ LINUX ✦ ANDROID INTERNALS ✦ ADB / FASTBOOT ✦ SYSTEMD ✦ GITHUB ACTIONS ✦ TAILSCALE ✦ POSTGRES ✦ REDIS ✦ '; document.getElementById('marqueeTrack').textContent=items+items; })();
+/* Perf: marquee animation only runs while the strip is near the viewport */
+(function(){ var mq=document.querySelector('.marquee'),tr=document.getElementById('marqueeTrack'); if(!mq||!tr||reduced)return; tr.style.animationPlayState='paused'; new IntersectionObserver(function(es){tr.style.animationPlayState=es[0].isIntersecting?'':'paused';},{rootMargin:'120px'}).observe(mq); })();
 
 function countUp(el){var t=+el.dataset.count;if(reduced){el.textContent=t;return}var c=0,step=Math.max(1,Math.round(t/28));var iv=setInterval(function(){c+=step;if(c>=t){c=t;clearInterval(iv)}el.textContent=c},32)}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.target.hasAttribute('data-count'))countUp(e.target);e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
@@ -284,8 +318,8 @@ if(finePointer&&!reduced){
   el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='translate('+(x*26)+'px,'+(y*18)+'px)'});
   el.addEventListener('pointerleave',function(){el.style.transform=''});
  });
- var contact=document.getElementById('contact');
- contact.addEventListener('pointermove',function(e){var r=contact.getBoundingClientRect();contact.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');contact.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+ var contact=document.getElementById('contact'),glowQueued=false,glowX=0,glowY=0;
+ contact.addEventListener('pointermove',function(e){glowX=e.clientX;glowY=e.clientY;if(glowQueued)return;glowQueued=true;requestAnimationFrame(function(){glowQueued=false;var r=contact.getBoundingClientRect();contact.style.setProperty('--mx',((glowX-r.left)/r.width*100)+'%');contact.style.setProperty('--my',((glowY-r.top)/r.height*100)+'%')});});
 }
 
 /* contact form — honest mailto */

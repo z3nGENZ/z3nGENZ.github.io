@@ -13,10 +13,20 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2333200F'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23F2A93B' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E"/>
 <title>Keshav Kumar // Systems Developer Portfolio</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist@latest/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist-mono@latest/index.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist@5.2.5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/geist-mono@5.2.5/index.css">
+<noscript><style>
+.rv{opacity:1!important;transform:none!important}
+.knot-fallback{display:flex!important}
+.hero h1 .line>span{transform:none!important;animation:none!important}
+@media(max-width:900px){
+  .menu-btn{display:none!important}
+  .mobile-nav{display:block!important;position:static!important;height:auto!important;inset:auto!important;border-top:1px solid var(--line);background:var(--paper)}
+  .mobile-nav .mnav-head{display:none!important}
+  .mobile-nav .mnav-foot{display:none!important}
+}
+</style></noscript>
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +49,7 @@
 <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="mnav-head">
       <span class="logo-mark">KK<i style="font-style:normal;color:var(--terra)">.</i></span>
-      <span class="mono" style="font-size:.64rem;letter-spacing:.12em;color:var(--slate)">MENU</span>
+      <span class="mono" style="font-size:.7rem;letter-spacing:.12em;color:var(--slate)">MENU</span>
       <button type="button" class="mnav-close" id="menuClose" aria-label="Close menu">✕</button>
     </div>
     <nav aria-label="Mobile">
@@ -64,7 +74,7 @@
   <span class="coord" style="top:26px;left:34px" aria-hidden="true">660</span>
   <span class="coord" style="top:26px;right:30px" aria-hidden="true">230</span>
   <span class="coord" style="bottom:16px;left:34px" aria-hidden="true">8060</span>
-  <span class="coord" style="top:44%;left:26px" aria-hidden="true">51.5072° N</span>
+  <span class="coord" style="top:44%;left:26px" aria-hidden="true">25.6° N · 85.1° E</span>
   <span class="cross" style="top:19%;right:44%" aria-hidden="true"></span>
   <span class="cross" style="bottom:14%;left:38%" aria-hidden="true"></span>
   <div class="wrap hero-grid">
@@ -85,7 +95,7 @@
     </div>
     <div class="stage" id="stage">
       <canvas id="gl" tabindex="0" role="group" aria-label="Interactive torus knot. Drag to rotate, arrow keys to orbit, R to reset view."></canvas>
-      <div class="knot-fallback" id="knotFallback" aria-hidden="true"></div>
+      <div class="knot-fallback" id="knotFallback" aria-hidden="true"><svg viewBox="0 0 640 640" width="100%" style="max-width:520px;height:auto" role="img" aria-label="Static drawing of the torus knot"><circle cx="320" cy="320" r="298" fill="none" stroke="#E2CDA3"/><circle cx="320" cy="320" r="238" fill="none" stroke="#E2CDA3"/><g fill="none" stroke="#BC4B1D"><ellipse cx="320" cy="320" rx="215" ry="150" stroke-width="5" transform="rotate(20 320 320)"/><ellipse cx="320" cy="320" rx="215" ry="150" stroke-width="5" transform="rotate(80 320 320)"/><ellipse cx="320" cy="320" rx="215" ry="150" stroke-width="5" transform="rotate(140 320 320)"/></g><g fill="none" stroke="#F2A93B" stroke-width="1.6" opacity="0.8"><ellipse cx="320" cy="320" rx="215" ry="150" transform="rotate(50 320 320)"/><ellipse cx="320" cy="320" rx="215" ry="150" transform="rotate(110 320 320)"/><ellipse cx="320" cy="320" rx="215" ry="150" transform="rotate(170 320 320)"/></g></svg></div>
       <span class="fps-badge" id="fpsBadge">— FPS</span>
       <div class="hud-card status-card" aria-live="polite">
         <p class="k">Interactive experiment / 001</p>
@@ -125,7 +135,14 @@ knot.ship(); // 19 repos</pre>
       <div><p class="sec-num">02 / Selected work</p><h2>Six systems,<br><em>shipped.</em></h2></div>
       <p class="side">Not mockups — working software. Two are live products you can open right now, one runs in production, and the rest are open source on GitHub. Click any card’s “Case notes” for the full study.</p>
     </div>
-    <div class="proj-grid" id="projGrid"></div>
+    <div class="proj-grid" id="projGrid">
+      <article class="proj rv"><div class="proj-top"><span class="num">01 // SYSTEM</span><span class="status">Flagship build · Open source</span></div><h3>ANLR</h3><p class="full">ANLR — Android Native Linux Runtime</p><p class="desc">Debian 13 ARM64 running on stock Android — no root required for the core — with a hand-written terminal emulator. The hardest thing I have built, layer by layer.</p><ul class="feats"><li>Full Debian 13 ARM64 userland on a stock, unrooted phone</li><li>Rust core with a Kotlin app shell, bridged through hand-written C-JNI</li><li>Terminal emulator written from scratch — rendering, input, escapes</li><li>Proven daily on a rooted Moto G67 Power 5G test device</li></ul><p class="learned"><b>What it taught me:</b> How Android, the Linux kernel and a terminal actually meet — nothing teaches like building the bridge yourself.</p><div class="tags"><span class="tag">Rust</span><span class="tag">Kotlin</span><span class="tag">C-JNI</span><span class="tag">Debian 13 ARM64</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/Android-Native-Linux-Runtime" target="_blank" rel="noopener">View repo ↗ — github.com/z3nGENZ/Android-Native-Linux-Runtime</a><button class="detail-btn" data-detail="0">Case notes +</button></div></article>
+      <article class="proj rv"><div class="proj-top"><span class="num">02 // SYSTEM</span><span class="status">Working tool · Used on real phones</span></div><h3>DEVH DeviceLab</h3><p class="full">DEVH — DeviceLab Diagnostics</p><p class="desc">Android diagnostics over ADB/Fastboot: health, partitions, logs and hardware truth from a single Python tool. Built for the bench, used on real phones.</p><ul class="feats"><li>One Python tool for device health, partitions and logs</li><li>Reads what the phone reports — and flags what it hides</li><li>ADB for live diagnostics, Fastboot for the low-level work</li><li>The tool behind my Android automation service (Basic $20 and up)</li></ul><p class="learned"><b>What it taught me:</b> A phone lies politely through its settings app; ADB and Fastboot tell the truth.</p><div class="tags"><span class="tag">Python</span><span class="tag">ADB</span><span class="tag">Fastboot</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/devh-devicelab" target="_blank" rel="noopener">View repo ↗ — github.com/z3nGENZ/devh-devicelab</a><button class="detail-btn" data-detail="1">Case notes +</button></div></article>
+      <article class="proj rv"><div class="proj-top"><span class="num">03 // SYSTEM</span><span class="status">Daily driver · Single binary</span></div><h3>AndroLink</h3><p class="full">AndroLink — Device Control in Go</p><p class="desc">Control Android devices over ADB and SSH from Go — fast, single-binary, scriptable. The glue between rex and every phone on the desk.</p><ul class="feats"><li>One Go binary — no runtime, no dependencies to install</li><li>Drives devices over ADB locally and SSH remotely</li><li>Scriptable, so repetitive device work becomes one command</li><li>Connects rex to every phone on the bench</li></ul><p class="learned"><b>What it taught me:</b> Go earns its keep in tooling: fast to build, trivial to ship, easy to script around.</p><div class="tags"><span class="tag">Go</span><span class="tag">ADB</span><span class="tag">SSH</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/androlink" target="_blank" rel="noopener">View repo ↗ — github.com/z3nGENZ/androlink</a><button class="detail-btn" data-detail="2">Case notes +</button></div></article>
+      <article class="proj rv"><div class="proj-top"><span class="num">04 // SYSTEM</span><span class="status">Live product · lhi-cloud.vercel.app</span></div><h3>LHI Cloud</h3><p class="full">LHI Cloud — Hardware Intelligence SaaS</p><p class="desc">Linux Hardware Intelligence turned hosted SaaS: a ~45 KB agent reports CPU, RAM, storage, SMART and thermals. Live now, with rex as the reference machine.</p><ul class="feats"><li>~45 KB C11 agent — small enough to run anywhere, always on</li><li>CPU, RAM, storage, SMART health and thermals, plus hardware-change detection</li><li>Agents for Linux and Windows; dashboard live on Vercel</li><li>rex (Ryzen 7 · 12 cores · 14 GB RAM · 453 GB NVMe) is the labelled reference machine</li></ul><p class="learned"><b>What it taught me:</b> Hardware tells stories over time — monitoring is really about noticing the change, not the number.</p><div class="tags"><span class="tag">C11</span><span class="tag">Linux</span><span class="tag">Windows Agent</span><span class="tag">Vercel</span></div><div class="proj-foot"><a class="proj-link" href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">Visit live site ↗ — lhi-cloud.vercel.app</a><button class="detail-btn" data-detail="3">Case notes +</button></div></article>
+      <article class="proj rv"><div class="proj-top"><span class="num">05 // SYSTEM</span><span class="status">Live service · Taking briefs</span></div><h3>MuftWeb</h3><p class="full">MuftWeb — Free Websites for Startups</p><p class="desc">Free website studio for startups and entrepreneurs: ₹0 design, client-owned hosting, a 12-point policy agreed before work starts. Live and taking briefs.</p><ul class="feats"><li>₹0 design fee — the client brings hosting, I bring the design</li><li>12-point policy agreed in writing before any work starts</li><li>Every finished site joins my public showcase</li><li>Live on Vercel and open for startup briefs right now</li></ul><p class="learned"><b>What it taught me:</b> Free only works with clear rules — the policy page is the product as much as the design is.</p><div class="tags"><span class="tag">Web</span><span class="tag">Vercel</span><span class="tag">Policy-first</span></div><div class="proj-foot"><a class="proj-link" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Visit live site ↗ — muftweb.vercel.app</a><button class="detail-btn" data-detail="4">Case notes +</button></div></article>
+      <article class="proj rv"><div class="proj-top"><span class="num">06 // SYSTEM</span><span class="status">In production · Node service</span></div><h3>SRC BEAST API</h3><p class="full">SRC BEAST — Production API</p><p class="desc">The API layer under the stack — a production backend in Node with Postgres for durable data and Redis for fast paths. Not a demo: it runs live and serves real requests.</p><ul class="feats"><li>REST API in Node.js, structured for production traffic</li><li>Postgres for records, Redis for caching and hot data</li><li>Deployed and running — the backend the other tools can call</li><li>Kept observable and boring-in-a-good-way, on purpose</li></ul><p class="learned"><b>What it taught me:</b> Shipping is only half the job — keeping a service up, observable and boring-in-a-good-way is the other half.</p><div class="tags"><span class="tag">Node.js</span><span class="tag">Postgres</span><span class="tag">Redis</span><span class="tag">REST</span></div><div class="proj-foot"><a class="proj-link" href="https://github.com/z3nGENZ/src-beast-server" target="_blank" rel="noopener">View repo ↗ — github.com/z3nGENZ/src-beast-server</a><button class="detail-btn" data-detail="5">Case notes +</button></div></article>
+    </div>
   </div>
 </section>
 
@@ -141,7 +158,7 @@ knot.ship(); // 19 repos</pre>
       <div class="study-head"><span class="n">01</span><h3>Device grid.</h3><p class="d">A scan field like DEVH’s bench view — cells light up as the probe passes, the way partitions answer an ADB probe.</p><div class="bar" data-bar></div></div>
       <canvas id="art-grid" height="230" aria-label="Generative device grid study — decorative canvas"></canvas>
       <div class="study-foot">
-        <button class="pill-btn" data-expand="case-one">Explore this study +</button>
+        <button class="pill-btn" data-expand="case-one" aria-expanded="false" aria-controls="case-one">Explore this study +</button>
         <button class="pill-btn" data-pause="art-grid" aria-pressed="false">❚❚ Pause</button>
         <span class="hint">Pointer = probe · cells = partitions</span>
       </div>
@@ -155,7 +172,7 @@ knot.ship(); // 19 repos</pre>
       <div class="study-head"><span class="n">02</span><h3>Signal shift.</h3><p class="d">Telemetry bands sliding against each other — CPU, thermals and storage from LHI’s agent, drawn as shifting strata.</p><div class="bar" data-bar></div></div>
       <canvas id="art-shift" height="230" aria-label="Generative signal shift study — decorative canvas"></canvas>
       <div class="study-foot">
-        <button class="pill-btn" data-expand="case-two">Explore this study +</button>
+        <button class="pill-btn" data-expand="case-two" aria-expanded="false" aria-controls="case-two">Explore this study +</button>
         <button class="pill-btn" data-pause="art-shift" aria-pressed="false">❚❚ Pause</button>
         <span class="hint">Pointer height = load · bands = metrics</span>
       </div>
@@ -169,7 +186,7 @@ knot.ship(); // 19 repos</pre>
       <div class="study-head"><span class="n">03</span><h3>Kernel form.</h3><p class="d">A node field held together by links — modules in a kernel, devices on a bench, services in an API graph.</p><div class="bar" data-bar></div></div>
       <canvas id="art-form" height="230" aria-label="Generative kernel form study — decorative canvas"></canvas>
       <div class="study-foot">
-        <button class="pill-btn" data-expand="case-three">Explore this study +</button>
+        <button class="pill-btn" data-expand="case-three" aria-expanded="false" aria-controls="case-three">Explore this study +</button>
         <button class="pill-btn" data-pause="art-form" aria-pressed="false">❚❚ Pause</button>
         <span class="hint">Pointer = gravity well · nodes = modules</span>
       </div>
@@ -317,7 +334,7 @@ knot.ship(); // 19 repos</pre>
     <div class="magnet-wrap rv"><a class="btn primary" data-magnet href="mailto:z3nxyron@gmail.com?subject=Project%20enquiry">Start a conversation ↗</a></div>
     <div class="contact-grid" style="margin-top:30px">
       <aside class="contact-info rv">
-        <p class="k" style="font-family:'Geist Mono',monospace;font-size:.66rem;letter-spacing:.12em;color:var(--honey)">DIRECT</p>
+        <p class="k" style="font-family:'Geist Mono',monospace;font-size:.7rem;letter-spacing:.12em;color:var(--honey)">DIRECT</p>
         <div class="email-line">
           <a href="mailto:z3nxyron@gmail.com">z3nxyron@gmail.com</a>
           <button type="button" class="copy-btn" id="copyEmail">Copy email ↗</button>
@@ -382,6 +399,6 @@ knot.ship(); // 19 repos</pre>
   </div>
 </dialog>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

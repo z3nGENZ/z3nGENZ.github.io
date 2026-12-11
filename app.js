@@ -3,17 +3,18 @@ var finePointer=window.matchMedia('(pointer: fine)').matches;
 var coarse=window.matchMedia('(pointer: coarse)').matches;
 
 var PROJECTS=[
- {num:'01',name:'ANLR',full:'ANLR — Android Native Linux Runtime',status:'Flagship build · Open source',desc:'Debian 13 ARM64 running on stock Android — no root required for the core — with a hand-written terminal emulator. The hardest thing I have built, layer by layer.',feats:['Full Debian 13 ARM64 userland on a stock, unrooted phone','Rust core with a Kotlin app shell, bridged through hand-written C-JNI','Terminal emulator written from scratch — rendering, input, escapes','Proven daily on a rooted Moto G67 Power 5G test device'],learned:'How Android, the Linux kernel and a terminal actually meet — nothing teaches like building the bridge yourself.',tags:['Rust','Kotlin','C-JNI','Debian 13 ARM64'],link:null,linkLabel:null,specs:[['Form','Runtime + Android app'],['Surface','Hand-written terminal'],['Interaction','Full shell, real packages']]},
- {num:'02',name:'DEVH DeviceLab',full:'DEVH — DeviceLab Diagnostics',status:'Working tool · Used on real phones',desc:'Android diagnostics over ADB/Fastboot: health, partitions, logs and hardware truth from a single Python tool. Built for the bench, used on real phones.',feats:['One Python tool for device health, partitions and logs','Reads what the phone reports — and flags what it hides','ADB for live diagnostics, Fastboot for the low-level work','The tool behind my Android automation service (Basic $20 and up)'],learned:'A phone lies politely through its settings app; ADB and Fastboot tell the truth.',tags:['Python','ADB','Fastboot'],link:null,linkLabel:null,specs:[['Form','CLI diagnostics suite'],['Surface','ADB + Fastboot reads'],['Interaction','One command, full report']]},
- {num:'03',name:'AndroLink',full:'AndroLink — Device Control in Go',status:'Daily driver · Single binary',desc:'Control Android devices over ADB and SSH from Go — fast, single-binary, scriptable. The glue between rex and every phone on the desk.',feats:['One Go binary — no runtime, no dependencies to install','Drives devices over ADB locally and SSH remotely','Scriptable, so repetitive device work becomes one command','Connects rex to every phone on the bench'],learned:'Go earns its keep in tooling: fast to build, trivial to ship, easy to script around.',tags:['Go','ADB','SSH'],link:null,linkLabel:null,specs:[['Form','Single Go binary'],['Surface','ADB + SSH channels'],['Interaction','Scriptable commands']]},
+ {num:'01',name:'ANLR',full:'ANLR — Android Native Linux Runtime',status:'Flagship build · Open source',desc:'Debian 13 ARM64 running on stock Android — no root required for the core — with a hand-written terminal emulator. The hardest thing I have built, layer by layer.',feats:['Full Debian 13 ARM64 userland on a stock, unrooted phone','Rust core with a Kotlin app shell, bridged through hand-written C-JNI','Terminal emulator written from scratch — rendering, input, escapes','Proven daily on a rooted Moto G67 Power 5G test device'],learned:'How Android, the Linux kernel and a terminal actually meet — nothing teaches like building the bridge yourself.',tags:['Rust','Kotlin','C-JNI','Debian 13 ARM64'],link:'https://github.com/z3nGENZ/Android-Native-Linux-Runtime',linkLabel:'View repo',specs:[['Form','Runtime + Android app'],['Surface','Hand-written terminal'],['Interaction','Full shell, real packages']]},
+ {num:'02',name:'DEVH DeviceLab',full:'DEVH — DeviceLab Diagnostics',status:'Working tool · Used on real phones',desc:'Android diagnostics over ADB/Fastboot: health, partitions, logs and hardware truth from a single Python tool. Built for the bench, used on real phones.',feats:['One Python tool for device health, partitions and logs','Reads what the phone reports — and flags what it hides','ADB for live diagnostics, Fastboot for the low-level work','The tool behind my Android automation service (Basic $20 and up)'],learned:'A phone lies politely through its settings app; ADB and Fastboot tell the truth.',tags:['Python','ADB','Fastboot'],link:'https://github.com/z3nGENZ/devh-devicelab',linkLabel:'View repo',specs:[['Form','CLI diagnostics suite'],['Surface','ADB + Fastboot reads'],['Interaction','One command, full report']]},
+ {num:'03',name:'AndroLink',full:'AndroLink — Device Control in Go',status:'Daily driver · Single binary',desc:'Control Android devices over ADB and SSH from Go — fast, single-binary, scriptable. The glue between rex and every phone on the desk.',feats:['One Go binary — no runtime, no dependencies to install','Drives devices over ADB locally and SSH remotely','Scriptable, so repetitive device work becomes one command','Connects rex to every phone on the bench'],learned:'Go earns its keep in tooling: fast to build, trivial to ship, easy to script around.',tags:['Go','ADB','SSH'],link:'https://github.com/z3nGENZ/androlink',linkLabel:'View repo',specs:[['Form','Single Go binary'],['Surface','ADB + SSH channels'],['Interaction','Scriptable commands']]},
  {num:'04',name:'LHI Cloud',full:'LHI Cloud — Hardware Intelligence SaaS',status:'Live product · lhi-cloud.vercel.app',desc:'Linux Hardware Intelligence turned hosted SaaS: a ~45 KB agent reports CPU, RAM, storage, SMART and thermals. Live now, with rex as the reference machine.',feats:['~45 KB C11 agent — small enough to run anywhere, always on','CPU, RAM, storage, SMART health and thermals, plus hardware-change detection','Agents for Linux and Windows; dashboard live on Vercel','rex (Ryzen 7 · 12 cores · 14 GB RAM · 453 GB NVMe) is the labelled reference machine'],learned:'Hardware tells stories over time — monitoring is really about noticing the change, not the number.',tags:['C11','Linux','Windows Agent','Vercel'],link:'https://lhi-cloud.vercel.app',linkLabel:'Visit live site',specs:[['Form','Hosted SaaS + agent'],['Surface','~45 KB C11 binary'],['Interaction','Live dashboard']]},
  {num:'05',name:'MuftWeb',full:'MuftWeb — Free Websites for Startups',status:'Live service · Taking briefs',desc:'Free website studio for startups and entrepreneurs: ₹0 design, client-owned hosting, a 12-point policy agreed before work starts. Live and taking briefs.',feats:['₹0 design fee — the client brings hosting, I bring the design','12-point policy agreed in writing before any work starts','Every finished site joins my public showcase','Live on Vercel and open for startup briefs right now'],learned:'Free only works with clear rules — the policy page is the product as much as the design is.',tags:['Web','Vercel','Policy-first'],link:'https://muftweb.vercel.app',linkLabel:'Visit live site',specs:[['Form','Studio + apply flow'],['Surface','₹0 design, client hosting'],['Interaction','Policy-first brief']]},
- {num:'06',name:'SRC BEAST API',full:'SRC BEAST — Production API',status:'In production · Node service',desc:'The API layer under the stack — a production backend in Node with Postgres for durable data and Redis for fast paths. Not a demo: it runs live and serves real requests.',feats:['REST API in Node.js, structured for production traffic','Postgres for records, Redis for caching and hot data','Deployed and running — the backend the other tools can call','Kept observable and boring-in-a-good-way, on purpose'],learned:'Shipping is only half the job — keeping a service up, observable and boring-in-a-good-way is the other half.',tags:['Node.js','Postgres','Redis','REST'],link:null,linkLabel:null,specs:[['Form','Production REST API'],['Surface','Node + Postgres + Redis'],['Interaction','Live traffic, real requests']]}
+ {num:'06',name:'SRC BEAST API',full:'SRC BEAST — Production API',status:'In production · Node service',desc:'The API layer under the stack — a production backend in Node with Postgres for durable data and Redis for fast paths. Not a demo: it runs live and serves real requests.',feats:['REST API in Node.js, structured for production traffic','Postgres for records, Redis for caching and hot data','Deployed and running — the backend the other tools can call','Kept observable and boring-in-a-good-way, on purpose'],learned:'Shipping is only half the job — keeping a service up, observable and boring-in-a-good-way is the other half.',tags:['Node.js','Postgres','Redis','REST'],link:'https://github.com/z3nGENZ/src-beast-server',linkLabel:'View repo',specs:[['Form','Production REST API'],['Surface','Node + Postgres + Redis'],['Interaction','Live traffic, real requests']]}
 ];
 
 /* project cards */
 (function(){
  var grid=document.getElementById('projGrid');
+ if(grid.querySelector('.proj'))return; /* static cards already in markup (also the no-JS fallback) */
  PROJECTS.forEach(function(p,i){
   var a=document.createElement('article');a.className='proj rv';
   a.innerHTML='<div class="proj-top"><span class="num">'+p.num+' // SYSTEM</span><span class="status">'+p.status+'</span></div><h3>'+p.name+'</h3><p class="full">'+p.full+'</p><p class="desc">'+p.desc+'</p><ul class="feats">'+p.feats.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><p class="learned"><b>What it taught me:</b> '+p.learned+'</p><div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div><div class="proj-foot">'+(p.link?'<a class="proj-link" href="'+p.link+'" target="_blank" rel="noopener">'+p.linkLabel+' ↗ — '+p.link.replace('https://','')+'</a>':'<a class="proj-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">On GitHub ↗</a>')+'<button class="detail-btn" data-detail="'+i+'">Case notes +</button></div>';
@@ -74,12 +75,22 @@ window.__knotSuspend=function(v){knotState.suspended=v;};
  var statusEl=document.getElementById('statusText'),fpsEl=document.getElementById('fpsBadge');
  function showFallback(msg){ fallback.classList.add('show'); canvas.style.display='none'; statusEl.innerHTML=msg||'Static preview // <b>stat: idle</b>'; fpsEl.textContent='— FPS'; }
  if(reduced){ showFallback(); return; }
+ fallback.classList.add('show'); /* static fallback first — replaced by WebGL once Three.js lazy-loads */
  var started=false,renderer,scene,camera,group,az=0.7,pol=1.05,tAz=0.7,tPol=1.05,panX=0,panY=0,tPanX=0,tPanY=0,dragging=false,shiftDrag=false,px=0,py=0,paused=false,visible=true,frames=0,fpsT=performance.now(),resScale=1,slowTime=0,lastT=performance.now();
  var btnPause=document.getElementById('btnPause3d'),btnLaunch=document.getElementById('btnLaunch3d');
  function setStatus(){ statusEl.innerHTML=paused?'System paused // <b>stat: idle</b>':'System online // <b>stat: active</b>'; }
+ var threeLoading=false;
+ function loadThree(){
+  if(threeLoading||typeof THREE!=='undefined')return;
+  threeLoading=true;
+  var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js'; s.async=true;
+  s.onload=function(){ init(); };
+  s.onerror=function(){ showFallback(); };
+  document.head.appendChild(s);
+ }
  function init(){
   if(started)return;
-  if(typeof THREE==='undefined'){showFallback();return}
+  if(typeof THREE==='undefined'){ loadThree(); return; }
   try{
    renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
    renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
@@ -101,6 +112,7 @@ window.__knotSuspend=function(v){knotState.suspended=v;};
    function ring(rx,ry,tilt){var ep=[];for(var j=0;j<=90;j++){var a=j/90*Math.PI*2;ep.push(new THREE.Vector3(Math.cos(a)*rx,Math.sin(a)*ry,0));}var g=new THREE.BufferGeometry().setFromPoints(ep);var l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xC2511F,transparent:true,opacity:0.28}));l.rotation.x=tilt;return l;}
    group.add(ring(2.9,2.9,1.1)); group.add(ring(3.3,2.4,1.35));
    started=true;
+   fallback.classList.remove('show'); canvas.style.display='';
    function fit(){var w=canvas.clientWidth||600,h=canvas.clientHeight||480;renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5)*resScale);camera.aspect=w/h;var d=3.6/Math.sin(Math.min(0.314,Math.atan(Math.tan(0.314)*camera.aspect)));camera.userData.dist=Math.max(6.4,d);camera.updateProjectionMatrix();}
    window.addEventListener('resize',fit); fit();
    canvas.addEventListener('pointerdown',function(e){dragging=true;shiftDrag=e.shiftKey;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);});
@@ -137,8 +149,12 @@ window.__knotSuspend=function(v){knotState.suspended=v;};
   else if(e.key==='r'||e.key==='R'||e.key==='Home'){tAz=0.7;tPol=1.05;tPanX=0;tPanY=0;}
  });
  if(coarse){ btnLaunch.style.display=''; btnLaunch.addEventListener('click',function(){ btnLaunch.style.display='none'; init(); }); }
- else if('requestIdleCallback' in window){ requestIdleCallback(function(){init()},{timeout:2000}); }
- else{ setTimeout(init,700); }
+ else{
+  var nearIO=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ nearIO.disconnect(); init(); } },{rootMargin:'500px'});
+  nearIO.observe(canvas);
+  if('requestIdleCallback' in window){ requestIdleCallback(function(){init()},{timeout:3000}); }
+  else{ setTimeout(init,1200); }
+ }
 })();
 
 /* ---------- canvas studies ---------- */
@@ -209,7 +225,7 @@ document.querySelectorAll('[data-pause]').forEach(function(btn){
 document.querySelectorAll('[data-expand]').forEach(function(btn){
  btn.addEventListener('click',function(){
   var el=document.getElementById(btn.getAttribute('data-expand')); var open=el.classList.toggle('open');
-  btn.textContent=open?'Close study −':'Explore this study +'; btn.classList.toggle('on',open);
+  btn.textContent=open?'Close study −':'Explore this study +'; btn.classList.toggle('on',open); btn.setAttribute('aria-expanded',open?'true':'false');
  });
 });
 
@@ -244,6 +260,15 @@ mb.addEventListener('click',function(){mn.classList.contains('open')?closeMenu(f
 if(mc)mc.addEventListener('click',function(){closeMenu(true)});
 mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){closeMenu(false)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open'))closeMenu(true)});
+/* focus trap — Tab cycles inside the open menu, never behind it */
+mn.addEventListener('keydown',function(e){
+ if(e.key!=='Tab'||!mn.classList.contains('open'))return;
+ var f=Array.prototype.slice.call(mn.querySelectorAll('a[href],button')).filter(function(el){return !el.disabled&&el.getClientRects().length>0});
+ if(!f.length)return;
+ var first=f[0],last=f[f.length-1],inside=mn.contains(document.activeElement);
+ if(e.shiftKey){ if(document.activeElement===first||!inside){last.focus();e.preventDefault();} }
+ else if(document.activeElement===last||!inside){ first.focus(); e.preventDefault(); }
+});
 
 /* copy email */
 document.getElementById('copyEmail').addEventListener('click',function(){
@@ -266,7 +291,7 @@ if(finePointer&&!reduced){
 /* contact form — honest mailto */
 function setValidity(input,wrapId,bad){
  var w=document.getElementById(wrapId); w.classList.toggle('invalid',bad); input.setAttribute('aria-invalid',bad?'true':'false');
- if(bad){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')} return !bad;
+ return !bad;
 }
 function fieldBad(id,v){ return id==='fName'?v.length<2:id==='fEmail'?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v):v.length<12; }
 [['fName','fwName'],['fEmail','fwEmail'],['fMsg','fwMsg']].forEach(function(pair){

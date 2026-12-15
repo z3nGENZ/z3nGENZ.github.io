@@ -23,7 +23,7 @@ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
   es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
 },{threshold:.12}):null;
-$$(".rv").forEach(function(el){if(io&&!reduced)io.observe(el);else el.classList.add("in");});
+var motions=["clip","slide","scale"];$$(".rv").forEach(function(el,i){el.dataset.motion=motions[i%3];if(io&&!reduced)io.observe(el);else el.classList.add("in");});
 
 /* mobile menu */
 var mnav=$("#mobileNav"),menuBtn=$("#menuBtn");
@@ -103,16 +103,16 @@ var ICONS={
  copy:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
 };
 var CARDS=[
- {id:"c1",icon:"terminal",clean:"ANLR",messy:"linux on phone??",meta:"Debian 13 · stock Android",tag:"Working",col:0,row:0,mx:4,my:16,rot:-7},
+ {id:"c1",icon:"terminal",clean:"ANLR",messy:"linux on phone??",meta:"Debian 13, stock Android",tag:"Working",col:0,row:0,mx:4,my:16,rot:-7},
  {id:"c2",icon:"copy",clean:"ANLR (again)",messy:"rewrite terminal…",meta:"duplicate note",tag:"Duplicate",col:0,row:0,mx:26,my:6,rot:6,dup:true,into:"c1"},
- {id:"c3",icon:"server",clean:"LHI Cloud",messy:"cpu temp script",meta:"C11 agent · live",tag:"Live",col:0,row:1,mx:58,my:12,rot:5},
- {id:"c4",icon:"activity",clean:"rex, monitored",messy:"is rex ok?",meta:"Ryzen 7 · snapshot",tag:"Snapshot",col:0,row:2,mx:12,my:64,rot:-5},
+ {id:"c3",icon:"server",clean:"LHI Cloud",messy:"cpu temp script",meta:"C11 agent, live",tag:"Live",col:0,row:1,mx:58,my:12,rot:5},
+ {id:"c4",icon:"activity",clean:"rex, monitored",messy:"is rex ok?",meta:"Ryzen 7, snapshot",tag:"Snapshot",col:0,row:2,mx:12,my:64,rot:-5},
  {id:"c5",icon:"copy",clean:"DEVH (again)",messy:"scan it again",meta:"duplicate note",tag:"Duplicate",col:1,row:0,mx:70,my:58,rot:-8,dup:true,into:"c6"},
- {id:"c6",icon:"phone",clean:"DEVH DeviceLab",messy:"settings not enough",meta:"Python · ADB · Fastboot",tag:"Real devices",col:1,row:0,mx:38,my:34,rot:4},
- {id:"c7",icon:"link",clean:"AndroLink",messy:"same task again!",meta:"Go · ADB + SSH",tag:"Daily use",col:1,row:1,mx:6,my:38,rot:7},
+ {id:"c6",icon:"phone",clean:"DEVH DeviceLab",messy:"settings not enough",meta:"Python, ADB, Fastboot",tag:"Real devices",col:1,row:0,mx:38,my:34,rot:4},
+ {id:"c7",icon:"link",clean:"AndroLink",messy:"same task again!",meta:"Go, ADB + SSH",tag:"Daily use",col:1,row:1,mx:6,my:38,rot:7},
  {id:"c8",icon:"copy",clean:"MuftWeb (again)",messy:"one more test",meta:"duplicate note",tag:"Duplicate",col:2,row:0,mx:44,my:70,rot:5,dup:true,into:"c9"},
- {id:"c9",icon:"globe",clean:"MuftWeb",messy:"free sites idea",meta:"₹0 design · taking briefs",tag:"Live",col:2,row:0,mx:74,my:30,rot:-6},
- {id:"c10",icon:"server",clean:"SRC BEAST API",messy:"backend, no UI",meta:"Node · Postgres · Redis",tag:"Production",col:2,row:1,mx:30,my:78,rot:-4},
+ {id:"c9",icon:"globe",clean:"MuftWeb",messy:"free sites idea",meta:"₹0 design, taking briefs",tag:"Live",col:2,row:0,mx:74,my:30,rot:-6},
+ {id:"c10",icon:"server",clean:"SRC BEAST API",messy:"backend, no UI",meta:"Node, Postgres, Redis",tag:"Production",col:2,row:1,mx:30,my:78,rot:-4},
  {id:"c11",icon:"terminal",clean:"Kernel internals",messy:"boot images??",meta:"Android underneath",tag:"Learning",col:1,row:2,mx:62,my:82,rot:6},
  {id:"c12",icon:"globe",clean:"This portfolio",messy:"make it mine",meta:"Field notes, honestly",tag:"You are here",col:2,row:2,mx:80,my:66,rot:-7}
 ];
@@ -143,7 +143,7 @@ function renderBoard(p){
     el.style.pointerEvents=op<0.1?"none":"auto";
     var clean=p>=0.52;
     el.querySelector(".ct").textContent=clean?card.clean:card.messy;
-    el.querySelector(".m").textContent=clean?card.meta:"loose end · unsorted";
+    el.querySelector(".m").textContent=clean?card.meta:"loose end, unsorted";
     el.querySelector(".tag").textContent=clean?card.tag:"Messy";
   });
   var merged=Math.round(1204*easeOutCubic(clamp((p-0.15)/0.85,0,1)));
@@ -279,7 +279,7 @@ $("#bookForm").addEventListener("submit",function(e){
   err.textContent="";
   $("#formFields").style.display="none";
   var conf=$("#bookingConfirm");conf.classList.add("show");
-  $("#confirmTitle").textContent=picked.day+" · "+picked.time+" IST";
+  $("#confirmTitle").textContent=picked.day+", "+picked.time+" IST";
   $("#confirmText").textContent="Slot held for a 20-minute chat about: "+picked.topic+". Tap below and your mail app opens with it all written — send it and I'll reply within 24 hours.";
   var subject=encodeURIComponent("20-min chat — "+picked.topic+" ("+picked.day+" "+picked.time+" IST)");
   var body=encodeURIComponent("Hey Keshav,\n\nI'd like to discuss: "+picked.topic+"\nPreferred slot: "+picked.day+" at "+picked.time+" IST\nMy email: "+email+"\n\nWhat I'm building / what's not working:\n");
@@ -342,7 +342,7 @@ function tickClock(){
   }catch(e){$("#liveClock").textContent="IST (UTC+5:30)";}
 }
 tickClock();setInterval(tickClock,30000);
-var items=["ANLR — Debian 13 on stock Android","DEVH — diagnostics on real devices","AndroLink — one Go binary, ADB + SSH","LHI Cloud — live, agent downloadable","MuftWeb — ₹0 design, taking briefs","SRC BEAST — in production","rex — Ryzen 7 · 12 cores · up","Open to freelance + internships"];
+var items=["ANLR — Debian 13 on stock Android","DEVH — diagnostics on real devices","AndroLink — one Go binary, ADB + SSH","LHI Cloud — live, agent downloadable","MuftWeb — ₹0 design, taking briefs","SRC BEAST — in production","rex — Ryzen 7, 12 cores, up","Open to freelance + internships"];
 var track=$("#tickerTrack");
 var html=items.map(function(s){return "<span>"+s+"</span>";}).join("");
 track.innerHTML=html+html;
@@ -416,7 +416,7 @@ if(!reduced){
       if(frame>=total){clearInterval(iv);el.textContent=final;}
     },34);
   }
-  document.querySelectorAll(".bento-body h3, .fig").forEach(function(el){
+  document.querySelectorAll(".bento-body h3").forEach(function(el){
     el.classList.add("scramble");once(el,scramble);
   });
   // typewriter About terminal heading
@@ -429,21 +429,6 @@ if(!reduced){
       var iv=setInterval(function(){e.textContent=text.slice(0,++i);if(i>=text.length){clearInterval(iv);setTimeout(function(){e.classList.remove("typing");},900);}},42);
     });
   });
-  // split flap hero eyebrow
-  document.querySelectorAll(".split-flap").forEach(function(el){
-    var words=(el.dataset.words||"Linux").split(",");
-    if(reducedMotion||words.length<2)return;
-    var wi=0;
-    function show(word){
-      el.innerHTML="";
-      word.split("").forEach(function(ch,i){
-        var sp=document.createElement("span");sp.className="flap-char";sp.textContent=ch;
-        sp.style.animationDelay=(i*45)+"ms";el.appendChild(sp);
-      });
-    }
-    show(words[0]);
-    setInterval(function(){wi=(wi+1)%words.length;show(words[wi]);},2600);
-  });
 })();
 
 
@@ -455,21 +440,6 @@ if(!reduced){
     var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.disconnect();cb(el);}});},{threshold:.25});
     o.observe(el);
   }
-  // Decrypted Text mono label
-  var glyphs="!<>-_\\/[]{}=+*^?#01";
-  document.querySelectorAll(".decrypted").forEach(function(el){
-    var final=el.textContent;
-    if(reducedMotion)return;
-    once(el,function(){
-      var frame=0,total=26;
-      var iv=setInterval(function(){
-        frame++;var reveal=Math.floor(final.length*frame/total),out=final.slice(0,reveal);
-        for(var i=reveal;i<final.length;i++)out+=final[i]===" "?" ":glyphs[Math.floor(Math.random()*glyphs.length)];
-        el.textContent=out;
-        if(frame>=total){clearInterval(iv);el.textContent=final;}
-      },36);
-    });
-  });
   // Scroll Reveal About paragraph
   document.querySelectorAll(".scroll-reveal").forEach(function(el){
     if(reducedMotion){el.classList.add("in");return;}

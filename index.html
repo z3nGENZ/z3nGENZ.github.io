@@ -4,69 +4,67 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light"/>
-<meta name="theme-color" content="#F3EBDD"/>
+<meta name="theme-color" content="#EEF0EC"/>
 <meta name="description" content="Hey, I'm Keshav — a student developer from Bihar. Linux, Android, system tools and web development. Six real projects, 19 public repositories, 2 live products."/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Keshav Kumar — Hey, I'm Keshav."/>
 <meta property="og:description" content="Debian inside Android, device diagnostics, hardware monitoring, websites for startups and APIs that stay up."/>
 <title>Keshav Kumar — Hey, I'm Keshav.</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F3EBDD'/%3E%3Cpath d='M4 13c4-4 8-4 12 0s8 4 12 0' fill='none' stroke='%231F3D2B' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M4 21c4-4 8-4 12 0s8 4 12 0' fill='none' stroke='%23E8B27A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23EEF0EC'/%3E%3Cpath d='M4 13c4-4 8-4 12 0s8 4 12 0' fill='none' stroke='%23171C19' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M4 21c4-4 8-4 12 0s8 4 12 0' fill='none' stroke='%232B50E0' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div id="scrollProgress" aria-hidden="true"></div>
 <svg class="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><span class="dot"></span><span id="toastText">Email copied</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText">Email copied</span></div>
 
 <!-- ================= HERO ================= -->
 <div class="hero-frame">
 <header class="hero" id="top">
   <div class="hero-bg" id="heroBg"></div>
   <svg class="hero-hills" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 210 Q 260 90 520 190 T 1040 170 T 1440 220 V520 H0 Z" fill="#CBD8C2" opacity=".75"/>
-    <path d="M0 300 Q 300 190 620 290 T 1440 300 V520 H0 Z" fill="#A9BE9E" opacity=".8"/>
-    <path d="M0 400 Q 360 300 720 390 T 1440 400 V520 H0 Z" fill="#7E9A78"/>
-    <g fill="#1F3D2B" opacity=".55">
+    <path d="M0 210 Q 260 90 520 190 T 1040 170 T 1440 220 V520 H0 Z" fill="#C9D4CC" opacity=".75"/>
+    <path d="M0 300 Q 300 190 620 290 T 1440 300 V520 H0 Z" fill="#9DB3A6" opacity=".8"/>
+    <path d="M0 400 Q 360 300 720 390 T 1440 400 V520 H0 Z" fill="#5E7A6A"/>
+    <g fill="#171C19" opacity=".55">
       <path d="M120 330 l14-42 14 42z"/><path d="M170 345 l11-34 11 34z"/><path d="M1240 320 l14-44 14 44z"/><path d="M1295 338 l11-34 11 34z"/><path d="M330 380 l12-36 12 36z"/><path d="M1080 385 l12-36 12 36z"/>
     </g>
-    <g fill="#F6EEDB" opacity=".8"><circle cx="210" cy="120" r="3"/><circle cx="1180" cy="95" r="3"/><circle cx="980" cy="150" r="2.4"/><circle cx="430" cy="90" r="2.4"/></g>
+    <g fill="#F7F8F5" opacity=".8"><circle cx="210" cy="120" r="3"/><circle cx="1180" cy="95" r="3"/><circle cx="980" cy="150" r="2.4"/><circle cx="430" cy="90" r="2.4"/></g>
   </svg>
   <svg class="river-svg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path id="riverPath" d="M300 -10 C 240 90, 380 150, 315 240 C 255 325, 360 380, 300 530" fill="none" stroke="#F0C287" stroke-width="26" stroke-linecap="round" opacity=".45"/>
-    <path d="M300 -10 C 240 90, 380 150, 315 240 C 255 325, 360 380, 300 530" fill="none" stroke="#E8B27A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/>
-    <g id="riverDots" fill="#F0C287" stroke="#1F3D2B" stroke-width="1.4"></g>
+    <path id="riverPath" d="M300 -10 C 240 90, 380 150, 315 240 C 255 325, 360 380, 300 530" fill="none" stroke="#C8F169" stroke-width="26" stroke-linecap="round" opacity=".45"/>
+    <path d="M300 -10 C 240 90, 380 150, 315 240 C 255 325, 360 380, 300 530" fill="none" stroke="#2B50E0" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/>
+    <g id="riverDots" fill="#C8F169" stroke="#171C19" stroke-width="1.4"></g>
   </svg>
   <canvas id="dotGrid" aria-hidden="true"></canvas>
   <canvas id="fogCanvas" data-testid="hero-fog-canvas" aria-hidden="true"></canvas>
 
   <div class="navbar">
     <a class="logo" href="#top" aria-label="Keshav Kumar — home">
-      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 12c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#1F3D2B" stroke-width="2.8" stroke-linecap="round"/><path d="M3 22c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#E8B27A" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 12c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#171C19" stroke-width="2.8" stroke-linecap="round"/><path d="M3 22c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#2B50E0" stroke-width="2.8" stroke-linecap="round"/></svg>
       Keshav.
     </a>
     <nav class="main" aria-label="Primary">
       <a href="#clarity">Projects</a><a href="#services">Work</a><a href="#process">Journey</a><a href="#work">Field notes</a><a href="#pricing">Services</a>
     </nav>
-    <a class="pill-btn nav-cta" href="#book">Let's talk <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+    <a class="pill-btn nav-cta" href="#book">Let's talk</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 
   <div class="hero-copy">
-    <span class="eyebrow"><i></i><span class="split-flap" data-words="Linux,Android,Systems" aria-label="Linux, Android, Systems"><span aria-hidden="true">Linux</span></span><span aria-hidden="true"> · Android · Systems</span></span>
+    </span><span aria-hidden="true">, Android, Systems</span></span>
     <h1 class="hero-display mask-rise blur-text" style="margin-top:22px"><span class="mask-inner">Hey, I'm <span class="gradient-flow">Keshav</span>.</span></h1>
-    <p class="sub">I'm from Bihar, and most of my time goes between school, coding and figuring out how things actually work — what happens <em class="font-editorial marker">behind the screen.</em></p>
+    <p class="sub">I'm from Bihar, and most of my time goes between school, coding and figuring out how things actually work — what happens <em class="marker">behind the screen.</span></p>
     <div class="hero-ctas">
-      <a class="pill-btn" href="#book">Let's talk <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
-      <a class="pill-btn ghost" href="#services">See how it works <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+      <a class="pill-btn" href="#book">Let's talk</a>
+      <a class="pill-btn ghost" href="#services">See how it works</a>
     </div>
-    <p class="mono-label decrypted" aria-label="~/linux, android, systems">~/linux · android · systems</p>
-    <p class="hero-meta-line">19 public repositories · 6 main projects · 2 live products</p>
-  </div>
+          </div>
 
   <aside class="tele left" aria-label="Public repositories">
     <div class="k"><span>Public repos</span><span>GitHub</span></div>
@@ -77,18 +75,18 @@
   </aside>
 
   <aside class="tele right" aria-label="Live products">
-    <div class="k"><span>Live products</span><span>● Up</span></div>
+    <div class="k"><span>Live products</span></div>
     <div class="big"><span class="countup" data-target="2">2</span> live</div>
-    <svg class="spark" viewBox="0 0 200 52" preserveAspectRatio="none" aria-hidden="true"><path d="M2 44 L34 38 L66 40 L98 26 L130 28 L162 14 L198 6" fill="none" stroke="#F0C287" stroke-width="2.6" stroke-linecap="round"/><path d="M2 44 L34 38 L66 40 L98 26 L130 28 L162 14 L198 6 V52 H2 Z" fill="rgba(240,194,135,.18)"/></svg>
-    <div class="tele-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>LHI Cloud → live</div>
-    <div class="tele-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>MuftWeb → taking briefs</div>
+    <svg class="spark" viewBox="0 0 200 52" preserveAspectRatio="none" aria-hidden="true"><path d="M2 44 L34 38 L66 40 L98 26 L130 28 L162 14 L198 6" fill="none" stroke="#C8F169" stroke-width="2.6" stroke-linecap="round"/><path d="M2 44 L34 38 L66 40 L98 26 L130 28 L162 14 L198 6 V52 H2 Z" fill="rgba(200,241,105,.18)"/></svg>
+    <div class="tele-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>LHI Cloud is live</div>
+    <div class="tele-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>MuftWeb is taking briefs</div>
   </aside>
 </header>
 </div>
 
 <div class="mnav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mnav-head">
-    <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 12c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#1F3D2B" stroke-width="2.8" stroke-linecap="round"/><path d="M3 22c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#E8B27A" stroke-width="2.8" stroke-linecap="round"/></svg>Keshav.</a>
+    <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 12c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#171C19" stroke-width="2.8" stroke-linecap="round"/><path d="M3 22c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#2B50E0" stroke-width="2.8" stroke-linecap="round"/></svg>Keshav.</a>
     <button class="menu-btn" id="menuClose" aria-label="Close menu" style="display:grid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav aria-label="Mobile">
@@ -99,7 +97,7 @@
     <a href="#pricing">Services <span>05</span></a>
     <a href="#book">Let's talk <span>06</span></a>
   </nav>
-  <a class="pill-btn" href="mailto:z3nxyron@gmail.com" style="margin-top:26px;justify-content:space-between">z3nxyron@gmail.com <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+  <a class="pill-btn" href="mailto:z3nxyron@gmail.com" style="margin-top:26px;justify-content:space-between">z3nxyron@gmail.com</a>
 </div>
 
 <main id="main-content">
@@ -107,12 +105,12 @@
 <div class="wrap trust" aria-label="Tools I work with">
   <p>Built with, every week</p>
   <div class="trust-row">
-    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg>RUST</span>
-    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>GO</span>
-    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>PYTHON</span>
-    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>KOTLIN</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Rust</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Go</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Python</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>Kotlin</span>
     <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>C / JNI</span>
-    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>LINUX</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Linux</span>
   </div>
 </div>
 
@@ -120,8 +118,7 @@
 <section class="sec" id="clarity" style="padding-top:56px">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow"><i></i>Chaos to clarity</span>
-      <h2 class="section-heading">Watch scattered ideas straighten into systems.</h2>
+            <h2 class="section-heading">Watch scattered ideas straighten into systems.</h2>
       <p>Most of my projects started because I needed something, couldn't find exactly what I wanted, or simply wanted to understand how it worked. Scroll — the mess sorts itself into three columns.</p>
     </div>
     <div class="board-tools">
@@ -134,12 +131,12 @@
     </div>
     <div class="board" id="clarityBoard" data-testid="clarity-board" aria-label="Project board: ideas sorting into Systems, Tools and Web columns">
       <div class="col-heads" aria-hidden="true">
-        <div>Column 01<b>Systems</b></div>
-        <div>Column 02<b>Tools</b></div>
-        <div>Column 03<b>Web &amp; APIs</b></div>
+        <div><b>Systems</b></div>
+        <div><b>Tools</b></div>
+        <div><b>Web &amp; APIs</b></div>
       </div>
     </div>
-    <p style="margin-top:16px;color:var(--ink-soft);font-size:.92rem" class="rv">Six main projects, three columns. The duplicate sticky notes — <em class="font-editorial">“try again”, “rewrite this”, “one more test”</em> — merge into the real thing.</p>
+    <p style="margin-top:16px;color:var(--ink-soft);font-size:.92rem" class="rv">Six main projects, three columns. The duplicate sticky notes — <em >“try again”, “rewrite this”, “one more test”</span> — merge into the real thing.</p>
   </div>
 </section>
 
@@ -149,23 +146,22 @@
 <section class="sec" id="services">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow"><i></i>What I actually built</span>
-      <h2 class="section-heading">Six projects I've spent time building, testing and improving.</h2>
+            <h2 class="section-heading">Six projects I've spent time building, testing and improving.</h2>
       <p>Some are available online, some are on GitHub, and some are still being improved. Every plate below is the real thing, in my own words.</p>
     </div>
     <div class="gallery">
 
       <article class="bento-card rv">
-        <div class="plate"><span class="fig">FIG 01</span><span class="status">Working</span>
+        <div class="plate"><span class="status">Working</span>
           <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="250" fill="#DDE4D8"/><circle cx="330" cy="46" r="70" fill="#E8B27A" opacity=".55"/>
-            <g class="anim-float"><rect x="118" y="28" width="164" height="200" rx="26" fill="#1F3D2B"/><rect x="130" y="44" width="140" height="168" rx="14" fill="#152B1E"/>
-            <text x="144" y="78" font-family="JetBrains Mono,monospace" font-size="13" fill="#F0C287">rex@anlr:~$</text>
-            <text x="144" y="102" font-family="JetBrains Mono,monospace" font-size="12" fill="#F6EEDB">Debian 13</text>
-            <text x="144" y="124" font-family="JetBrains Mono,monospace" font-size="12" fill="#F6EEDB">aarch64 · stock</text>
-            <text x="144" y="152" font-family="JetBrains Mono,monospace" font-size="12" fill="#9FE8A9">OK runtime up</text>
-            <rect x="144" y="170" width="52" height="10" rx="3" fill="#E8B27A"/></g>
-            <g fill="#1F3D2B" opacity=".3"><circle cx="52" cy="200" r="3"/><circle cx="76" cy="200" r="3"/><circle cx="100" cy="200" r="3"/><circle cx="52" cy="222" r="3"/><circle cx="76" cy="222" r="3"/><circle cx="100" cy="222" r="3"/></g>
+            <rect width="400" height="250" fill="#DCE4DE"/><circle cx="330" cy="46" r="70" fill="#2B50E0" opacity=".55"/>
+            <g class="anim-float"><rect x="118" y="28" width="164" height="200" rx="26" fill="#171C19"/><rect x="130" y="44" width="140" height="168" rx="14" fill="#0E120F"/>
+            <text x="144" y="78" font-family="Plus Jakarta Sans,sans-serif" font-size="13" fill="#C8F169">rex@anlr:~$</text>
+            <text x="144" y="102" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#F7F8F5">Debian 13</text>
+            <text x="144" y="124" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#F7F8F5">aarch64, stock</text>
+            <text x="144" y="152" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#9FE8A9">OK runtime up</text>
+            <rect x="144" y="170" width="52" height="10" rx="3" fill="#2B50E0"/></g>
+            <g fill="#171C19" opacity=".3"><circle cx="52" cy="200" r="3"/><circle cx="76" cy="200" r="3"/><circle cx="100" cy="200" r="3"/><circle cx="52" cy="222" r="3"/><circle cx="76" cy="222" r="3"/><circle cx="100" cy="222" r="3"/></g>
           </svg></div>
         </div>
         <div class="bento-body">
@@ -175,22 +171,22 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Terminal emulator built myself — input, output, escape sequences</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tested on my own Android device</li>
           </ul>
-          <div class="bento-foot"><span class="chips"><span class="chip">Rust</span><span class="chip">Kotlin</span><span class="chip">C · JNI</span></span>
-          <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+          <div class="bento-foot"></span>
+          <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub</a></div>
         </div>
       </article>
 
       <article class="bento-card rv">
-        <div class="plate"><span class="fig">FIG 02</span><span class="status">Real devices</span>
+        <div class="plate"><span class="status">Real devices</span>
           <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="250" fill="#EAE0CE"/><circle cx="66" cy="52" r="58" fill="#DDE4D8"/>
-            <g class="anim-float"><rect x="92" y="36" width="216" height="178" rx="18" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2"/>
-            <text x="114" y="72" font-family="JetBrains Mono,monospace" font-size="13" fill="#1F3D2B">$ devh scan</text>
-            <g stroke="#1F3D2B" stroke-width="1.4" stroke-dasharray="4 5" opacity=".5"><path d="M114 92h172M114 124h172M114 156h172"/></g>
-            <g font-family="JetBrains Mono,monospace" font-size="12" fill="#34563D"><text x="114" y="114">device</text><text x="286" y="114" text-anchor="end" font-weight="700" fill="#1F3D2B">portov</text>
-            <text x="114" y="146">android</text><text x="286" y="146" text-anchor="end" font-weight="700" fill="#1F3D2B">16 · slot _a</text>
-            <text x="114" y="178">root</text><text x="286" y="178" text-anchor="end" font-weight="700" fill="#1F3D2B">uid=0</text></g>
-            <circle cx="282" cy="62" r="13" fill="#E8B27A"/><path d="M276 62l4.5 4.5L289 58" stroke="#1F3D2B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <rect width="400" height="250" fill="#E3E7E1"/><circle cx="66" cy="52" r="58" fill="#DCE4DE"/>
+            <g class="anim-float"><rect x="92" y="36" width="216" height="178" rx="18" fill="#F7F8F5" stroke="#171C19" stroke-width="2"/>
+            <text x="114" y="72" font-family="Plus Jakarta Sans,sans-serif" font-size="13" fill="#171C19">$ devh scan</text>
+            <g stroke="#171C19" stroke-width="1.4" stroke-dasharray="4 5" opacity=".5"><path d="M114 92h172M114 124h172M114 156h172"/></g>
+            <g font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#2B50E0"><text x="114" y="114">device</text><text x="286" y="114" text-anchor="end" font-weight="700" fill="#171C19">portov</text>
+            <text x="114" y="146">android</text><text x="286" y="146" text-anchor="end" font-weight="700" fill="#171C19">16, slot _a</text>
+            <text x="114" y="178">root</text><text x="286" y="178" text-anchor="end" font-weight="700" fill="#171C19">uid=0</text></g>
+            <circle cx="282" cy="62" r="13" fill="#2B50E0"/><path d="M276 62l4.5 4.5L289 58" stroke="#171C19" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
           </svg></div>
         </div>
         <div class="bento-body">
@@ -200,21 +196,21 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Used on real devices, not just a demo</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Reports that are easier to understand</li>
           </ul>
-          <div class="bento-foot"><span class="chips"><span class="chip">Python</span><span class="chip">ADB</span><span class="chip">Fastboot</span></span>
-          <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+          <div class="bento-foot"></span>
+          <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub</a></div>
         </div>
       </article>
 
       <article class="bento-card rv">
-        <div class="plate"><span class="fig">FIG 03</span><span class="status">Daily use</span>
+        <div class="plate"><span class="status">Daily use</span>
           <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="250" fill="#DDE4D8"/>
-            <path class="anim-dash" d="M70 190 C 140 90, 260 210, 330 70" fill="none" stroke="#1F3D2B" stroke-width="2.6" stroke-linecap="round"/>
-            <g class="anim-float"><rect x="36" y="168" width="68" height="46" rx="10" fill="#1F3D2B"/><text x="70" y="197" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#F0C287">ADB</text></g>
-            <g class="anim-float"><rect x="296" y="42" width="68" height="46" rx="10" fill="#E8B27A"/><text x="330" y="71" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#1F3D2B">SSH</text></g>
-            <circle cx="200" cy="140" r="30" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2"/>
-            <path d="M188 140h24M200 128v24" stroke="#1F3D2B" stroke-width="2.6" stroke-linecap="round"/>
-            <g fill="#1F3D2B" opacity=".3"><circle cx="330" cy="205" r="3"/><circle cx="354" cy="205" r="3"/><circle cx="330" cy="227" r="3"/><circle cx="354" cy="227" r="3"/></g>
+            <rect width="400" height="250" fill="#DCE4DE"/>
+            <path class="anim-dash" d="M70 190 C 140 90, 260 210, 330 70" fill="none" stroke="#171C19" stroke-width="2.6" stroke-linecap="round"/>
+            <g class="anim-float"><rect x="36" y="168" width="68" height="46" rx="10" fill="#171C19"/><text x="70" y="197" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#C8F169">ADB</text></g>
+            <g class="anim-float"><rect x="296" y="42" width="68" height="46" rx="10" fill="#2B50E0"/><text x="330" y="71" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#171C19">SSH</text></g>
+            <circle cx="200" cy="140" r="30" fill="#F7F8F5" stroke="#171C19" stroke-width="2"/>
+            <path d="M188 140h24M200 128v24" stroke="#171C19" stroke-width="2.6" stroke-linecap="round"/>
+            <g fill="#171C19" opacity=".3"><circle cx="330" cy="205" r="3"/><circle cx="354" cy="205" r="3"/><circle cx="330" cy="227" r="3"/><circle cx="354" cy="227" r="3"/></g>
           </svg></div>
         </div>
         <div class="bento-body">
@@ -224,22 +220,22 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>One Go binary, local + remote</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Commands that fit scripts and automation</li>
           </ul>
-          <div class="bento-foot"><span class="chips"><span class="chip">Go</span><span class="chip">ADB</span><span class="chip">SSH</span></span>
-          <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+          <div class="bento-foot"></span>
+          <a class="txt-link" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub</a></div>
         </div>
       </article>
 
       <article class="bento-card rv">
-        <div class="plate"><span class="fig">FIG 04</span><span class="status">Live</span>
+        <div class="plate"><span class="status">Live</span>
           <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="250" fill="#1F3D2B"/>
-            <g fill="rgba(240,194,135,.35)"><circle cx="46" cy="46" r="2.4"/><circle cx="76" cy="46" r="2.4"/><circle cx="106" cy="46" r="2.4"/><circle cx="46" cy="76" r="2.4"/><circle cx="76" cy="76" r="2.4"/><circle cx="106" cy="76" r="2.4"/></g>
-            <path d="M36 196 L110 168 L172 178 L238 116 L300 128 L364 62" fill="none" stroke="#F0C287" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M36 196 L110 168 L172 178 L238 116 L300 128 L364 62 V250 H36 Z" fill="rgba(232,178,122,.2)"/>
-            <g class="anim-float"><rect x="212" y="34" width="156" height="58" rx="14" fill="#F6EEDB"/>
-            <text x="290" y="60" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#546A5B">REX · RYZEN 7</text>
-            <text x="290" y="82" text-anchor="middle" font-family="Fraunces,serif" font-size="17" font-weight="600" fill="#1F3D2B">12 cores · 14 GB</text></g>
-            <circle cx="364" cy="62" r="7" fill="#F0C287" stroke="#F6EEDB" stroke-width="2.4"/>
+            <rect width="400" height="250" fill="#171C19"/>
+            <g fill="rgba(200,241,105,.35)"><circle cx="46" cy="46" r="2.4"/><circle cx="76" cy="46" r="2.4"/><circle cx="106" cy="46" r="2.4"/><circle cx="46" cy="76" r="2.4"/><circle cx="76" cy="76" r="2.4"/><circle cx="106" cy="76" r="2.4"/></g>
+            <path d="M36 196 L110 168 L172 178 L238 116 L300 128 L364 62" fill="none" stroke="#C8F169" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M36 196 L110 168 L172 178 L238 116 L300 128 L364 62 V250 H36 Z" fill="rgba(43,80,224,.2)"/>
+            <g class="anim-float"><rect x="212" y="34" width="156" height="58" rx="14" fill="#F7F8F5"/>
+            <text x="290" y="60" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#5A655E">rex, RYZEN 7</text>
+            <text x="290" y="82" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="17" font-weight="600" fill="#171C19">12 cores, 14 GB</text></g>
+            <circle cx="364" cy="62" r="7" fill="#C8F169" stroke="#F7F8F5" stroke-width="2.4"/>
           </svg></div>
         </div>
         <div class="bento-body">
@@ -247,24 +243,24 @@
           <p>It started with a small C program that reported CPU, RAM and storage. Now the agent collects hardware info, SMART health and temperature, and can spot hardware changes. My machine rex is the example on the site — a labelled snapshot, not a live feed.</p>
           <ul>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Lightweight C11 agent, Linux + Windows</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Free for 3 machines · Pro $4 · Team $9</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Free for 3 machines, Pro $4, Team $9</li>
           </ul>
-          <div class="bento-foot"><span class="chips"><span class="chip">C11</span><span class="chip">Linux</span><span class="chip">Windows</span></span>
-          <a class="txt-link" href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">Visit <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+          <div class="bento-foot"></span>
+          <a class="txt-link" href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">Visit</a></div>
         </div>
       </article>
 
       <article class="bento-card rv">
-        <div class="plate"><span class="fig">FIG 05</span><span class="status">Taking briefs</span>
+        <div class="plate"><span class="status">Taking briefs</span>
           <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="250" fill="#F0C287"/>
-            <circle cx="340" cy="210" r="86" fill="#E8B27A" opacity=".7"/>
-            <g class="anim-float"><rect x="84" y="34" width="232" height="182" rx="18" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2"/>
-            <path d="M84 52a18 18 0 0 1 18-18h196a18 18 0 0 1 18 18v14H84z" fill="#1F3D2B"/>
-            <circle cx="106" cy="50" r="5" fill="#F0C287"/><circle cx="126" cy="50" r="5" fill="#F6EEDB" opacity=".7"/><circle cx="146" cy="50" r="5" fill="#F6EEDB" opacity=".45"/>
-            <text x="106" y="112" font-family="Fraunces,serif" font-size="27" font-weight="600" fill="#1F3D2B">Your startup,</text>
-            <text x="106" y="142" font-family="Fraunces,serif" font-size="27" font-style="italic" fill="#34563D">finally online.</text>
-            <rect x="106" y="162" width="104" height="30" rx="15" fill="#1F3D2B"/><text x="158" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#F0C287">₹0 DESIGN</text></g>
+            <rect width="400" height="250" fill="#C8F169"/>
+            <circle cx="340" cy="210" r="86" fill="#2B50E0" opacity=".7"/>
+            <g class="anim-float"><rect x="84" y="34" width="232" height="182" rx="18" fill="#F7F8F5" stroke="#171C19" stroke-width="2"/>
+            <path d="M84 52a18 18 0 0 1 18-18h196a18 18 0 0 1 18 18v14H84z" fill="#171C19"/>
+            <circle cx="106" cy="50" r="5" fill="#C8F169"/><circle cx="126" cy="50" r="5" fill="#F7F8F5" opacity=".7"/><circle cx="146" cy="50" r="5" fill="#F7F8F5" opacity=".45"/>
+            <text x="106" y="112" font-family="Plus Jakarta Sans,sans-serif" font-size="27" font-weight="600" fill="#171C19">Your startup,</text>
+            <text x="106" y="142" font-family="Plus Jakarta Sans,sans-serif" font-size="27" fill="#2B50E0">finally online.</text>
+            <rect x="106" y="162" width="104" height="30" rx="15" fill="#171C19"/><text x="158" y="182" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" fill="#C8F169">₹0 design</text></g>
           </svg></div>
         </div>
         <div class="bento-body">
@@ -274,21 +270,21 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Design fee ₹0, you own hosting + domain</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>12-point policy agreed before work starts</li>
           </ul>
-          <div class="bento-foot"><span class="chips"><span class="chip">Web design</span><span class="chip">₹0 fee</span></span>
-          <a class="txt-link" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Visit <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+          <div class="bento-foot"></span>
+          <a class="txt-link" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Visit</a></div>
         </div>
       </article>
 
       <article class="bento-card rv">
-        <div class="plate"><span class="fig">FIG 06</span><span class="status">In production</span>
+        <div class="plate"><span class="status">In production</span>
           <div class="plate-art"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="250" fill="#EAE0CE"/>
-            <g class="anim-spin" opacity=".5"><circle cx="200" cy="125" r="86" fill="none" stroke="#1F3D2B" stroke-width="1.6" stroke-dasharray="3 9"/></g>
-            <g class="anim-float"><rect x="128" y="66" width="144" height="118" rx="18" fill="#1F3D2B"/>
-            <text x="200" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="21" font-weight="700" fill="#F0C287">{ API }</text>
-            <text x="200" y="146" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#F6EEDB">200 OK · staying up</text></g>
-            <g font-family="JetBrains Mono,monospace" font-size="11" font-weight="700"><rect x="38" y="52" width="76" height="32" rx="16" fill="#F6EEDB" stroke="#1F3D2B"/><text x="76" y="72" text-anchor="middle" fill="#1F3D2B">POSTGRES</text>
-            <rect x="292" y="168" width="70" height="32" rx="16" fill="#E8B27A"/><text x="327" y="188" text-anchor="middle" fill="#1F3D2B">REDIS</text></g>
+            <rect width="400" height="250" fill="#E3E7E1"/>
+            <g class="anim-spin" opacity=".5"><circle cx="200" cy="125" r="86" fill="none" stroke="#171C19" stroke-width="1.6" stroke-dasharray="3 9"/></g>
+            <g class="anim-float"><rect x="128" y="66" width="144" height="118" rx="18" fill="#171C19"/>
+            <text x="200" y="116" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="21" font-weight="700" fill="#C8F169">{ API }</text>
+            <text x="200" y="146" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#F7F8F5">200 OK, staying up</text></g>
+            <g font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700"><rect x="38" y="52" width="76" height="32" rx="16" fill="#F7F8F5" stroke="#171C19"/><text x="76" y="72" text-anchor="middle" fill="#171C19">Postgres</text>
+            <rect x="292" y="168" width="70" height="32" rx="16" fill="#2B50E0"/><text x="327" y="188" text-anchor="middle" fill="#171C19">Redis</text></g>
           </svg></div>
         </div>
         <div class="bento-body">
@@ -298,8 +294,8 @@
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Logging and reliability, not just code</li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Running in production</li>
           </ul>
-          <div class="bento-foot"><span class="chips"><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span></span>
-          <span class="chip" style="background:var(--surface-tint)">REST API</span></div>
+          <div class="bento-foot"></span>
+          </div>
         </div>
       </article>
 
@@ -311,41 +307,40 @@
 <section class="sec" id="process" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow"><i></i>The cadence</span>
-      <h2 class="section-heading">Bihar, first Linux, rex, and what's next.</h2>
+            <h2 class="section-heading">Bihar, first Linux, rex, and what's next.</h2>
       <p>My journey, in the order it actually happened — school on one side, systems on the other.</p>
     </div>
     <div class="process-grid">
       <div class="map-plate rv" aria-label="Illustrated map from Bihar to the kernel">
         <svg viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="520" height="440" fill="#E7DCC2"/>
-          <path d="M0 300 Q140 220 280 290 T520 270 V440 H0Z" fill="#B9C8B2"/>
-          <path d="M0 360 Q180 290 340 350 T520 340 V440 H0Z" fill="#7E9A78"/>
-          <path class="anim-dash" id="journeyPath" d="M70 360 C150 260, 190 320, 255 220 C320 120, 380 180, 450 80" fill="none" stroke="#1F3D2B" stroke-width="3" stroke-linecap="round"/>
-          <g font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#1F3D2B">
-            <circle cx="70" cy="360" r="10" fill="#E8B27A" stroke="#1F3D2B" stroke-width="2"/><text x="92" y="365">BIHAR</text>
-            <circle cx="255" cy="220" r="10" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2"/><text x="277" y="225">DEBIAN</text>
-            <circle cx="355" cy="150" r="10" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2"/><text x="377" y="155">REX</text>
-            <circle cx="450" cy="80" r="11" fill="#1F3D2B"/><text x="398" y="52">KERNEL →</text>
+          <rect width="520" height="440" fill="#E3E7E1"/>
+          <path d="M0 300 Q140 220 280 290 T520 270 V440 H0Z" fill="#A9BCAE"/>
+          <path d="M0 360 Q180 290 340 350 T520 340 V440 H0Z" fill="#5E7A6A"/>
+          <path class="anim-dash" id="journeyPath" d="M70 360 C150 260, 190 320, 255 220 C320 120, 380 180, 450 80" fill="none" stroke="#171C19" stroke-width="3" stroke-linecap="round"/>
+          <g font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="700" fill="#171C19">
+            <circle cx="70" cy="360" r="10" fill="#2B50E0" stroke="#171C19" stroke-width="2"/><text x="92" y="365">Bihar</text>
+            <circle cx="255" cy="220" r="10" fill="#F7F8F5" stroke="#171C19" stroke-width="2"/><text x="277" y="225">Debian</text>
+            <circle cx="355" cy="150" r="10" fill="#F7F8F5" stroke="#171C19" stroke-width="2"/><text x="377" y="155">rex</text>
+            <circle cx="450" cy="80" r="11" fill="#171C19"/><text x="398" y="52">Kernel</text>
           </g>
-          <g fill="#1F3D2B" opacity=".5"><path d="M110 300l12-36 12 36z"/><path d="M430 300l12-36 12 36z"/><path d="M470 320l10-30 10 30z"/></g>
-          <circle cx="84" cy="80" r="34" fill="#F0C287" opacity=".8"/>
+          <g fill="#171C19" opacity=".5"><path d="M110 300l12-36 12 36z"/><path d="M430 300l12-36 12 36z"/><path d="M470 320l10-30 10 30z"/></g>
+          <circle cx="84" cy="80" r="34" fill="#C8F169" opacity=".8"/>
         </svg>
         <div class="map-cap"><b>25.6°N, 85.1°E</b><p>Where it started. Everything since has been one long route downstream.</p></div>
       </div>
       <div>
         <svg class="river-line" viewBox="0 0 800 64" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M4 40 C160 8, 300 56, 440 30 C580 6, 700 44, 796 24" fill="none" stroke="rgba(31,61,43,.18)" stroke-width="3" stroke-linecap="round"/>
-          <path id="processRiver" d="M4 40 C160 8, 300 56, 440 30 C580 6, 700 44, 796 24" fill="none" stroke="#E8B27A" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M4 40 C160 8, 300 56, 440 30 C580 6, 700 44, 796 24" fill="none" stroke="rgba(23,28,25,.18)" stroke-width="3" stroke-linecap="round"/>
+          <path id="processRiver" d="M4 40 C160 8, 300 56, 440 30 C580 6, 700 44, 796 24" fill="none" stroke="#2B50E0" stroke-width="3.4" stroke-linecap="round"/>
         </svg>
         <div class="stages">
-          <article class="stage rv"><span class="no">01</span><h3>Bihar</h3><span class="when">Where it started</span>
+          <article class="stage rv"><h3>Bihar</h3>
             <p>I'm from Bihar. School takes up a good part of my day — Physics, Chemistry, Mathematics — and I spend much of my free time learning and building things.</p></article>
-          <article class="stage rv"><span class="no">02</span><h3>First Linux</h3><span class="when">Curiosity</span>
+          <article class="stage rv"><h3>First Linux</h3>
             <p>I wanted to know what was happening underneath the usual desktop. Debian, system services, partitions, the command line — that became one of the reasons behind ANLR.</p></article>
-          <article class="stage rv"><span class="no">03</span><h3>rex</h3><span class="when">Every week</span>
+          <article class="stage rv"><h3>rex</h3>
             <p>My Debian workstation — Ryzen 7, 12 cores, 14 GB RAM, 453 GB NVMe. Where I build, test and manage repositories, reached remotely over Tailscale.</p></article>
-          <article class="stage rv"><span class="no">04</span><h3>Kernel</h3><span class="when">What's next</span>
+          <article class="stage rv"><h3>Kernel</h3>
             <p>Boot images, partitions, Android internals on my test device. I still have a lot to learn — that's exactly why I want to keep working on it.</p></article>
         </div>
       </div>
@@ -359,8 +354,7 @@
 <section class="sec" id="how-it-works">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow"><i></i>Human + quiet tools</span>
-      <h2 class="section-heading">I build it myself. Then I test it on real hardware.</h2>
+            <h2 class="section-heading">I build it myself. Then I test it on real hardware.</h2>
       <p class="scroll-reveal">I'm Keshav Kumar, a developer from Bihar. I don't have everything figured out yet — I'm still learning, making mistakes, fixing things and starting new projects.</p>
     </div>
     <div class="handoff-grid">
@@ -376,25 +370,24 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Backend APIs, web and creative interfaces</li>
           </ul>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
-            <a class="pill-btn" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
-            <a class="pill-btn invert" href="assets/resume.pdf" download>Résumé (PDF) <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></span></a>
+            <a class="pill-btn" href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub</a>
+            <a class="pill-btn invert" href="assets/resume.pdf" download>Résumé (PDF)</a>
           </div>
         </div>
       </article>
       <article class="person-card rv" style="background:var(--ink);color:var(--paper-hero);border-color:var(--ink)">
         <div class="person-body" style="padding-top:30px">
-          <span class="eyebrow" style="background:rgba(246,238,219,.12);color:var(--accent-bright);border-color:rgba(246,238,219,.25)"><i></i>The quiet background crew</span>
-          <h3 class="typewriter" data-text="rex + portov, on duty." style="margin-top:16px;font-size:1.9rem">rex + portov, on duty.</h3>
-          <p style="color:rgba(246,238,219,.8)">The two machines behind everything on this page. One builds, one gets flashed, scanned and rescued — repeatedly.</p>
+                    <h3 class="typewriter" data-text="rex + portov, on duty." style="margin-top:16px;font-size:1.9rem">rex + portov, on duty.</h3>
+          <p style="color:rgba(247,248,245,.8)">The two machines behind everything on this page. One builds, one gets flashed, scanned and rescued — repeatedly.</p>
           <ul class="check-list" style="margin-top:20px">
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F0C287" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span><b>rex</b> — Debian workstation, Ryzen 7 · 12 cores · 14 GB · 453 GB NVMe, over Tailscale</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F0C287" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>portov</b> — moto g67 power 5G, Android 16, KernelSU root, my test device</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F0C287" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg><span>GitHub Actions CI/CD, signed releases, .deb + APK packaging</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F0C287" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>SSH / SFTP, Cloudflare, Vercel — deploys that stay up</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span><b>rex</b> — Debian workstation, Ryzen 7, 12 cores, 14 GB, 453 GB NVMe, over Tailscale</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>portov</b> — moto g67 power 5G, Android 16, KernelSU root, my test device</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg><span>GitHub Actions CI/CD, signed releases, .deb + APK packaging</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>SSH / SFTP, Cloudflare, Vercel — deploys that stay up</span></li>
           </ul>
-          <div style="margin-top:24px;background:rgba(246,238,219,.08);border:1px dashed rgba(246,238,219,.3);border-radius:var(--radius-row);padding:16px 18px;font-family:var(--font-mono);font-size:.8rem;line-height:1.9">
+          <div style="margin-top:24px;background:rgba(247,248,245,.08);border:1px dashed rgba(247,248,245,.3);border-radius:var(--radius-row);padding:16px 18px;font-size:.95rem;line-height:1.9">
             <span style="color:var(--accent-bright)">rex@debian:~$</span> whoami<br>
-            keshav · class 12 · PCM · graduating 2027<br>
+            keshav, class 12, PCM, graduating 2027<br>
             <span style="color:#9FE8A9">OK</span> open to freelance + internships
           </div>
         </div>
@@ -402,61 +395,59 @@
     </div>
 
     <div class="loop-panel rv">
-      <span class="eyebrow"><i></i>Live handoff loop</span>
-      <h3>Problem catches my attention. It leaves as a working system.</h3>
+            <h3>Problem catches my attention. It leaves as a working system.</h3>
       <div class="loop-steps">
-        <div class="loop-step"><span class="no">01 · THE ITCH</span><h4>Needed it, or wanted to know</h4><p>Debian on my phone. A better device readout. The same task, one time too many. Every project here started as an itch.</p></div>
-        <div class="loop-step"><span class="no">02 · THE BUILD</span><h4>By hand where it matters</h4><p>A terminal emulator written from scratch. A C11 agent. One Go binary. Ready-made where sensible, hand-built where I'd learn.</p></div>
-        <div class="loop-step"><span class="no">03 · THE PROOF</span><h4>Real devices, live sites</h4><p>Tested on portov, deployed to production, labelled honestly — snapshot where it's a snapshot, live where it's live.</p></div>
+        <div class="loop-step"><h4>Needed it, or wanted to know</h4><p>Debian on my phone. A better device readout. The same task, one time too many. Every project here started as an itch.</p></div>
+        <div class="loop-step"><h4>By hand where it matters</h4><p>A terminal emulator written from scratch. A C11 agent. One Go binary. Ready-made where sensible, hand-built where I'd learn.</p></div>
+        <div class="loop-step"><h4>Real devices, live sites</h4><p>Tested on portov, deployed to production, labelled honestly — snapshot where it's a snapshot, live where it's live.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= FIELD NOTES ================= -->
+<!-- ================= Field notes ================= -->
 <section class="sec" id="work" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow"><i></i>Field notes</span>
-      <h2 class="section-heading">Quiet results, counted honestly.</h2>
+            <h2 class="section-heading">Quiet results, counted honestly.</h2>
       <p>No invented statistics. These are the numbers I can point at — repositories, projects, live products, and the certificates I actually completed.</p>
     </div>
     <div class="notes">
-      <article class="note-card rv"><span class="who">GitHub · z3nGENZ</span>
+      <article class="note-card rv">
         <div class="stat"><span class="countup" data-target="19">19</span></div>
         <p class="stat-label">public repositories</p>
         <p>Six main projects among them — ANLR, DEVH, AndroLink, LHI Cloud, MuftWeb and SRC BEAST API.</p></article>
-      <article class="note-card rv"><span class="who">Live · Right now</span>
+      <article class="note-card rv">
         <div class="stat"><span class="countup" data-target="2">2</span> live</div>
         <p class="stat-label">products you can open today</p>
         <p>LHI Cloud with its downloadable agent, and MuftWeb taking briefs. SRC BEAST runs in production behind the scenes.</p></article>
-      <article class="note-card rv"><span class="who">Learning · Completed</span>
+      <article class="note-card rv">
         <div class="stat"><span class="countup" data-target="5">5</span></div>
         <p class="stat-label">certificates &amp; badges</p>
         <p>AWS learning plans and Anthropic Claude Academy badges — learning completions, not professional certification exams. I say so plainly.</p></article>
     </div>
 
     <div class="skills-grid">
-      <article class="skill-card rv"><h3>Systems &amp; Linux</h3><p class="proof">PROOF → ANLR · DEVH · LHI CLOUD</p>
+      <article class="skill-card rv"><h3>Systems &amp; Linux</h3>
         <ul>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Linux and Debian</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Android internals</li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rust · C and JNI · Kotlin</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rust, C and JNI, Kotlin</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>ADB and Fastboot</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>System services and partitions</li>
         </ul></article>
-      <article class="skill-card rv"><h3>Development &amp; APIs</h3><p class="proof">PROOF → ANDROLINK · SRC BEAST · LHI</p>
+      <article class="skill-card rv"><h3>Development &amp; APIs</h3>
         <ul>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Python · Go · JavaScript</li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Node.js · REST APIs</li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>PostgreSQL · Redis · SQLite</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Python, Go, JavaScript</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Node.js, REST APIs</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>PostgreSQL, Redis, SQLite</li>
         </ul></article>
-      <article class="skill-card rv"><h3>Deployment &amp; Automation</h3><p class="proof">PROOF → EVERY LIVE THING ABOVE</p>
+      <article class="skill-card rv"><h3>Deployment &amp; Automation</h3>
         <ul>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Git and GitHub · GitHub Actions</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Git and GitHub, GitHub Actions</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>CI/CD workflows</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Linux server administration</li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>SSH and SFTP · Tailscale · Vercel</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>SSH and SFTP, Tailscale, Vercel</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Package building and releases</li>
         </ul></article>
     </div>
@@ -481,8 +472,7 @@
 <section class="sec" id="pricing" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head center rv">
-      <span class="eyebrow"><i></i>Services</span>
-      <h2 class="section-heading">Clear prices. Less than you'd expect.</h2>
+            <h2 class="section-heading">Clear prices. Less than you'd expect.</h2>
       <p>These are the kinds of work I'm open to discussing. Real starting prices, scope agreed before anything starts.</p>
       <div class="seg" id="priceSeg" role="group" aria-label="Pricing view" style="margin-top:22px">
         <span class="thumb" id="priceThumb"></span>
@@ -500,19 +490,19 @@
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Finished site may join my public showcase</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>12-point policy agreed before starting</li>
         </ul>
-        <a class="pill-btn invert" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Apply on MuftWeb <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+        <a class="pill-btn invert" href="https://muftweb.vercel.app" target="_blank" rel="noopener">Apply on MuftWeb</a>
       </article>
       <article class="tier featured rv">
-        <span class="pop">MOST ASKED</span>
+        
         <h3>Android Automation</h3><p class="for">Python + ADB automation, the same work behind DEVH and AndroLink.</p>
-        <div class="price">$<span class="countup" data-target="20">20</span> <small>starting · Basic</small></div>
+        <div class="price">$<span class="countup" data-target="20">20</span> <small>starting, Basic</small></div>
         <ul>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Basic $20</b> — device info collection, one script</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Standard $50</b> — repetitive commands automated, logs + reports</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Premium $100</b> — device testing scripts, fuller workflow</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Final scope and price depend on the work</li>
         </ul>
-        <a class="pill-btn" href="#book" style="background:var(--paper-hero);color:var(--ink);border-color:var(--paper-hero)">Book a chat <span class="disc" style="background:var(--ink);color:var(--accent-bright)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+        <a class="pill-btn" href="#book" style="background:var(--paper-hero);color:var(--ink);border-color:var(--paper-hero)">Book a chat</a>
       </article>
       <article class="tier rv">
         <h3>Custom Tools &amp; APIs</h3><p class="for">Linux/Android tools and backend services, built to your requirement.</p>
@@ -523,15 +513,14 @@
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Plan and price shared before starting</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Also open to internships</li>
         </ul>
-        <a class="pill-btn invert" href="mailto:z3nxyron@gmail.com">Email me <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+        <a class="pill-btn invert" href="mailto:z3nxyron@gmail.com">Email me</a>
       </article>
     </div>
 
     <!-- calculator -->
     <div class="calc" data-testid="roi-calculator">
       <div class="calc-in">
-        <span class="eyebrow"><i></i>Automation leak calculator</span>
-        <h3 style="margin-top:14px">How much time is manual device work eating?</h3>
+                <h3 style="margin-top:14px">How much time is manual device work eating?</h3>
         <p>Drag the sliders. A rough, honest estimate of the hours an ADB/Python script could hand back — the same maths behind my automation work.</p>
         <div class="slider-row">
           <label for="calcDevices">Devices handled / month <output id="outDevices">120</output></label>
@@ -558,7 +547,7 @@
         </div>
         <div class="traj" id="trajChart" aria-hidden="true"></div>
         <div class="traj-labels" aria-hidden="true"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span></div>
-        <p style="margin-top:16px;font-size:.84rem;color:rgba(246,238,219,.75)">Assumes a script cuts hands-on time by ~85% after setup. A Standard automation build starts at $50 — the rest is your time, returned.</p>
+        <p style="margin-top:16px;font-size:.84rem;color:rgba(247,248,245,.75)">Assumes a script cuts hands-on time by ~85% after setup. A Standard automation build starts at $50 — the rest is your time, returned.</p>
       </div>
     </div>
   </div>
@@ -570,8 +559,7 @@
     <div class="book-wrap">
       <div class="book-card">
         <div class="book-left">
-          <span class="eyebrow"><i></i>20-minute chat</span>
-          <h2 class="section-heading">Ready to talk it through?</h2>
+                    <h2 class="section-heading">Ready to talk it through?</h2>
           <p>Have a project, an idea or a technical problem you want to discuss? It doesn't need to be a perfectly written brief — just explain what you're trying to build, or what isn't working.</p>
           <div class="copy-mail">
             <span>z3nxyron@gmail.com</span>
@@ -582,7 +570,7 @@
           </div>
           <p aria-live="polite" id="copyStatus" style="font-size:.85rem;margin-top:10px;min-height:1.2em"></p>
           <div class="book-meta">
-            <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Based in Bihar, India · IST (UTC+5:30)</span></div>
+            <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Based in Bihar, India, IST (UTC+5:30)</span></div>
             <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>I usually aim to reply within 24 hours</span></div>
             <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Open to freelance projects and internships</span></div>
           </div>
@@ -612,15 +600,15 @@
               <input type="email" id="bookEmail" name="email" placeholder="you@example.com" autocomplete="email">
             </div>
             <p class="form-error" id="formError" role="alert"></p>
-            <button class="pill-btn" type="submit">Hold my slot <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+            <button class="pill-btn" type="submit">Hold my slot</button>
             <p style="font-size:.83rem;color:var(--ink-soft);margin-top:12px">This holds the slot on this page and opens your mail app with everything filled in — nothing is sent anywhere else.</p>
           </div>
           <div class="confirm" id="bookingConfirm" data-testid="booking-confirmation">
             <div class="seal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
-            <p class="font-data" style="letter-spacing:.16em;font-size:.68rem;font-weight:700;margin-top:16px">SLOT HELD</p>
+            <p class="font-data" style="letter-spacing:.16em;font-size:.68rem;font-weight:700;margin-top:16px">Slot held</p>
             <h3 id="confirmTitle">See you then.</h3>
             <p id="confirmText"></p>
-            <a class="pill-btn" id="confirmMail" href="mailto:z3nxyron@gmail.com" style="margin-top:22px">Send it by email <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+            <a class="pill-btn" id="confirmMail" href="mailto:z3nxyron@gmail.com" style="margin-top:22px">Send it by email</a>
           </div>
         </form>
       </div>
@@ -634,16 +622,16 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 12c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#1F3D2B" stroke-width="2.8" stroke-linecap="round"/><path d="M3 22c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#E8B27A" stroke-width="2.8" stroke-linecap="round"/></svg>Keshav.</a>
+        <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 12c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#171C19" stroke-width="2.8" stroke-linecap="round"/><path d="M3 22c4.5-4.5 9-4.5 14 0s9.5 4.5 14 0" stroke="#2B50E0" stroke-width="2.8" stroke-linecap="round"/></svg>Keshav.</a>
         <p>Hey, I'm Keshav — a student developer from Bihar building systems software: Debian inside Android, tools that read phones honestly, and APIs that stay up.</p>
       </div>
       <div><h4>Projects</h4><ul>
         <li><a href="#services">ANLR</a></li><li><a href="#services">DEVH DeviceLab</a></li><li><a href="#services">AndroLink</a></li>
-        <li><a href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">LHI Cloud ↗</a></li>
-        <li><a href="https://muftweb.vercel.app" target="_blank" rel="noopener">MuftWeb ↗</a></li>
+        <li><a href="https://lhi-cloud.vercel.app" target="_blank" rel="noopener">LHI Cloud</a></li>
+        <li><a href="https://muftweb.vercel.app" target="_blank" rel="noopener">MuftWeb</a></li>
       </ul></div>
       <div><h4>Elsewhere</h4><ul>
-        <li><a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="assets/resume.pdf" download>Résumé (PDF)</a></li>
         <li><a href="mailto:z3nxyron@gmail.com">z3nxyron@gmail.com</a></li>
       </ul></div>
@@ -658,19 +646,19 @@
       <!-- 0.0x wall -->
       <div class="sill-layer" data-depth="0">
         <svg width="100%" height="100%" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <rect width="1200" height="380" fill="#F6EEDB"/>
-          <g fill="rgba(31,61,43,.14)"><circle cx="120" cy="70" r="2"/><circle cx="300" cy="46" r="2"/><circle cx="560" cy="84" r="2"/><circle cx="820" cy="52" r="2"/><circle cx="1050" cy="90" r="2"/><circle cx="440" cy="130" r="2"/><circle cx="700" cy="120" r="2"/><circle cx="950" cy="150" r="2"/></g>
+          <rect width="1200" height="380" fill="#F7F8F5"/>
+          <g fill="rgba(23,28,25,.14)"><circle cx="120" cy="70" r="2"/><circle cx="300" cy="46" r="2"/><circle cx="560" cy="84" r="2"/><circle cx="820" cy="52" r="2"/><circle cx="1050" cy="90" r="2"/><circle cx="440" cy="130" r="2"/><circle cx="700" cy="120" r="2"/><circle cx="950" cy="150" r="2"/></g>
         </svg>
       </div>
       <!-- 0.35x window + fern shadows -->
       <div class="sill-layer" data-depth="0.35">
         <svg width="100%" height="100%" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <rect x="430" y="26" width="340" height="250" rx="14" fill="#DDE4D8"/>
-          <rect x="430" y="26" width="340" height="250" rx="14" fill="none" stroke="#1F3D2B" stroke-width="5"/>
-          <path d="M600 26v250M430 151h340" stroke="#1F3D2B" stroke-width="4"/>
-          <circle cx="690" cy="86" r="30" fill="#F0C287"/>
-          <path d="M430 230 Q520 180 610 222 T770 216 V276 H430Z" fill="#A9BE9E"/>
-          <g fill="rgba(31,61,43,.16)">
+          <rect x="430" y="26" width="340" height="250" rx="14" fill="#DCE4DE"/>
+          <rect x="430" y="26" width="340" height="250" rx="14" fill="none" stroke="#171C19" stroke-width="5"/>
+          <path d="M600 26v250M430 151h340" stroke="#171C19" stroke-width="4"/>
+          <circle cx="690" cy="86" r="30" fill="#C8F169"/>
+          <path d="M430 230 Q520 180 610 222 T770 216 V276 H430Z" fill="#9DB3A6"/>
+          <g fill="rgba(23,28,25,.16)">
             <ellipse cx="180" cy="150" rx="70" ry="16" transform="rotate(-24 180 150)"/>
             <ellipse cx="1010" cy="130" rx="80" ry="17" transform="rotate(20 1010 130)"/>
             <ellipse cx="240" cy="220" rx="56" ry="13" transform="rotate(-14 240 220)"/>
@@ -680,66 +668,66 @@
       <!-- 0.5x sill -->
       <div class="sill-layer" data-depth="0.5">
         <svg width="100%" height="100%" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <rect x="0" y="296" width="1200" height="26" fill="#34563D"/>
-          <rect x="0" y="322" width="1200" height="58" fill="#1F3D2B"/>
-          <g stroke="rgba(246,238,219,.22)" stroke-width="2"><path d="M40 308h240M380 308h300M760 308h360"/></g>
+          <rect x="0" y="296" width="1200" height="26" fill="#2B50E0"/>
+          <rect x="0" y="322" width="1200" height="58" fill="#171C19"/>
+          <g stroke="rgba(247,248,245,.22)" stroke-width="2"><path d="M40 308h240M380 308h300M760 308h360"/></g>
         </svg>
       </div>
       <!-- 0.85x objects -->
       <div class="sill-layer" data-depth="0.85">
         <svg width="100%" height="100%" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
           <!-- fern -->
-          <g class="fern-sway"><g stroke="#34563D" stroke-width="5" fill="none" stroke-linecap="round">
+          <g class="fern-sway"><g stroke="#2B50E0" stroke-width="5" fill="none" stroke-linecap="round">
             <path d="M215 252 C180 190 140 170 105 178"/><path d="M215 252 C200 180 170 140 135 128"/>
             <path d="M215 252 C215 175 205 130 185 105"/><path d="M215 252 C235 178 260 138 292 122"/>
             <path d="M215 252 C255 195 295 178 330 186"/></g>
-            <g fill="#546A5B"><ellipse cx="105" cy="178" rx="17" ry="8" transform="rotate(-18 105 178)"/><ellipse cx="135" cy="128" rx="17" ry="8" transform="rotate(-38 135 128)"/><ellipse cx="185" cy="105" rx="16" ry="8" transform="rotate(-70 185 105)"/><ellipse cx="292" cy="122" rx="17" ry="8" transform="rotate(34 292 122)"/><ellipse cx="330" cy="186" rx="17" ry="8" transform="rotate(14 330 186)"/></g>
+            <g fill="#5A655E"><ellipse cx="105" cy="178" rx="17" ry="8" transform="rotate(-18 105 178)"/><ellipse cx="135" cy="128" rx="17" ry="8" transform="rotate(-38 135 128)"/><ellipse cx="185" cy="105" rx="16" ry="8" transform="rotate(-70 185 105)"/><ellipse cx="292" cy="122" rx="17" ry="8" transform="rotate(34 292 122)"/><ellipse cx="330" cy="186" rx="17" ry="8" transform="rotate(14 330 186)"/></g>
           </g>
-          <path d="M172 252h86l-11 46H183z" fill="#C46A3B"/><rect x="166" y="240" width="98" height="16" rx="5" fill="#A8552E"/>
+          <path d="M172 252h86l-11 46H183z" fill="#2B50E0"/><rect x="166" y="240" width="98" height="16" rx="5" fill="#1E3BB0"/>
           <!-- notebooks -->
-          <g><rect x="470" y="272" width="150" height="24" rx="5" fill="#DDE4D8" stroke="#1F3D2B" stroke-width="1.6"/>
-          <rect x="482" y="248" width="138" height="24" rx="5" fill="#E8B27A" stroke="#1F3D2B" stroke-width="1.6"/>
-          <rect x="494" y="224" width="124" height="24" rx="5" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="1.6"/>
-          <text x="556" y="241" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#1F3D2B">FIELD NOTES</text></g>
+          <g><rect x="470" y="272" width="150" height="24" rx="5" fill="#DCE4DE" stroke="#171C19" stroke-width="1.6"/>
+          <rect x="482" y="248" width="138" height="24" rx="5" fill="#2B50E0" stroke="#171C19" stroke-width="1.6"/>
+          <rect x="494" y="224" width="124" height="24" rx="5" fill="#F7F8F5" stroke="#171C19" stroke-width="1.6"/>
+          <text x="556" y="241" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="#171C19">Field notes</text></g>
           <!-- mug -->
-          <g><path class="steam" d="M688 196c-6-12 6-16 0-28" fill="none" stroke="#546A5B" stroke-width="3.4" stroke-linecap="round"/>
-          <path class="steam d2" d="M706 196c-6-12 6-16 0-28" fill="none" stroke="#546A5B" stroke-width="3.4" stroke-linecap="round"/>
-          <path class="steam d3" d="M724 196c-6-12 6-16 0-28" fill="none" stroke="#546A5B" stroke-width="3.4" stroke-linecap="round"/>
-          <rect x="668" y="204" width="76" height="92" rx="12" fill="#F6EEDB" stroke="#1F3D2B" stroke-width="2.2"/>
-          <path d="M744 224h16a20 20 0 0 1 0 40h-16" fill="none" stroke="#1F3D2B" stroke-width="5"/>
-          <path d="M682 238c7-7 14-7 21 0s14 7 21 0" fill="none" stroke="#E8B27A" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M682 256c7-7 14-7 21 0s14 7 21 0" fill="none" stroke="#1F3D2B" stroke-width="3.4" stroke-linecap="round"/></g>
+          <g><path class="steam" d="M688 196c-6-12 6-16 0-28" fill="none" stroke="#5A655E" stroke-width="3.4" stroke-linecap="round"/>
+          <path class="steam d2" d="M706 196c-6-12 6-16 0-28" fill="none" stroke="#5A655E" stroke-width="3.4" stroke-linecap="round"/>
+          <path class="steam d3" d="M724 196c-6-12 6-16 0-28" fill="none" stroke="#5A655E" stroke-width="3.4" stroke-linecap="round"/>
+          <rect x="668" y="204" width="76" height="92" rx="12" fill="#F7F8F5" stroke="#171C19" stroke-width="2.2"/>
+          <path d="M744 224h16a20 20 0 0 1 0 40h-16" fill="none" stroke="#171C19" stroke-width="5"/>
+          <path d="M682 238c7-7 14-7 21 0s14 7 21 0" fill="none" stroke="#2B50E0" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M682 256c7-7 14-7 21 0s14 7 21 0" fill="none" stroke="#171C19" stroke-width="3.4" stroke-linecap="round"/></g>
           <!-- lamp -->
-          <g><ellipse cx="952" cy="296" rx="62" ry="11" fill="#8A6A34"/>
-          <path d="M952 292 C940 230 905 190 862 168" fill="none" stroke="#B08A44" stroke-width="10" stroke-linecap="round"/>
-          <circle cx="952" cy="292" r="13" fill="#B08A44"/><circle cx="862" cy="168" r="12" fill="#B08A44"/>
-          <path d="M806 138 L884 118 L906 184 L830 204 Z" fill="#C49A52" stroke="#8A6A34" stroke-width="2"/>
-          <circle class="lamp-bulb" cx="862" cy="186" r="15" fill="#F0C287"/></g>
+          <g><ellipse cx="952" cy="296" rx="62" ry="11" fill="#2A332E"/>
+          <path d="M952 292 C940 230 905 190 862 168" fill="none" stroke="#3A4540" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="952" cy="292" r="13" fill="#3A4540"/><circle cx="862" cy="168" r="12" fill="#3A4540"/>
+          <path d="M806 138 L884 118 L906 184 L830 204 Z" fill="#46524C" stroke="#2A332E" stroke-width="2"/>
+          <circle class="lamp-bulb" cx="862" cy="186" r="15" fill="#C8F169"/></g>
         </svg>
       </div>
       <!-- 1.0x light cone -->
       <div class="sill-layer" data-depth="1">
         <svg width="100%" height="100%" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <path class="lamp-cone" d="M830 204 L906 184 L1010 380 L700 380 Z" fill="rgba(240,194,135,.34)"/>
+          <path class="lamp-cone" d="M830 204 L906 184 L1010 380 L700 380 Z" fill="rgba(200,241,105,.34)"/>
         </svg>
       </div>
       <button type="button" class="lamp-btn" id="lampBtn" aria-pressed="true" aria-label="Toggle the desk lamp" style="right:12%;bottom:26%;width:150px;height:190px"></button>
     </div>
     <div class="colophon">
-      <span>FIELD JOURNAL · FJ-KK/01 · KESHAV KUMAR</span>
+      <span>Keshav Kumar</span>
       <span>These are the things I've worked on so far. I'm still learning — there will be more entries.</span>
-      <span>BIHAR, INDIA · DEC 2026</span>
+      <span>Bihar, INDIA, DEC 2026</span>
     </div>
   </div>
 </footer>
 
 <!-- sticky live bar -->
 <aside class="status-bar" aria-label="Live status">
-  <span class="online"><span class="dot"></span>Keshav online · <span data-testid="live-clock" id="liveClock">--:-- IST</span></span>
+  <span class="online">Bihar, India — <span data-testid="live-clock" id="liveClock">--:-- IST</span></span>
   <div class="ticker" tabindex="0" aria-label="Project ticker"><div class="ticker-track" id="tickerTrack"></div></div>
   <span class="counter-live"><span data-testid="live-pipeline-counter" id="liveCounter">19</span> public repos</span>
 </aside>
 
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

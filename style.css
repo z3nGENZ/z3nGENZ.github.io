@@ -339,3 +339,31 @@ footer{padding:64px 0 0}
  .anim-float,.anim-spin,.anim-dash,.fern-sway,.fern-sway2,.steam,.lamp-cone,.ticker-track{animation:none!important}
  .rv{opacity:1!important;transform:none!important}
 }
+
+/* === text animations (2026-12-15) === */
+.mask-rise{overflow:hidden}
+.mask-rise .mask-inner{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.mask-rise.in .mask-inner{transform:none}
+.section-heading{font-variation-settings:"wght" 600;transition:font-variation-settings .6s ease}
+.section-heading:hover,.hero-display:hover{font-variation-settings:"wght" 700}
+.hero-display{font-variation-settings:"wght" 600;transition:font-variation-settings .6s ease}
+.gradient-flow{background:linear-gradient(90deg,#1F3D2B,#B7791F,#E8B27A,#1F3D2B);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradFlow 5s linear infinite}
+@keyframes gradFlow{to{background-position:220% 0}}
+.word-stagger .w{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.word-stagger.in .w{opacity:1;transform:none}
+.marker{background:linear-gradient(90deg,rgba(240,194,135,.85),rgba(240,194,135,.85)) left bottom/0% 42% no-repeat;transition:background-size .8s ease .2s;padding:0 .08em}
+.marker.in{background-size:100% 42%}
+.split-flap{display:inline-block;min-width:4.6em;text-align:left;font-family:var(--font-mono,monospace);letter-spacing:.02em}
+.split-flap .flap-char{display:inline-block;animation:flap .28s ease both}
+@keyframes flap{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.typewriter::after{content:"▌";margin-left:2px;opacity:0}
+.typewriter.typing::after{opacity:1;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scramble{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+ .mask-rise .mask-inner,.word-stagger .w{transform:none;opacity:1;transition:none}
+ .gradient-flow{animation:none}
+ .marker{background-size:100% 42%;transition:none}
+ .split-flap .flap-char{animation:none}
+ .typewriter::after{display:none}
+}

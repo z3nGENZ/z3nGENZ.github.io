@@ -355,4 +355,95 @@ if(!reduced){
     setTimeout(function(){el.style.opacity="1";},350);
   },6000);
 }
+
+/* === text animations === */
+(function(){
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function once(el,cb){
+    if(reducedMotion || !("IntersectionObserver" in window)){cb(el);return;}
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.disconnect();cb(el);}});},{threshold:.35});
+    o.observe(el);
+  }
+  // mask rise section headings + marker phrases inside
+  document.querySelectorAll(".section-heading").forEach(function(h){
+    ["real hardware","counted honestly"].forEach(function(ph){
+      if(h.textContent.indexOf(ph)>-1 && !h.querySelector(".marker")){
+        h.innerHTML=h.innerHTML.replace(ph,'<span class="marker">'+ph+'</span>');
+      }
+    });
+    h.classList.add("mask-rise");
+    h.innerHTML='<span class="mask-inner">'+h.innerHTML+'</span>';
+    once(h,function(el){el.classList.add("in");var m=el.querySelector(".marker");if(m)m.classList.add("in");});
+  });
+  document.querySelectorAll(".hero-display.mask-rise").forEach(function(h){
+    requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add("in");});});
+  });
+  document.querySelectorAll(".marker").forEach(function(m){once(m,function(el){el.classList.add("in");});});
+  // word stagger hero sub + section intros
+  function splitWords(el){
+    var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    var idx=0;
+    nodes.forEach(function(node){
+      var frag=document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function(part){
+        if(!part)return;
+        if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
+        var sp=document.createElement("span");sp.className="w";sp.textContent=part;
+        sp.style.transitionDelay=(idx++*28)+"ms";frag.appendChild(sp);
+      });
+      node.parentNode.replaceChild(frag,node);
+    });
+    el.classList.add("word-stagger");
+    once(el,function(e){e.classList.add("in");});
+  }
+  if(!reducedMotion){
+    document.querySelectorAll(".hero-copy .sub, .sec-head > p").forEach(splitWords);
+  }
+  // scramble decode project titles + FIG labels
+  var glyphs="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/_<>";
+  function scramble(el){
+    var final=el.textContent;
+    el.setAttribute("aria-label",final);
+    if(reducedMotion)return;
+    var frame=0,total=Math.max(14,final.length*2);
+    var iv=setInterval(function(){
+      frame++;
+      var reveal=Math.floor(final.length*frame/total);
+      var out=final.slice(0,reveal);
+      for(var i=reveal;i<final.length;i++){out+=final[i]===" "?" ":glyphs[Math.floor(Math.random()*glyphs.length)];}
+      el.textContent=out;
+      if(frame>=total){clearInterval(iv);el.textContent=final;}
+    },34);
+  }
+  document.querySelectorAll(".bento-body h3, .fig").forEach(function(el){
+    el.classList.add("scramble");once(el,scramble);
+  });
+  // typewriter About terminal heading
+  document.querySelectorAll(".typewriter").forEach(function(el){
+    var text=el.dataset.text||el.textContent;
+    el.setAttribute("aria-label",text);
+    if(reducedMotion)return;
+    once(el,function(e){
+      e.classList.add("typing");e.textContent="";var i=0;
+      var iv=setInterval(function(){e.textContent=text.slice(0,++i);if(i>=text.length){clearInterval(iv);setTimeout(function(){e.classList.remove("typing");},900);}},42);
+    });
+  });
+  // split flap hero eyebrow
+  document.querySelectorAll(".split-flap").forEach(function(el){
+    var words=(el.dataset.words||"Linux").split(",");
+    if(reducedMotion||words.length<2)return;
+    var wi=0;
+    function show(word){
+      el.innerHTML="";
+      word.split("").forEach(function(ch,i){
+        var sp=document.createElement("span");sp.className="flap-char";sp.textContent=ch;
+        sp.style.animationDelay=(i*45)+"ms";el.appendChild(sp);
+      });
+    }
+    show(words[0]);
+    setInterval(function(){wi=(wi+1)%words.length;show(words[wi]);},2600);
+  });
+})();
+
 })();

@@ -458,3 +458,19 @@ h1,h2,h3,.logo,.tele .big,.note-card .stat,.price,.calc-out .big,.mnav nav a{fon
 .term-card .check-list{gap:14px}
 .term-card .term-box{margin-top:auto}
 .term-card .check-list{margin-bottom:24px}
+
+/* === v24: no bottom ticker, 3D guide ball === */
+body{padding-bottom:0!important}
+.status-bar,.ticker,.ticker-track{display:none!important}
+#guideBall{position:fixed;left:0;top:0;z-index:280;pointer-events:none;display:flex;align-items:center;gap:12px;will-change:transform;transition:opacity .4s ease}
+.ball-sphere{position:relative;width:58px;height:58px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.25) 18%,transparent 42%),radial-gradient(circle at 50% 55%,var(--ball-a,#C8F169) 0%,var(--ball-b,#2B50E0) 58%,#101820 100%);box-shadow:inset -10px -12px 22px rgba(0,0,0,.45),inset 6px 8px 16px rgba(255,255,255,.35),0 18px 34px rgba(16,24,32,.28);transform-style:preserve-3d;transition:background .8s ease}
+.ball-ring{position:absolute;inset:-7px;border:2px solid var(--ball-a,#C8F169);border-left-color:transparent;border-right-color:transparent;border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg);opacity:.85;transition:border-color .8s ease}
+.ball-shine{position:absolute;left:13px;top:9px;width:16px;height:10px;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(2px);transform:rotate(-24deg)}
+.ball-label{max-width:210px;background:rgba(23,28,25,.92);color:#F7F8F5;border-radius:14px;padding:10px 13px;box-shadow:0 14px 30px rgba(16,24,32,.22);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .45s ease,transform .45s ease}
+.ball-label.show{opacity:1;transform:none}
+.ball-label b{display:block;font-size:.92rem;line-height:1.25}
+.ball-label span{display:block;font-size:.8rem;line-height:1.35;color:rgba(247,248,245,.78);margin-top:2px}
+#guideBall.flip{flex-direction:row-reverse}
+#guideBall.flip .ball-label{text-align:right}
+@media(max-width:640px){.ball-sphere{width:42px;height:42px}.ball-label{max-width:150px;padding:8px 10px}.ball-label span{display:none}}
+@media(prefers-reduced-motion:reduce){#guideBall{transition:none}.ball-label{transition:none}.ball-ring{transform:rotateX(68deg)}}

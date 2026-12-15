@@ -334,28 +334,6 @@ lampBtn.addEventListener("click",function(){
   showToast(on?"Lamp on — field notes visible":"Lamp off — rex keeps running");
 });
 
-/* sticky bar: clock, ticker, counter */
-function tickClock(){
-  try{
-    var t=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"});
-    $("#liveClock").textContent=t.toUpperCase()+" IST";
-  }catch(e){$("#liveClock").textContent="IST (UTC+5:30)";}
-}
-tickClock();setInterval(tickClock,30000);
-var items=["ANLR — Debian 13 on stock Android","DEVH — diagnostics on real devices","AndroLink — one Go binary, ADB + SSH","LHI Cloud — live, agent downloadable","MuftWeb — ₹0 design, taking briefs","SRC BEAST — in production","rex — Ryzen 7, 12 cores, up","Open to freelance + internships"];
-var track=$("#tickerTrack");
-var html=items.map(function(s){return "<span>"+s+"</span>";}).join("");
-track.innerHTML=html+html;
-var counter=19;
-if(!reduced){
-  setInterval(function(){
-    /* gentle heartbeat: repos count stays honest, pulse via title only */
-    var el=$("#liveCounter");
-    el.style.opacity="0.55";
-    setTimeout(function(){el.style.opacity="1";},350);
-  },6000);
-}
-
 /* === text animations === */
 (function(){
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -505,6 +483,61 @@ if(!reduced){
       else{var r=dg.getBoundingClientRect();setRun(r.bottom>0&&r.top<window.innerHeight);}
     });
   }
+})();
+
+
+/* === v24: 3D guide ball through sections === */
+(function(){
+  var ball=document.getElementById("guideBall"); if(!ball)return;
+  var title=document.getElementById("ballTitle"),text=document.getElementById("ballText"),label=ball.querySelector(".ball-label");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stops=[
+    ["top","Hey, I'm Keshav","Linux, Android aur systems — yahi meri duniya hai.","#C8F169","#2B50E0"],
+    ["clarity","Chaos se clarity","Bikhre ideas ko systems me badalna mera kaam hai.","#FFD166","#E4572E"],
+    ["services","Mere projects","ANLR, DEVH, AndroLink — sab real devices par tested.","#7BDFF2","#2B50E0"],
+    ["process","Journey","Class 12 ke saath-saath, ek-ek system banaya hai.","#C8F169","#1F6F43"],
+    ["how-it-works","rex aur portov","Ek build karta hai, dusra flash hota hai. Dono dost hain.","#F2B8C6","#7C3AED"],
+    ["work","Field notes","Numbers jo hain wahi likhe hain, badha-chadha kar nahi.","#FFE29A","#B7791F"],
+    ["pricing","Saaf prices","MuftWeb design free hai, baaki kaam ke daam saaf likhe hain.","#A7F3D0","#047857"],
+    ["book","Baat karte hain","Freelance ya internship — ek message door hu.","#FCA5A5","#B91C1C"],
+    ["siteFooter","Bas, yahi tha","Upar jaakar phir se dekho, ya seedha baat karo.","#C8F169","#171C19"]
+  ].map(function(s){return{id:s[0],t:s[1],x:s[2],a:s[3],b:s[4],el:document.getElementById(s[0])};}).filter(function(s){return s.el;});
+  var cur=-1,tx=24,ty=120,cx=24,cy=120,rot=0,lastY=window.scrollY,raf=0,labelTimer=0;
+  function active(){
+    var mid=window.scrollY+window.innerHeight*0.45,idx=0;
+    stops.forEach(function(s,i){if(s.el.offsetTop<=mid)idx=i;});
+    return idx;
+  }
+  function place(){
+    var i=active(),s=stops[i],w=window.innerWidth,h=window.innerHeight;
+    var side=(i%2===0)?0:1;
+    tx=side?Math.max(12,w-300):18;
+    if(w<640)tx=side?Math.max(8,w-205):10;
+    ty=h*0.24+(i%3)*(h*0.16);
+    ball.classList.toggle("flip",!!side);
+    if(i!==cur){
+      cur=i;
+      ball.style.setProperty("--ball-a",s.a);ball.style.setProperty("--ball-b",s.b);
+      label.classList.remove("show");
+      clearTimeout(labelTimer);
+      labelTimer=setTimeout(function(){title.textContent=s.t;text.textContent=s.x;label.classList.add("show");},reduced?0:180);
+    }
+  }
+  function frame(){
+    cx+=(tx-cx)*0.065;cy+=(ty-cy)*0.065;
+    var dy=window.scrollY-lastY;lastY=window.scrollY;rot+=dy*0.35;
+    var bob=reduced?0:Math.sin(Date.now()/620)*5;
+    ball.style.transform="translate3d("+cx+"px,"+(cy+bob)+"px,0)";
+    ball.querySelector(".ball-sphere").style.transform="rotateY("+rot+"deg) rotateX("+(rot*0.35)+"deg)";
+    raf=requestAnimationFrame(frame);
+  }
+  place();cx=tx;cy=ty;
+  if(reduced){ball.style.transform="translate3d("+tx+"px,"+ty+"px,0)";label.classList.add("show");}
+  else raf=requestAnimationFrame(frame);
+  var ticking=false;
+  window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(function(){place();ticking=false;});}},{passive:true});
+  window.addEventListener("resize",place,{passive:true});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)cancelAnimationFrame(raf);else if(!reduced)raf=requestAnimationFrame(frame);});
 })();
 
 })();

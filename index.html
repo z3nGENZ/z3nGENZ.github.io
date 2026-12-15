@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -41,6 +41,7 @@
     <path d="M300 -10 C 240 90, 380 150, 315 240 C 255 325, 360 380, 300 530" fill="none" stroke="#E8B27A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".9"/>
     <g id="riverDots" fill="#F0C287" stroke="#1F3D2B" stroke-width="1.4"></g>
   </svg>
+  <canvas id="dotGrid" aria-hidden="true"></canvas>
   <canvas id="fogCanvas" data-testid="hero-fog-canvas" aria-hidden="true"></canvas>
 
   <div class="navbar">
@@ -57,12 +58,13 @@
 
   <div class="hero-copy">
     <span class="eyebrow"><i></i><span class="split-flap" data-words="Linux,Android,Systems" aria-label="Linux, Android, Systems"><span aria-hidden="true">Linux</span></span><span aria-hidden="true"> · Android · Systems</span></span>
-    <h1 class="hero-display mask-rise" style="margin-top:22px"><span class="mask-inner">Hey, I'm <span class="gradient-flow">Keshav</span>.</span></h1>
+    <h1 class="hero-display mask-rise blur-text" style="margin-top:22px"><span class="mask-inner">Hey, I'm <span class="gradient-flow">Keshav</span>.</span></h1>
     <p class="sub">I'm from Bihar, and most of my time goes between school, coding and figuring out how things actually work — what happens <em class="font-editorial marker">behind the screen.</em></p>
     <div class="hero-ctas">
       <a class="pill-btn" href="#book">Let's talk <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
       <a class="pill-btn ghost" href="#services">See how it works <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
     </div>
+    <p class="mono-label decrypted" aria-label="~/linux, android, systems">~/linux · android · systems</p>
     <p class="hero-meta-line">19 public repositories · 6 main projects · 2 live products</p>
   </div>
 
@@ -234,9 +236,9 @@
             <g fill="rgba(240,194,135,.35)"><circle cx="46" cy="46" r="2.4"/><circle cx="76" cy="46" r="2.4"/><circle cx="106" cy="46" r="2.4"/><circle cx="46" cy="76" r="2.4"/><circle cx="76" cy="76" r="2.4"/><circle cx="106" cy="76" r="2.4"/></g>
             <path d="M36 196 L110 168 L172 178 L238 116 L300 128 L364 62" fill="none" stroke="#F0C287" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M36 196 L110 168 L172 178 L238 116 L300 128 L364 62 V250 H36 Z" fill="rgba(232,178,122,.2)"/>
-            <g class="anim-float"><rect x="226" y="34" width="138" height="58" rx="14" fill="#F6EEDB"/>
-            <text x="244" y="60" font-family="JetBrains Mono,monospace" font-size="11" fill="#546A5B">REX · RYZEN 7</text>
-            <text x="244" y="82" font-family="Fraunces,serif" font-size="19" font-weight="600" fill="#1F3D2B">12 cores · 14 GB</text></g>
+            <g class="anim-float"><rect x="212" y="34" width="156" height="58" rx="14" fill="#F6EEDB"/>
+            <text x="290" y="60" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#546A5B">REX · RYZEN 7</text>
+            <text x="290" y="82" text-anchor="middle" font-family="Fraunces,serif" font-size="17" font-weight="600" fill="#1F3D2B">12 cores · 14 GB</text></g>
             <circle cx="364" cy="62" r="7" fill="#F0C287" stroke="#F6EEDB" stroke-width="2.4"/>
           </svg></div>
         </div>
@@ -359,7 +361,7 @@
     <div class="sec-head rv">
       <span class="eyebrow"><i></i>Human + quiet tools</span>
       <h2 class="section-heading">I build it myself. Then I test it on real hardware.</h2>
-      <p>I'm Keshav Kumar, a developer from Bihar. I don't have everything figured out yet — I'm still learning, making mistakes, fixing things and starting new projects.</p>
+      <p class="scroll-reveal">I'm Keshav Kumar, a developer from Bihar. I don't have everything figured out yet — I'm still learning, making mistakes, fixing things and starting new projects.</p>
     </div>
     <div class="handoff-grid">
       <article class="person-card rv">
@@ -738,6 +740,6 @@
   <span class="counter-live"><span data-testid="live-pipeline-counter" id="liveCounter">19</span> public repos</span>
 </aside>
 
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

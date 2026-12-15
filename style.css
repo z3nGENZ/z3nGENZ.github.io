@@ -367,3 +367,23 @@ footer{padding:64px 0 0}
  .split-flap .flap-char{animation:none}
  .typewriter::after{display:none}
 }
+
+/* === ReactBits-inspired motions v21 === */
+#dotGrid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.5}
+.blur-text .mask-inner{filter:blur(14px);transition:transform .9s cubic-bezier(.22,1,.36,1),filter 1.1s ease}
+.blur-text.in .mask-inner{filter:blur(0)}
+.mono-label{margin-top:18px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--ink-mid)}
+.scroll-reveal .sr-w{display:inline-block;opacity:.18;filter:blur(4px);transform:rotate(2deg) translateY(.2em);transition:opacity .6s ease,filter .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.scroll-reveal.in .sr-w{opacity:1;filter:none;transform:none}
+.fade-content{opacity:0;filter:blur(8px) contrast(1.05);transform:translateY(18px);transition:opacity .8s ease,filter .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.fade-content.in{opacity:1;filter:none;transform:none}
+.bento-card{position:relative}
+.bento-card::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .35s ease;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(240,194,135,.28),rgba(232,178,122,.08) 45%,transparent 70%)}
+@media(hover:hover){.bento-card:hover::after{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .blur-text .mask-inner{filter:none;transition:none}
+ .scroll-reveal .sr-w{opacity:1;filter:none;transform:none;transition:none}
+ .fade-content{opacity:1;filter:none;transform:none;transition:none}
+ .bento-card::after{display:none}
+ #dotGrid{display:none}
+}

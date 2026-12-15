@@ -441,3 +441,20 @@ h1,h2,h3,.logo,.tele .big,.note-card .stat,.price,.calc-out .big,.mnav nav a{fon
 }
 @media(prefers-reduced-motion:reduce){.rv,.fade-content{clip-path:none!important}}
 @media(max-width:640px){.hero-display{font-size:3rem}.pill-btn{width:auto}}
+
+/* === v23 bug fixes === */
+/* 1 hero line: plain sentence, first word present at rest */
+.hero-line{font-size:1.05rem;font-weight:700;color:var(--ink-mid);margin:0}
+.hero-line .split-flap{min-width:0;font-family:inherit;font-weight:800;color:var(--ink)}
+/* 3 lime route: drop it below the copy so it never crosses headline/buttons, fade it */
+.river-svg{height:34%;opacity:.5}
+/* 4 pricing/stat spacing */
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:.32em;letter-spacing:-.02em}
+.price small{letter-spacing:0}
+.stat-line{display:flex;align-items:baseline;gap:.28em}
+/* 5 terminal card balance */
+.term-card{display:flex}
+.term-card .person-body{display:flex;flex-direction:column;flex:1;width:100%}
+.term-card .check-list{gap:14px}
+.term-card .term-box{margin-top:auto}
+.term-card .check-list{margin-bottom:24px}

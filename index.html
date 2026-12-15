@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -57,9 +57,9 @@
   </div>
 
   <div class="hero-copy">
-    </span><span aria-hidden="true">, Android, Systems</span></span>
+    <p class="hero-line">I work on <strong>Linux</strong>, Android and systems.</p>
     <h1 class="hero-display mask-rise blur-text" style="margin-top:22px"><span class="mask-inner">Hey, I'm <span class="gradient-flow">Keshav</span>.</span></h1>
-    <p class="sub">I'm from Bihar, and most of my time goes between school, coding and figuring out how things actually work — what happens <em class="marker">behind the screen.</span></p>
+    <p class="sub">I'm from Bihar, and most of my time goes between school, coding and figuring out how things actually work — what happens <em class="marker">behind the screen.</em></p>
     <div class="hero-ctas">
       <a class="pill-btn" href="#book">Let's talk</a>
       <a class="pill-btn ghost" href="#services">See how it works</a>
@@ -76,10 +76,10 @@
 
   <aside class="tele right" aria-label="Live products">
     <div class="k"><span>Live products</span></div>
-    <div class="big"><span class="countup" data-target="2">2</span> live</div>
+    <div class="big stat-line"><span class="countup" data-target="2">2</span><span>live</span></div>
     <svg class="spark" viewBox="0 0 200 52" preserveAspectRatio="none" aria-hidden="true"><path d="M2 44 L34 38 L66 40 L98 26 L130 28 L162 14 L198 6" fill="none" stroke="#C8F169" stroke-width="2.6" stroke-linecap="round"/><path d="M2 44 L34 38 L66 40 L98 26 L130 28 L162 14 L198 6 V52 H2 Z" fill="rgba(200,241,105,.18)"/></svg>
     <div class="tele-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>LHI Cloud is live</div>
-    <div class="tele-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>MuftWeb is taking briefs</div>
+    <div class="tele-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>MuftWeb is taking briefs</div>
   </aside>
 </header>
 </div>
@@ -375,7 +375,7 @@
           </div>
         </div>
       </article>
-      <article class="person-card rv" style="background:var(--ink);color:var(--paper-hero);border-color:var(--ink)">
+      <article class="person-card term-card rv" style="background:var(--ink);color:var(--paper-hero);border-color:var(--ink)">
         <div class="person-body" style="padding-top:30px">
                     <h3 class="typewriter" data-text="rex + portov, on duty." style="margin-top:16px;font-size:1.9rem">rex + portov, on duty.</h3>
           <p style="color:rgba(247,248,245,.8)">The two machines behind everything on this page. One builds, one gets flashed, scanned and rescued — repeatedly.</p>
@@ -385,10 +385,14 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg><span>GitHub Actions CI/CD, signed releases, .deb + APK packaging</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>SSH / SFTP, Cloudflare, Vercel — deploys that stay up</span></li>
           </ul>
-          <div style="margin-top:24px;background:rgba(247,248,245,.08);border:1px dashed rgba(247,248,245,.3);border-radius:var(--radius-row);padding:16px 18px;font-size:.95rem;line-height:1.9">
+          <div class="term-box" style="background:rgba(247,248,245,.08);border:1px dashed rgba(247,248,245,.3);border-radius:var(--radius-row);padding:16px 18px;font-size:.95rem;line-height:1.9">
             <span style="color:var(--accent-bright)">rex@debian:~$</span> whoami<br>
             keshav, class 12, PCM, graduating 2027<br>
-            <span style="color:#9FE8A9">OK</span> open to freelance + internships
+            <span style="color:#9FE8A9">OK</span> open to freelance + internships<br>
+            <span style="color:var(--accent-bright)">rex@debian:~$</span> ./build --release<br>
+            signed .deb + APK, ready to ship<br>
+            <span style="color:var(--accent-bright)">portov:~$</span> su -c id<br>
+            uid=0(root) — KernelSU, still booting
           </div>
         </div>
       </article>
@@ -418,7 +422,7 @@
         <p class="stat-label">public repositories</p>
         <p>Six main projects among them — ANLR, DEVH, AndroLink, LHI Cloud, MuftWeb and SRC BEAST API.</p></article>
       <article class="note-card rv">
-        <div class="stat"><span class="countup" data-target="2">2</span> live</div>
+        <div class="stat stat-line"><span class="countup" data-target="2">2</span><span>live</span></div>
         <p class="stat-label">products you can open today</p>
         <p>LHI Cloud with its downloadable agent, and MuftWeb taking briefs. SRC BEAST runs in production behind the scenes.</p></article>
       <article class="note-card rv">
@@ -483,7 +487,7 @@
     <div class="tiers">
       <article class="tier rv">
         <h3>MuftWeb</h3><p class="for">Website design for early-stage startups, without a design fee.</p>
-        <div class="price"><span class="gradient-flow">₹0</span> <small>design fee</small></div>
+        <div class="price"><span class="gradient-flow">₹0</span><small>design fee</small></div>
         <ul>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>I handle the website design</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>You own your hosting and domain</li>
@@ -495,7 +499,7 @@
       <article class="tier featured rv">
         
         <h3>Android Automation</h3><p class="for">Python + ADB automation, the same work behind DEVH and AndroLink.</p>
-        <div class="price">$<span class="countup" data-target="20">20</span> <small>starting, Basic</small></div>
+        <div class="price"><span>$<span class="countup" data-target="20">20</span></span><small>starting, Basic</small></div>
         <ul>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Basic $20</b> — device info collection, one script</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Standard $50</b> — repetitive commands automated, logs + reports</span></li>
@@ -506,7 +510,7 @@
       </article>
       <article class="tier rv">
         <h3>Custom Tools &amp; APIs</h3><p class="for">Linux/Android tools and backend services, built to your requirement.</p>
-        <div class="price">Let's <small>discuss first</small></div>
+        <div class="price"><span>Let's</span><small>discuss first</small></div>
         <ul>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Rust, Go, C, Python or Node.js</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Requirements and scope discussed first</li>
@@ -728,6 +732,6 @@
   <span class="counter-live"><span data-testid="live-pipeline-counter" id="liveCounter">19</span> public repos</span>
 </aside>
 
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>

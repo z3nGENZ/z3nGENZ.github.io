@@ -500,3 +500,16 @@ body{background:transparent}
  background:radial-gradient(42vmin 42vmin at 78% 22%,rgba(200,241,105,.5),rgba(43,80,224,.18) 55%,transparent 72%)}
 @media(max-width:640px){#orbBg{opacity:.4}}
 @media(prefers-reduced-motion:reduce){#orbBg{opacity:.45}}
+
+/* Skiper40 animated links — adapted from Skiper UI (https://skiper-ui.com), attribution required for free version. No arrows. */
+nav.main a,.footer-grid a,.txt-link{position:relative}
+.txt-link{border-bottom:none;padding-bottom:3px}
+nav.main a::after,.footer-grid a::after,.txt-link::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:.09em;min-height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.footer-grid a::after,.txt-link::after{left:0;right:0;bottom:1px;background:var(--accent)}
+nav.main a:hover::after,nav.main a:focus-visible::after,.footer-grid a:hover::after,.footer-grid a:focus-visible::after,.txt-link:hover::after,.txt-link:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.footer-grid a:hover{text-decoration:none}
+.pill-btn,.mnav nav a{position:relative;isolation:isolate;overflow:hidden}
+.pill-btn::before,.mnav nav a::before{content:"";position:absolute;inset:0;background:var(--lime,#c8f169);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:-1;pointer-events:none}
+.pill-btn:hover::before,.pill-btn:focus-visible::before,.mnav nav a:hover::before,.mnav nav a:focus-visible::before{transform:scaleX(1)}
+.pill-btn:hover,.pill-btn:focus-visible{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){nav.main a::after,.footer-grid a::after,.txt-link::after,.pill-btn::before,.mnav nav a::before{transition:none}}

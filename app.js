@@ -379,20 +379,25 @@ lampBtn.addEventListener("click",function(){
     document.querySelectorAll(".hero-copy .sub, .sec-head > p:not(.scroll-reveal)").forEach(splitWords);
   }
   // scramble decode project titles + FIG labels
-  var glyphs="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/_<>";
+  var glyphs="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   function scramble(el){
-    var final=el.textContent;
+    var final=el.textContent.trim();
     el.setAttribute("aria-label",final);
-    if(reducedMotion)return;
-    var frame=0,total=Math.max(14,final.length*2);
+    if(reducedMotion){el.textContent=final;return;}
+    // Only letters scramble; numbers, dots and spaces stay put so titles
+    // like "02. DEVH DeviceLab" never read as garbled, and it settles fast.
+    var frame=0,total=16;
     var iv=setInterval(function(){
       frame++;
       var reveal=Math.floor(final.length*frame/total);
-      var out=final.slice(0,reveal);
-      for(var i=reveal;i<final.length;i++){out+=final[i]===" "?" ":glyphs[Math.floor(Math.random()*glyphs.length)];}
+      var out="";
+      for(var i=0;i<final.length;i++){
+        var ch=final[i];
+        out+=(i<reveal||!/^[A-Za-z]$/.test(ch))?ch:glyphs[Math.floor(Math.random()*glyphs.length)];
+      }
       el.textContent=out;
       if(frame>=total){clearInterval(iv);el.textContent=final;}
-    },34);
+    },30);
   }
   document.querySelectorAll(".bento-body h3").forEach(function(el){
     el.classList.add("scramble");once(el,scramble);
@@ -511,16 +516,18 @@ lampBtn.addEventListener("click",function(){
   function place(){
     var i=active(),s=stops[i],w=window.innerWidth,h=window.innerHeight;
     var side=(i%2===0)?0:1;
-    tx=side?Math.max(12,w-300):18;
-    if(w<640)tx=side?Math.max(8,w-205):10;
-    ty=h*0.24+(i%3)*(h*0.16);
+    var bw=w<640?190:285;
+    tx=side?Math.max(10,w-bw-14):14;
+    ty=Math.min(h-150,Math.max(84,h*0.22+(i%3)*(h*0.15)));
+    if(i===stops.length-1)ty=Math.max(84,h-190);
     ball.classList.toggle("flip",!!side);
     if(i!==cur){
       cur=i;
       ball.style.setProperty("--ball-a",s.a);ball.style.setProperty("--ball-b",s.b);
       label.classList.remove("show");
       clearTimeout(labelTimer);
-      labelTimer=setTimeout(function(){title.textContent=s.t;text.textContent=s.x;label.classList.add("show");},reduced?0:180);
+      labelTimer=setTimeout(function(){title.textContent=s.t;text.textContent=s.x;label.classList.add("show");
+        clearTimeout(label._hide);label._hide=setTimeout(function(){label.classList.remove("show");},3600);},reduced?0:180);
     }
   }
   function frame(){
@@ -528,7 +535,7 @@ lampBtn.addEventListener("click",function(){
     var dy=window.scrollY-lastY;lastY=window.scrollY;rot+=dy*0.35;
     var bob=reduced?0:Math.sin(Date.now()/620)*5;
     ball.style.transform="translate3d("+cx+"px,"+(cy+bob)+"px,0)";
-    ball.querySelector(".ball-sphere").style.transform="rotateY("+rot+"deg) rotateX("+(rot*0.35)+"deg)";
+    ball.querySelector(".ball-ring").style.transform="rotateX(68deg) rotateZ("+(-18+rot*0.4)+"deg)";
     raf=requestAnimationFrame(frame);
   }
   place();cx=tx;cy=ty;
